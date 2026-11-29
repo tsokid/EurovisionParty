@@ -714,7 +714,10 @@
     "failedPurchase": "Purchase failed",
     "failedPredictions": "Failed to submit predictions",
     "failedSaveResults": "Failed to save results",
-    "declineLimitReached": "Decline limit reached"
+    "declineLimitReached": "Decline limit reached",
+    "newVersion": "A new version of the site is out. Reload to carry on: your game is saved.",
+    "unexpected": "Something went wrong. Reload to carry on: your game is saved.",
+    "reload": "Reload"
   },
   "exitStrip": {
     "visitOtherRooms": "💤 Visit Other Rooms",

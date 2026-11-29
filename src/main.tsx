@@ -20,6 +20,7 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   });
 }
 import { RouterProvider } from 'react-router-dom';
+import { reloadForNewVersion } from './lib/chunkReload';
 import { MotionConfig } from 'framer-motion';
 import { router, routerReady } from './routes';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -28,6 +29,13 @@ import { localeFromPath } from './lib/seo/locale';
 import { startApp } from './lib/bootMode';
 import { seedContentFromDom } from './lib/seo/contentCache';
 import './index.css';
+
+// A file a lazy screen needs (e.g. the stage effects) failed to load: Vite
+// reports it here. Reload once onto the new version (chunkReload.ts); the
+// failure still reaches the screen, which shows its own fallback meanwhile.
+window.addEventListener('vite:preloadError', () => {
+  reloadForNewVersion();
+});
 
 const root = document.getElementById('root')!;
 // reducedMotion="user": with the OS "reduce motion" setting, every

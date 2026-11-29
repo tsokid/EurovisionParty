@@ -9,7 +9,13 @@ type Runtime = typeof import('./runtime');
 let runtimePromise: Promise<Runtime> | null = null;
 /** The engine chunk, fetched once and only by game screens that mount <StageVfx>. */
 export function loadVfxRuntime(): Promise<Runtime> {
-  if (!runtimePromise) runtimePromise = import('./runtime');
+  if (!runtimePromise) {
+    // A failed load is not kept: the next screen with effects tries again.
+    runtimePromise = import('./runtime').catch((e: unknown) => {
+      runtimePromise = null;
+      throw e;
+    });
+  }
   return runtimePromise;
 }
 

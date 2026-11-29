@@ -8,6 +8,8 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import LazyAdminRoute from './admin/LazyAdminRoute';
 import LocaleRoot from './components/seo/LocaleRoot';
 import LocaleRedirect from './components/seo/LocaleRedirect';
+import { RouteError } from './components/RouteError';
+import { importWithReload } from './lib/chunkReload';
 import HowToPlayPage from './pages/seo/HowToPlayPage';
 import EurovisionNightPage from './pages/seo/EurovisionNightPage';
 import EurovisionGamesPage from './pages/seo/EurovisionGamesPage';
@@ -69,7 +71,12 @@ export const routes: RouteObject[] = [
   // The game (quiz, duels, predictions, results, animations) is its own chunk:
   // public pages do not download it (speed plan, 23 Nov 2026). main.tsx waits
   // for the route's chunk before hydrating.
-  { path: '/room/:roomCode', lazy: async () => ({ Component: (await import('./pages/RoomPage')).RoomPage }) },
+  // A file that fails to load after a deploy reloads the tab once (chunkReload.ts).
+  {
+    path: '/room/:roomCode',
+    lazy: async () => ({ Component: (await importWithReload(() => import('./pages/RoomPage'))).RoomPage }),
+    errorElement: <RouteError />,
+  },
   // Every admin screen has its own URL under /admin/* (src/admin/paths.ts);
   // the admin's own <Routes> picks the screen. See ADMIN_ROUTE_PATTERNS.
   ...ADMIN_ROUTE_PATTERNS.map((path) => ({ path, element: <LazyAdminRoute /> })),
