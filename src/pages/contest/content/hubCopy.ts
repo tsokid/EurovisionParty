@@ -9,6 +9,7 @@
  */
 import type { ContestSnapshot, ContestStage, EntrySnapshot } from '../../../content/contests/types';
 import type { Locale } from '../../../lib/seo/locale';
+import { fit, TITLE_MAX, DESCRIPTION_MAX } from './archiveCopy';
 
 // ─── Cities ─────────────────────────────────────────────────────────────────
 
@@ -312,7 +313,10 @@ const en: HubCopy = {
     description: (f) => {
       const list = datesList(f, 'en');
       return list
-        ? `Eurovision ${f.year} dates ${f.cityIn}: ${list}. Show-by-show schedule with the countries in each.`
+        ? fit(DESCRIPTION_MAX,
+            `Eurovision ${f.year} dates ${f.cityIn}: ${list}. Show-by-show schedule with the countries in each.`,
+            `Eurovision ${f.year} dates ${f.cityIn}: ${list}. The countries in each show.`,
+            `Eurovision ${f.year} dates ${f.cityIn}: ${list}.`)
         : `Eurovision ${f.year} dates ${f.cityIn}: to be announced. Show-by-show schedule with the countries in each.`;
     },
     h1: (f) => `Eurovision ${f.year} schedule`,
@@ -393,7 +397,10 @@ const el: HubCopy = {
   chip: { upcoming: 'Έρχεται', current: 'Τρέχων διαγωνισμός', finalized: 'Βγήκαν τα αποτελέσματα', archived: 'Αρχείο' },
   winner: (f) => `${greekCountrySubject(f.winner!.iso, f.winner!.country)} κέρδισε τη Eurovision ${f.year} με ${f.winner!.points} βαθμούς`,
   hub: {
-    title: (f) => `Eurovision ${f.year} ${f.cityIn}: ημερομηνίες, ημιτελικοί και τραγούδια`,
+    title: (f) => fit(TITLE_MAX,
+      `Eurovision ${f.year} ${f.cityIn}: ημερομηνίες, ημιτελικοί και τραγούδια`,
+      `Eurovision ${f.year} ${f.cityIn}: ημερομηνίες και τραγούδια`,
+      `Eurovision ${f.year}: ημερομηνίες, ημιτελικοί και τραγούδια`),
     description: (f) =>
       `Eurovision ${f.year} ${f.cityIn}${f.host ? ` (${f.host})` : ''}: ${f.entries > 0 ? `${f.entries} χώρες, ` : ''}${showsClause(f, 'el')}.` +
       (showsResults(f) ? ` ${greekCountrySubject(f.winner!.iso, f.winner!.country)} κέρδισε με ${f.winner!.points} βαθμούς.` : ''),
@@ -416,11 +423,14 @@ const el: HubCopy = {
     songsLink: 'Όλα τα τραγούδια και οι καλλιτέχνες',
   },
   schedule: {
-    title: (f) => `Πρόγραμμα Eurovision ${f.year}: ημερομηνίες ημιτελικών και τελικού`,
+    title: (f) => `Πρόγραμμα Eurovision ${f.year}: ημιτελικοί και τελικός`,
     description: (f) => {
       const list = datesList(f, 'el');
       return list
-        ? `Ημερομηνίες Eurovision ${f.year} ${f.cityIn}: ${list}. Οι χώρες κάθε βραδιάς, εκπομπή προς εκπομπή.`
+        ? fit(DESCRIPTION_MAX,
+            `Ημερομηνίες Eurovision ${f.year} ${f.cityIn}: ${list}. Οι χώρες κάθε βραδιάς, εκπομπή προς εκπομπή.`,
+            `Ημερομηνίες Eurovision ${f.year} ${f.cityIn}: ${list}. Οι χώρες κάθε βραδιάς.`,
+            `Ημερομηνίες Eurovision ${f.year} ${f.cityIn}: ${list}.`)
         : `Ημερομηνίες Eurovision ${f.year} ${f.cityIn}: θα ανακοινωθούν. Οι χώρες κάθε βραδιάς, εκπομπή προς εκπομπή.`;
     },
     h1: (f) => `Πρόγραμμα Eurovision ${f.year}`,

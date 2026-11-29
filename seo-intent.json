@@ -3683,6 +3683,255 @@
         }
       ],
       "note": "Watch-party Event markup removed (not a scheduled public event under Google policy); no empty song ItemList before the songs are known."
+    },
+    {
+      "id": "manual-2026-11-29-static-meta-lengths",
+      "created_at": "2026-11-29T12:01:01.265Z",
+      "source": "manual",
+      "docs": [],
+      "data": [],
+      "routes": [
+        {
+          "route": "/el",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/about",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/cookies",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/dashboard",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/duels",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/eurovision-2027",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/eurovision-2027/schedule",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/eurovision-games",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/eurovision-night",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/eurovision-party",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/eurovision-predictions",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/eurovision-trivia",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/faq",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/how-to-play",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/privacy",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/scoring",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/terms",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/el/winners",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/about",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/dashboard",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/eurovision-2027/schedule",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/eurovision-games",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/eurovision-night",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/eurovision-party",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/eurovision-predictions",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/faq",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/how-to-play",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/scoring",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        },
+        {
+          "route": "/en/winners",
+          "fields": [
+            "title",
+            "description",
+            "jsonLd"
+          ]
+        }
+      ]
     }
   ]
 }

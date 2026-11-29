@@ -35,7 +35,7 @@
       "title": "Παιχνίδι προβλέψεων Eurovision — Φόρμα Top 5 και Worst 5"
     },
     "meta": {
-      "description": "Ένας πλήρης οδηγός προβλέψεων για την Eurovision {year} {cityIn}: οι συμμετέχουσες χώρες, η φόρμα Top 5 / Worst 5, μαθηματικά βαθμολογίας και συμβουλές στρατηγικής.",
+      "description": "Οδηγός προβλέψεων για τη Eurovision {year} {cityIn}: οι χώρες που συμμετέχουν, η φόρμα Top 5 / Worst 5, η βαθμολογία και συμβουλές στρατηγικής.",
       "keywords": [
         "προβλέψεις eurovision {year}",
         "eurovision {year} top 5",
@@ -45,7 +45,7 @@
       ],
       "schemaDescription": "Ένας πλήρης οδηγός προβλέψεων για την Eurovision {year} {cityIn}: οι συμμετέχουσες χώρες, η φόρμα Top 5 / Worst 5, μαθηματικά βαθμολογίας και συμβουλές στρατηγικής.",
       "schemaTitle": "Παιχνίδι Προβλέψεων Eurovision: Φόρμα Top 5 / Worst 5",
-      "title": "Παιχνίδι Προβλέψεων Eurovision: Φόρμα Top 5 / Worst 5 και Στρατηγική"
+      "title": "Προβλέψεις Eurovision: Top 5 / Worst 5 και στρατηγική"
     },
     "related": {
       "duels": {
@@ -190,7 +190,7 @@
       "title": "Eurovision predictions game — Top 5 and Worst 5 format"
     },
     "meta": {
-      "description": "A complete predictions guide for Eurovision {year} {cityIn}: the competing countries, the Top 5 / Worst 5 format, scoring formulas, and strategy tips.",
+      "description": "A predictions guide for Eurovision {year} {cityIn}: the competing countries, the Top 5 / Worst 5 format, scoring formulas and strategy tips.",
       "keywords": [
         "eurovision {year} predictions",
         "eurovision {year} top 5",
@@ -200,7 +200,7 @@
       ],
       "schemaDescription": "A complete predictions guide for Eurovision {year} {cityIn}: the competing countries, the Top 5 / Worst 5 format, scoring formulas, and strategy tips.",
       "schemaTitle": "Eurovision Predictions Game: Top 5 / Worst 5 Format",
-      "title": "Eurovision Predictions Game: Top 5 / Worst 5 Format & Strategy"
+      "title": "Eurovision Predictions Game: Top 5 / Worst 5 & Strategy"
     },
     "related": {
       "duels": {

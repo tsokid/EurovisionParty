@@ -61,7 +61,7 @@ describe('contest hub pages (SSR)', () => {
     const el = await render('/el/eurovision-2026');
     expect(h1(el.html)).toMatch(GREEK);
     expect(h1(el.html)).toContain('Βιέννη');
-    expect(el.head?.title).toBe('Eurovision 2026 στη Βιέννη: ημερομηνίες, ημιτελικοί και τραγούδια');
+    expect(el.head?.title).toBe('Eurovision 2026 στη Βιέννη: ημερομηνίες και τραγούδια');
   });
 
   it('titles and descriptions are unique across every hub page and locale', async () => {

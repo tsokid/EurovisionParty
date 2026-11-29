@@ -25,6 +25,7 @@ const RENAMED: Record<string, string> = {
  * - /el/winners description: fixes the typo "αιώνιο πίνακας" → "αιώνιος πίνακας".
  *   (/en/winners is compared like every other page.)
  * - /el title and description: were English on the Greek home page; now Greek.
+ * - /en and /el home: shortened on 29 Nov 2026 to fit search results (60/155).
  * - /el/eurovision-party description: "σειρά εμφάνισης" (the song running
  *   order) mistranslated "run-of-show"; now "πρόγραμμα βραδιάς".
  */
@@ -40,9 +41,14 @@ const EXCEPTIONS: Record<string, Partial<Record<'title' | 'description', string>
       'Πλήρης λίστα νικητών της Eurovision από το 1956 μέχρι το 2026. Πρόσφατοι πρωταθλητές, αιώνιος πίνακας νικών, ρεκόρ και αξιοσημείωτες στιγμές.',
   },
   '/el': {
-    title: 'Eurovision Games 2026 · Δωρεάν Παιχνίδι για Πάρτι — Προβλέψεις, Trivia & Live Βαθμολογία',
+    title: 'Eurovision Games 2026: Δωρεάν παιχνίδι για πάρτι Eurovision',
     description:
-      'Δωρεάν παιχνίδι για πάρτι Eurovision 2026. Κάνε προβλέψεις ζωντανά, μονομάχησε με φίλους σε trivia και μάζεψε πόντους όσο βλέπεις τον Μεγάλο Τελικό. Χωρίς εγγραφή.',
+      'Δωρεάν παιχνίδι για πάρτι Eurovision 2026. Κάνε προβλέψεις ζωντανά, μονομάχησε με φίλους σε trivia και μάζεψε πόντους ως τον τελικό. Χωρίς εγγραφή.',
+  },
+  '/en': {
+    title: 'Eurovision Games 2026: Free Party Game, Predictions, Trivia',
+    description:
+      'Free Eurovision 2026 party game for watch nights. Predict results live, battle friends in trivia duels and score points through the final. No sign-up.',
   },
   '/el/eurovision-party': {
     description:

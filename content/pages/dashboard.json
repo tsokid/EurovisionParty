@@ -35,7 +35,7 @@
     },
     "meta": {
       "articleDescription": "Πώς δουλεύει το ζωντανό Dashboard σε ένα δωμάτιο Eurovision Games: τι δείχνει, πότε ενημερώνεται και οι τέσσερις πηγές πόντων που τροφοδοτούν τη βαθμολογία.",
-      "description": "Το Dashboard είναι ο ζωντανός πίνακας βαθμολογίας του δωματίου σου στο Eurovision Games. Ενημερώνεται αυτόματα όταν λύνονται προβλέψεις, μπαίνουν απαντήσεις στο quiz και τελειώνουν μονομαχίες — χωρίς refresh.",
+      "description": "Ο ζωντανός πίνακας βαθμολογίας του δωματίου σου. Ενημερώνεται μόνος του όταν λύνονται προβλέψεις, μπαίνουν απαντήσεις στο quiz και τελειώνουν μονομαχίες.",
       "headline": "Το Dashboard του Eurovision Games — ο ζωντανός πίνακας βαθμολογίας",
       "keywords": [
         "eurovision games dashboard",
@@ -43,7 +43,7 @@
         "eurovision party score tracker",
         "βαθμολογία eurovision games"
       ],
-      "title": "Dashboard — ζωντανός πίνακας βαθμολογίας για το Eurovision Games"
+      "title": "Dashboard — ζωντανή βαθμολογία στο Eurovision Games"
     },
     "related": {
       "heading": "Συνέχισε την ανάγνωση",
@@ -231,7 +231,7 @@
     },
     "meta": {
       "articleDescription": "How the live Dashboard leaderboard works in a Eurovision Games room: what it shows, when it updates, and the four point sources that flow into it.",
-      "description": "The Dashboard is the live leaderboard for your Eurovision Games room. Push-updated as predictions resolve, quiz answers land, and duels finish — no refresh.",
+      "description": "The Dashboard is the live leaderboard for your Eurovision Games room. It updates itself as predictions resolve, quiz answers land and duels finish.",
       "headline": "The Eurovision Games Dashboard — Live Leaderboard Explained",
       "keywords": [
         "eurovision games dashboard",

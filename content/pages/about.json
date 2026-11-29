@@ -34,7 +34,7 @@
     },
     "meta": {
       "aboutPageDescription": "Το Eurovision Games είναι ένα δωρεάν, fan-built browser party game για τον Διαγωνισμό Τραγουδιού Eurovision. Προέλευση, φιλοσοφία, τι περιλαμβάνει το παιχνίδι και επικοινωνία.",
-      "description": "Το Eurovision Games είναι ένα δωρεάν, fan-built browser party game για τον Διαγωνισμό Τραγουδιού Eurovision. Προβλέψεις, trivia, μονομαχίες, τρόπαια. Καμία διαφήμιση, κανένας λογαριασμός για guests, καμία εγκατάσταση.",
+      "description": "Δωρεάν browser party game για τη Eurovision, φτιαγμένο από fans: προβλέψεις, trivia, μονομαχίες, τρόπαια. Χωρίς διαφημίσεις, λογαριασμό ή εγκατάσταση.",
       "keywords": [
         "σχετικά με eurovision games",
         "eurovision party game",
@@ -44,7 +44,7 @@
         "βραδιά eurovision"
       ],
       "organizationDescription": "Ένα δωρεάν, fan-built browser party game για τον Διαγωνισμό Τραγουδιού Eurovision. Ζωντανές προβλέψεις, trivia, μονομαχίες και τρόπαια για κάθε παρέα που στήνει βραδιά Eurovision.",
-      "title": "Σχετικά με το Eurovision Games — Δωρεάν Eurovision Party Game"
+      "title": "Σχετικά με το Eurovision Games — Δωρεάν party game"
     },
     "related": [
       {
@@ -182,7 +182,7 @@
     },
     "meta": {
       "aboutPageDescription": "Eurovision Games is a free, fan-built browser party game for the Eurovision Song Contest. Origin, philosophy, what is in the game, and contact.",
-      "description": "Eurovision Games is a free, fan-built browser party game for the Eurovision Song Contest. Predictions, trivia, duels, trophies. No ads, no accounts for guests, no install.",
+      "description": "Eurovision Games is a free, fan-built browser party game for Eurovision: predictions, trivia, duels and trophies. No ads, no guest accounts, no install.",
       "keywords": [
         "about eurovision games",
         "eurovision party game",

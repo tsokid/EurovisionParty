@@ -74,14 +74,14 @@
       "title": "Eurovision Games — οι ακριβείς φόρμουλες βαθμολογίας"
     },
     "meta": {
-      "description": "Οι ακριβείς φόρμουλες βαθμολογίας του Eurovision Games για προβλέψεις Top-5 και Worst-5, κλίμακες χρόνου απάντησης quiz, μαθηματικά μονομαχιών, Κλοπή vs Διπλασιασμό και ακραίες περιπτώσεις.",
+      "description": "Οι ακριβείς φόρμουλες του Eurovision Games για προβλέψεις Top-5 και Worst-5, χρόνο απάντησης στο quiz, πόντους μονομαχιών, Κλοπή vs Διπλασιασμό.",
       "keywords": [
         "eurovision games βαθμολογία",
         "eurovision φόρμουλα πόντων",
         "eurovision προβλέψεις βαθμολογία",
         "eurovision μονομαχίες βαθμολογία"
       ],
-      "title": "Βαθμολογία Eurovision Games — Ακριβείς Φόρμουλες για Προβλέψεις, Quiz και Μονομαχίες"
+      "title": "Βαθμολογία Eurovision Games — Φόρμουλες και κανόνες"
     },
     "penalties": {
       "items": [
@@ -314,14 +314,14 @@
       "title": "Eurovision Games — exact scoring formulas"
     },
     "meta": {
-      "description": "The exact scoring formulas Eurovision Games uses for Top-5 and Worst-5 predictions, quiz response-time tiers, duel point math, Steal vs Double, and edge cases.",
+      "description": "The exact formulas Eurovision Games uses for Top-5 and Worst-5 predictions, quiz response-time tiers, duel points, Steal vs Double, and edge cases.",
       "keywords": [
         "eurovision games scoring",
         "eurovision points formula",
         "eurovision prediction scoring",
         "eurovision duel scoring"
       ],
-      "title": "Eurovision Games Scoring — Exact Formulas for Predictions, Quiz & Duels"
+      "title": "Eurovision Games Scoring — Formulas for Predictions & Duels"
     },
     "penalties": {
       "items": [

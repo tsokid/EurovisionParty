@@ -43,7 +43,7 @@
     },
     "meta": {
       "articleDescription": "Πώς διοργανώνεις πάρτι Eurovision το {year}: αριθμός καλεσμένων, χώρος, θέμα, φαγητό ανά χώρα, τετράωρο πρόγραμμα βραδιάς και τα δωρεάν παιχνίδια που κρατούν ζωντανό τον ανταγωνισμό.",
-      "description": "Διοργάνωσε πάρτι Eurovision το {year}: αριθμός καλεσμένων, χώρος, θέμα, μπουφές με πιάτα ανά χώρα, τετράωρο πρόγραμμα βραδιάς και τα δωρεάν παιχνίδια βαθμολογίας που κάνουν κάθε τραγούδι να μετράει.",
+      "description": "Διοργάνωσε πάρτι Eurovision το {year}: καλεσμένοι, χώρος, θέμα, μπουφές ανά χώρα, τετράωρο πρόγραμμα και δωρεάν παιχνίδια βαθμολογίας για κάθε τραγούδι.",
       "eventDescription": "Διοργάνωσε βραδιά Eurovision για τον μεγάλο τελικό του {year}, {finalDayShort}. Φαγητό ανά χώρα, κοστούμια και μια δωρεάν εφαρμογή βαθμολογίας για προβλέψεις, quiz και μονομαχίες.",
       "eventName": "Eurovision Song Contest {year} — Βραδιά μεγάλου τελικού",
       "headline": "Πάρτι Eurovision — Ο πλήρης οδηγός διοργάνωσης για το {year}",
@@ -55,7 +55,7 @@
         "ιδέες πάρτι eurovision",
         "eurovision night"
       ],
-      "title": "Πάρτι Eurovision — Ο πλήρης οδηγός διοργάνωσης για το {year}"
+      "title": "Πάρτι Eurovision — Πλήρης οδηγός διοργάνωσης {year}"
     },
     "related": {
       "heading": "Συνέχισε την ανάγνωση",
@@ -323,7 +323,7 @@
     },
     "meta": {
       "articleDescription": "How to throw a Eurovision party in {year}: headcount, venue, theme, country-themed food, a four-hour run-of-show, and the free games to keep guests competitive.",
-      "description": "Throw a Eurovision party in {year}: headcount, venue, theme, country-themed buffet, four-hour run-of-show, and the free scoring games that keep every song competitive.",
+      "description": "Throw a Eurovision party in {year}: headcount, venue, theme, a country-themed buffet, a four-hour run-of-show and free scoring games for every song.",
       "eventDescription": "Host a Eurovision watch party for the {year} grand final on {finalDayShort}. Country-themed food, costumes, and a free scoring app for predictions, quiz, and duels.",
       "eventName": "Eurovision Song Contest {year} — Grand Final watch party",
       "headline": "Eurovision Party — The Complete Hosting Playbook for {year}",
