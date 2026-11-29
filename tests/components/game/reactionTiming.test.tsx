@@ -215,4 +215,35 @@ describe('DuelPlayScreen: the server serves and scores each question', () => {
     expect(answers.map((a) => a.points)).toEqual([10, 0, 10]);
     expect(answers.map((a) => a.correct)).toEqual([true, false, true]);
   });
+
+  // The second player to finish: the third answer completes the duel on the
+  // server, which then refuses duel_next (duel_not_open). That is the end of
+  // the duel, not a load error (29 Nov 2026).
+  it('the second to finish: a refused duel_next after the third answer still finishes', async () => {
+    let pos = 0;
+    h.next.mockImplementation(async () => {
+      if (pos >= 3) throw new Error('duel_not_open');
+      return serveAt(++pos);
+    });
+    const onComplete = vi.fn<(a: DuelAnswer[]) => void>();
+    render(<DuelPlayScreen duel={duel} playerId="me" onComplete={onComplete} onCancel={() => {}} />);
+    for (const pick of ['Βασιλεία', 'Βιέννη', 'Βασιλεία']) {
+      await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+      await act(async () => { await vi.advanceTimersByTimeAsync(ENTRANCE_FALLBACK_MS); });
+      fireEvent.click(screen.getByText(pick));
+      await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+      await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
+    }
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(screen.queryByText(i18n.t('duelPlay.errorLoading'))).toBeNull();
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(onComplete.mock.calls[0][0].map((a) => a.points)).toEqual([10, 0, 10]);
+  });
+
+  it('a refused duel_next before the third answer is still a load error', async () => {
+    h.next.mockImplementation(async () => { throw new Error('network'); });
+    render(<DuelPlayScreen duel={duel} playerId="me" onComplete={() => {}} onCancel={() => {}} />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(screen.getByText(i18n.t('duelPlay.errorLoading'))).toBeTruthy();
+  });
 });

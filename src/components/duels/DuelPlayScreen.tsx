@@ -50,12 +50,15 @@ export default function DuelPlayScreen({ duel, onComplete, onCancel }: DuelPlayS
   }, []);
 
   const next = useCallback(async () => {
+    const finish = () => {
+      setServe(null);
+      setFinished(true);
+      onComplete(answersRef.current);
+    };
     try {
       const step = await duelNext(duel.id);
       if (step.finished) {
-        setServe(null);
-        setFinished(true);
-        onComplete(answersRef.current);
+        finish();
         return;
       }
       setVerdictIndex(null);
@@ -63,7 +66,11 @@ export default function DuelPlayScreen({ duel, onComplete, onCancel }: DuelPlayS
       pendingRef.current = null;
       setServe(step);
     } catch {
-      setLoadError(true);
+      // After the third answer the duel is scored (duel_answer). For the
+      // second player to finish it is then closed, and duel_next refuses
+      // (duel_not_open): that is the end of the duel, not a load error.
+      if (answersRef.current.length >= DUEL_QUESTIONS) finish();
+      else setLoadError(true);
     }
   }, [duel.id, onComplete]);
 
