@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Istanbul",
+  "city_el": "Κωνσταντινούπολη",
+  "city_in_el": "στην Κωνσταντινούπολη",
   "city_slug": "istanbul",
   "dates": {
     "final": "2004-05-15",

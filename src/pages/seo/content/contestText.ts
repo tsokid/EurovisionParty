@@ -57,7 +57,7 @@ export function weekday(iso: string, locale: Locale): string {
 }
 
 function text(cc: CurrentContest, locale: Locale): ContestText {
-  const city = cityName(locale, cc.citySlug, cc.city);
+  const city = cityName(locale, { city: cc.city, city_el: cc.cityEl, city_in_el: cc.cityInEl });
   const cityFrom = locale === 'en' ? `from ${city.name}` : city.in.replace(/^στ(ην|η|ο|ις) /, 'από τ$1 ');
   const final = cc.finalDate;
   const date = final ? formatDate(final, locale) : null;

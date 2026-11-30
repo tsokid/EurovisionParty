@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Kyiv",
+  "city_el": "Κίεβο",
+  "city_in_el": "στο Κίεβο",
   "city_slug": "kyiv",
   "dates": {
     "final": "2017-05-13",

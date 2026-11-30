@@ -16,6 +16,10 @@ export type ContestRow = {
   host_iso: string | null;
   city: string;
   city_slug: string;
+  /** The city in Greek («Μπουργκάς»); null or absent: the English name is shown (111). */
+  city_el?: string | null;
+  /** "In the city" in Greek, with its article («στο Μπουργκάς») (111). */
+  city_in_el?: string | null;
   semi1_date: string | null;
   semi2_date: string | null;
   final_date: string | null;
@@ -66,6 +70,10 @@ export type ContestSnapshot = {
   year: number;
   city: string;
   city_slug: string;
+  /** The city in Greek («Μπουργκάς»); null or absent: the English name is shown (111). */
+  city_el?: string | null;
+  /** "In the city" in Greek, with its article («στο Μπουργκάς») (111). */
+  city_in_el?: string | null;
   host_iso: string | null;
   dates: { semi1: string | null; semi2: string | null; final: string | null };
   stage: ContestStage;
@@ -111,6 +119,10 @@ export type SiteCurrentContest = {
   year: number;
   city: string;
   city_slug: string;
+  /** The city in Greek («Μπουργκάς»); null or absent: the English name is shown (111). */
+  city_el?: string | null;
+  /** "In the city" in Greek, with its article («στο Μπουργκάς») (111). */
+  city_in_el?: string | null;
   dates: { semi1: string | null; semi2: string | null; final: string | null };
   stage: ContestStage;
   /** Host country (its names come from the countries table); null when unknown. */
@@ -153,6 +165,10 @@ export type IndexWinner = {
 export type ContestIndexEntry = {
   city: string;
   city_slug: string;
+  /** The city in Greek («Μπουργκάς»); null or absent: the English name is shown (111). */
+  city_el?: string | null;
+  /** "In the city" in Greek, with its article («στο Μπουργκάς») (111). */
+  city_in_el?: string | null;
   host_iso: string | null;
   stage: ContestStage;
   indexable: boolean;

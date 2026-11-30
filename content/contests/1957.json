@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Frankfurt",
+  "city_el": "Φρανκφούρτη",
+  "city_in_el": "στη Φρανκφούρτη",
   "city_slug": "frankfurt",
   "dates": {
     "final": "1957-03-03",

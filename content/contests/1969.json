@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Madrid",
+  "city_el": "Μαδρίτη",
+  "city_in_el": "στη Μαδρίτη",
   "city_slug": "madrid",
   "dates": {
     "final": "1969-03-29",

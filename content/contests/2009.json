@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Moscow",
+  "city_el": "Μόσχα",
+  "city_in_el": "στη Μόσχα",
   "city_slug": "moscow",
   "dates": {
     "final": "2009-05-16",

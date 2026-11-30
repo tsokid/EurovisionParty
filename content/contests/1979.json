@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Jerusalem",
+  "city_el": "Ιερουσαλήμ",
+  "city_in_el": "στην Ιερουσαλήμ",
   "city_slug": "jerusalem",
   "dates": {
     "final": "1979-03-31",

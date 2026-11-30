@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Athens",
+  "city_el": "Αθήνα",
+  "city_in_el": "στην Αθήνα",
   "city_slug": "athens",
   "dates": {
     "final": "2006-05-20",

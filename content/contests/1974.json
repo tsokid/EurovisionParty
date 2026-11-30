@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Brighton",
+  "city_el": "Μπράιτον",
+  "city_in_el": "στο Μπράιτον",
   "city_slug": "brighton",
   "dates": {
     "final": "1974-04-06",

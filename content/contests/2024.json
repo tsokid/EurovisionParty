@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Malmö",
+  "city_el": "Μάλμε",
+  "city_in_el": "στο Μάλμε",
   "city_slug": "malmo",
   "dates": {
     "final": "2024-05-11",

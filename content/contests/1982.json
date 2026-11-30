@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Harrogate",
+  "city_el": "Χάρογκεϊτ",
+  "city_in_el": "στο Χάρογκεϊτ",
   "city_slug": "harrogate",
   "dates": {
     "final": "1982-04-24",

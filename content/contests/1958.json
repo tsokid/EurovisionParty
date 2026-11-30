@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Hilversum",
+  "city_el": "Χίλβερσουμ",
+  "city_in_el": "στο Χίλβερσουμ",
   "city_slug": "hilversum",
   "dates": {
     "final": "1958-03-12",

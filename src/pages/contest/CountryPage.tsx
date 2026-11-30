@@ -74,7 +74,7 @@ function CountryBody({ data, locale }: { data: CountryData; locale: Locale }) {
 
   const city = (p: CountryParticipation) => {
     const row = contests[String(p.year)];
-    return row ? cityName(locale, p.city_slug, row.city).name : null;
+    return row ? cityName(locale, row).name : null;
   };
   /** "10η" with a small raised suffix (the suffix stays small next to the numeral). */
   const ord = (n: number) => <>{n}<span className="ord">{ordinal(n, locale).slice(String(n).length)}</span></>;

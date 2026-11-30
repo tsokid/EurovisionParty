@@ -408,5 +408,7 @@
   "host_iso": "LU",
   "indexable": true,
   "stage": "archived",
-  "year": 1966
+  "year": 1966,
+  "city_el": "Πόλη του Λουξεμβούργου",
+  "city_in_el": "στην Πόλη του Λουξεμβούργου"
 }

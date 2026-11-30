@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Turin",
+  "city_el": "Τορίνο",
+  "city_in_el": "στο Τορίνο",
   "city_slug": "turin",
   "dates": {
     "final": "2022-05-14",

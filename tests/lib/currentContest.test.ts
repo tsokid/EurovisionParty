@@ -19,6 +19,8 @@ describe('live contest from site.json (snapshot: current_year 2026)', () => {
       year: 2026,
       city: 'Vienna',
       citySlug: 'vienna',
+      cityEl: 'Βιέννη',
+      cityInEl: 'στη Βιέννη',
       finalDate: '2026-05-16',
       semi1Date: '2026-05-12',
       semi2Date: '2026-05-14',
@@ -66,7 +68,7 @@ describe('contestTexts', () => {
 
   it('falls back to a generic date and handles other Greek prepositions', () => {
     const c: SiteCurrentContest = {
-      year: 2099, city: 'Copenhagen', city_slug: 'copenhagen', dates: { semi1: null, semi2: null, final: null },
+      year: 2099, city: 'Copenhagen', city_el: 'Κοπεγχάγη', city_in_el: 'στην Κοπεγχάγη', city_slug: 'copenhagen', dates: { semi1: null, semi2: null, final: null },
       stage: 'upcoming', host: { iso: 'DK', name_en: 'Denmark', name_el: 'Δανία' }, entry_count: 0, finalist_count: 0,
     };
     const t = contestTexts(toCurrentContest(c));

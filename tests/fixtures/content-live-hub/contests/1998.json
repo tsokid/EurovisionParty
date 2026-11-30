@@ -562,5 +562,7 @@
   "host_iso": "GB",
   "indexable": true,
   "stage": "archived",
-  "year": 1998
+  "year": 1998,
+  "city_el": "Μπέρμιγχαμ",
+  "city_in_el": "στο Μπέρμιγχαμ"
 }

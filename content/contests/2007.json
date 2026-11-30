@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Helsinki",
+  "city_el": "Ελσίνκι",
+  "city_in_el": "στο Ελσίνκι",
   "city_slug": "helsinki",
   "dates": {
     "final": "2007-05-12",

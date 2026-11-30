@@ -496,5 +496,7 @@
   "host_iso": "BE",
   "indexable": true,
   "stage": "archived",
-  "year": 1987
+  "year": 1987,
+  "city_el": "Βρυξέλλες",
+  "city_in_el": "στις Βρυξέλλες"
 }

@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Rome",
+  "city_el": "Ρώμη",
+  "city_in_el": "στη Ρώμη",
   "city_slug": "rome",
   "dates": {
     "final": "1991-05-04",

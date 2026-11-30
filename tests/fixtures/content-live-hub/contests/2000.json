@@ -540,5 +540,7 @@
   "host_iso": "SE",
   "indexable": true,
   "stage": "archived",
-  "year": 2000
+  "year": 2000,
+  "city_el": "Στοκχόλμη",
+  "city_in_el": "στη Στοκχόλμη"
 }

@@ -408,5 +408,7 @@
   "host_iso": "IT",
   "indexable": true,
   "stage": "archived",
-  "year": 1965
+  "year": 1965,
+  "city_el": "Νάπολη",
+  "city_in_el": "στη Νάπολη"
 }

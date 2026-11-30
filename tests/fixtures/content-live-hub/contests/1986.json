@@ -452,5 +452,7 @@
   "host_iso": "NO",
   "indexable": true,
   "stage": "archived",
-  "year": 1986
+  "year": 1986,
+  "city_el": "Μπέργκεν",
+  "city_in_el": "στο Μπέργκεν"
 }

@@ -408,5 +408,7 @@
   "host_iso": "GB",
   "indexable": true,
   "stage": "archived",
-  "year": 1972
+  "year": 1972,
+  "city_el": "Εδιμβούργο",
+  "city_in_el": "στο Εδιμβούργο"
 }

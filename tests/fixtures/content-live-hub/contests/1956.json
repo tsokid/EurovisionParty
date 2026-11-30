@@ -166,5 +166,7 @@
   "host_iso": "CH",
   "indexable": true,
   "stage": "archived",
-  "year": 1956
+  "year": 1956,
+  "city_el": "Λουγκάνο",
+  "city_in_el": "στο Λουγκάνο"
 }

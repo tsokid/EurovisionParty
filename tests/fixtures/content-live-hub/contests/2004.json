@@ -804,5 +804,7 @@
   "host_iso": "TR",
   "indexable": true,
   "stage": "archived",
-  "year": 2004
+  "year": 2004,
+  "city_el": "Κωνσταντινούπολη",
+  "city_in_el": "στην Κωνσταντινούπολη"
 }

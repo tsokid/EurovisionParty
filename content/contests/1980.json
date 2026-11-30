@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "The Hague",
+  "city_el": "Χάγη",
+  "city_in_el": "στη Χάγη",
   "city_slug": "the-hague",
   "dates": {
     "final": "1980-04-19",

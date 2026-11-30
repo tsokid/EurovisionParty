@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Vienna",
+  "city_el": "Βιέννη",
+  "city_in_el": "στη Βιέννη",
   "city_slug": "vienna",
   "dates": {
     "final": "2015-05-23",

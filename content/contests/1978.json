@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Paris",
+  "city_el": "Παρίσι",
+  "city_in_el": "στο Παρίσι",
   "city_slug": "paris",
   "dates": {
     "final": "1978-04-22",

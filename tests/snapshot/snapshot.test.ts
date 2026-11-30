@@ -161,6 +161,8 @@ describe('buildSnapshotFiles', () => {
         year: 2026,
         city: 'Vienna',
         city_slug: 'vienna',
+        city_el: null,
+        city_in_el: null,
         dates: { semi1: '2026-05-10', semi2: '2026-05-12', final: '2026-05-14' },
         stage: 'finalized',
         host: { iso: 'AT', name_en: 'Austria', name_el: 'Αυστρία' },
@@ -204,6 +206,16 @@ describe('buildSnapshotFiles', () => {
     expect(c.entries.map((e) => e.iso)).toEqual(['AT', 'GR']);
   });
 
+  it('passes the Greek city name through to the contest, index and site files (111)', () => {
+    const inp = input();
+    inp.contests = inp.contests.map((c) => (c.year === 2026 ? { ...c, city_el: 'Βιέννη', city_in_el: 'στη Βιέννη' } : c));
+    const files = buildSnapshotFiles(inp);
+    const greek = { city_el: 'Βιέννη', city_in_el: 'στη Βιέννη' };
+    expect(JSON.parse(files['content/contests/2026.json'])).toMatchObject(greek);
+    expect((JSON.parse(files['content/contests/index.json']) as ContestIndex)['2026']).toMatchObject(greek);
+    expect((JSON.parse(files['content/site.json']) as SiteSnapshot).current).toMatchObject(greek);
+  });
+
   it('contests/index.json: one row per year with the winner', () => {
     const files = buildSnapshotFiles(input());
     const index = JSON.parse(files['content/contests/index.json']) as ContestIndex;
@@ -211,6 +223,8 @@ describe('buildSnapshotFiles', () => {
     expect(index['2025']).toEqual({
       city: 'Basel',
       city_slug: 'basel',
+      city_el: null,
+      city_in_el: null,
       host_iso: 'AT',
       stage: 'archived',
       indexable: false,

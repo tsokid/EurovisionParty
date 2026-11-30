@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Belgrade",
+  "city_el": "Βελιγράδι",
+  "city_in_el": "στο Βελιγράδι",
   "city_slug": "belgrade",
   "dates": {
     "final": "2008-05-24",

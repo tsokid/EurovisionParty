@@ -892,5 +892,7 @@
   "host_iso": "AT",
   "indexable": true,
   "stage": "archived",
-  "year": 2015
+  "year": 2015,
+  "city_el": "Βιέννη",
+  "city_in_el": "στη Βιέννη"
 }

@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Bergen",
+  "city_el": "Μπέργκεν",
+  "city_in_el": "στο Μπέργκεν",
   "city_slug": "bergen",
   "dates": {
     "final": "1986-05-03",

@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Luxembourg City",
+  "city_el": "Πόλη του Λουξεμβούργου",
+  "city_in_el": "στην Πόλη του Λουξεμβούργου",
   "city_slug": "luxembourg-city",
   "dates": {
     "final": "1984-05-05",

@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Dublin",
+  "city_el": "Δουβλίνο",
+  "city_in_el": "στο Δουβλίνο",
   "city_slug": "dublin",
   "dates": {
     "final": "1971-04-03",

@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Oslo",
+  "city_el": "Όσλο",
+  "city_in_el": "στο Όσλο",
   "city_slug": "oslo",
   "dates": {
     "final": "1996-05-18",

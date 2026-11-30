@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Edinburgh",
+  "city_el": "Εδιμβούργο",
+  "city_in_el": "στο Εδιμβούργο",
   "city_slug": "edinburgh",
   "dates": {
     "final": "1972-03-25",

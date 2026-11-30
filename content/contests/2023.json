@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Liverpool",
+  "city_el": "Λίβερπουλ",
+  "city_in_el": "στο Λίβερπουλ",
   "city_slug": "liverpool",
   "dates": {
     "final": "2023-05-13",

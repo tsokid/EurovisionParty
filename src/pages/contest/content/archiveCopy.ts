@@ -44,7 +44,7 @@ const winnerOf = (e: EntrySnapshot, locale: Locale): ArchiveWinner => ({
 
 export function archiveFacts(contest: ContestSnapshot, locale: Locale): ArchiveFacts {
   const { entries } = contest;
-  const city = cityName(locale, contest.city_slug, contest.city);
+  const city = cityName(locale, contest);
   const hostEntry = entries.find((e) => e.iso === contest.host_iso);
   const semis = new Set(entries.map((e) => e.semi).filter((n) => n != null)).size;
   return {

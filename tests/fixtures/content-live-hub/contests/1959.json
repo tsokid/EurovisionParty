@@ -254,5 +254,7 @@
   "host_iso": "FR",
   "indexable": true,
   "stage": "archived",
-  "year": 1959
+  "year": 1959,
+  "city_el": "Κάννες",
+  "city_in_el": "στις Κάννες"
 }

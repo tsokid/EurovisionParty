@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import contestIndex from '../../../content/contests/index.json';
 import { songsItemList } from '@/pages/contest/hub';
-import { cityName, CITY_EL, formatDate, formatDayPair, greekCountrySubject, hubCopy, hubFacts } from '@/pages/contest/content/hubCopy';
+import { cityName, formatDate, formatDayPair, greekCountrySubject, hubCopy, hubFacts } from '@/pages/contest/content/hubCopy';
 import { visibleTable } from '@/pages/contest/table';
 import contest2026 from '../../../content/contests/2026.json';
 import type { ContestSnapshot } from '@/content/contests/types';
@@ -10,20 +10,28 @@ const c2026 = contest2026 as ContestSnapshot;
 
 describe('cityName', () => {
   it('maps 2026 (vienna) to Βιέννη with its preposition', () => {
-    expect(cityName('el', c2026.city_slug, c2026.city)).toEqual({ name: 'Βιέννη', in: 'στη Βιέννη' });
+    expect(cityName('el', c2026)).toEqual({ name: 'Βιέννη', in: 'στη Βιέννη' });
   });
 
-  it('falls back to the English name when the city is not in the map', () => {
-    expect(cityName('el', 'atlantis', 'Atlantis')).toEqual({ name: 'Atlantis', in: 'στο Atlantis' });
-    expect(cityName('en', 'vienna', 'Vienna')).toEqual({ name: 'Vienna', in: 'in Vienna' });
+  it('falls back to the English name when the contest has no Greek name (111)', () => {
+    expect(cityName('el', { city: 'Atlantis' })).toEqual({ name: 'Atlantis', in: 'στο Atlantis' });
+    expect(cityName('el', { city: 'Atlantis', city_el: '  ', city_in_el: null })).toEqual({ name: 'Atlantis', in: 'στο Atlantis' });
+    expect(cityName('en', { city: 'Vienna', city_el: 'Βιέννη' })).toEqual({ name: 'Vienna', in: 'in Vienna' });
+  });
+
+  it('a Greek name without its phrase gets the default preposition', () => {
+    expect(cityName('el', { city: 'Oslo', city_el: 'Όσλο' })).toEqual({ name: 'Όσλο', in: 'στο Όσλο' });
   });
 });
 
-describe('CITY_EL', () => {
-  it('has a Greek name for every host city in the snapshot', () => {
-    const slugs = [...new Set(Object.values(contestIndex).map((c) => c.city_slug))];
-    expect(slugs.length).toBeGreaterThan(40);
-    for (const slug of slugs) expect(CITY_EL[slug], slug).toBeDefined();
+describe('Greek city names in the published data (111)', () => {
+  it('every contest in the index has its Greek name and phrase', () => {
+    const rows = Object.entries(contestIndex);
+    expect(rows.length).toBeGreaterThan(70);
+    for (const [year, c] of rows) {
+      expect(c.city_el, year).toBeTruthy();
+      expect(c.city_in_el, year).toMatch(/^στ(ο|η|ην|ις|α|ους|ον) /);
+    }
   });
 });
 

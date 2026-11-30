@@ -33,7 +33,7 @@ function PastContestsBody({ index, locale }: { index: ContestIndex; locale: Loca
   const featured = useCurrentContest();
   const featuredHref =
     featured.stage === 'archived' ? archivePath(featured.year, featured.citySlug) : hubPath(featured.year);
-  const featuredCity = cityName(locale, featured.citySlug, featured.city);
+  const featuredCity = cityName(locale, { city: featured.city, city_el: featured.cityEl, city_in_el: featured.cityInEl });
   const contests = archivedContests(index).reverse(); // newest first
   if (contests.length === 0) return <NotFoundPage />;
   const facts = { first: contests[contests.length - 1].year, last: contests[0].year, count: contests.length };
@@ -56,7 +56,7 @@ function PastContestsBody({ index, locale }: { index: ContestIndex; locale: Loca
         return <strong className="rt-t">{ws.length > 1 ? `${names} (${x.shared})` : names}</strong>;
       },
     },
-    { header: x.headers.city, role: 'sub', cell: (c) => cityName(locale, c.city_slug, c.city).name },
+    { header: x.headers.city, role: 'sub', cell: (c) => cityName(locale, c).name },
     { header: x.headers.song, role: 'sub', cell: (c) => (winners(c).length === 1 && c.winner!.song ? <em>{c.winner!.song}</em> : null) },
     { header: x.headers.points, role: 'pts', cell: (c) => c.winner?.points ?? null },
   ];
@@ -180,7 +180,7 @@ function PastContestsBody({ index, locale }: { index: ContestIndex; locale: Loca
             <dl className="glance-grid">
               <div><dt className="t-meta">{u.glance.contests}</dt><dd className="num">{contests.length}</dd></div>
               <div>
-                <dt className="t-meta">{u.glance.first(cityName(locale, oldest.city_slug, oldest.city).name)}</dt>
+                <dt className="t-meta">{u.glance.first(cityName(locale, oldest).name)}</dt>
                 <dd className="num">{oldest.year}</dd>
               </div>
               {topWins > 0 && (

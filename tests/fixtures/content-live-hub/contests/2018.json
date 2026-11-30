@@ -958,5 +958,7 @@
   "host_iso": "PT",
   "indexable": true,
   "stage": "archived",
-  "year": 2018
+  "year": 2018,
+  "city_el": "Λισαβόνα",
+  "city_in_el": "στη Λισαβόνα"
 }

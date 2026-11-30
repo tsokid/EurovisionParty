@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Gothenburg",
+  "city_el": "Γκέτεμποργκ",
+  "city_in_el": "στο Γκέτεμποργκ",
   "city_slug": "gothenburg",
   "dates": {
     "final": "1985-05-04",

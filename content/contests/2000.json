@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Stockholm",
+  "city_el": "Στοκχόλμη",
+  "city_in_el": "στη Στοκχόλμη",
   "city_slug": "stockholm",
   "dates": {
     "final": "2000-05-13",

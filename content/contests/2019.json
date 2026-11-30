@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Tel Aviv",
+  "city_el": "Τελ Αβίβ",
+  "city_in_el": "στο Τελ Αβίβ",
   "city_slug": "tel-aviv",
   "dates": {
     "final": "2019-05-18",

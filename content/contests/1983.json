@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Munich",
+  "city_el": "Μόναχο",
+  "city_in_el": "στο Μόναχο",
   "city_slug": "munich",
   "dates": {
     "final": "1983-04-23",

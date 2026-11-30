@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Riga",
+  "city_el": "Ρίγα",
+  "city_in_el": "στη Ρίγα",
   "city_slug": "riga",
   "dates": {
     "final": "2003-05-24",

@@ -72,7 +72,7 @@ export function NotFoundPage() {
   const d = (iso: string | null) => (iso ? Number(iso.slice(8, 10)) : null);
   const s1 = d(cc.semi1Date);
   const fin = d(cc.finalDate);
-  const city = cityName(locale, cc.citySlug, cc.city).name;
+  const city = cityName(locale, { city: cc.city, city_el: cc.cityEl, city_in_el: cc.cityInEl }).name;
   const hubBlurb = s1 && fin && cc.finalDate
     ? `${city}, ${s1}–${fin} ${t(`notFoundPage.month.${Number(cc.finalDate.slice(5, 7))}`)}`
     : city;

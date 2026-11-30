@@ -826,5 +826,7 @@
   "host_iso": "GR",
   "indexable": true,
   "stage": "archived",
-  "year": 2006
+  "year": 2006,
+  "city_el": "Αθήνα",
+  "city_in_el": "στην Αθήνα"
 }

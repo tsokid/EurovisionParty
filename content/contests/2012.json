@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Baku",
+  "city_el": "Μπακού",
+  "city_in_el": "στο Μπακού",
   "city_slug": "baku",
   "dates": {
     "final": "2012-05-26",

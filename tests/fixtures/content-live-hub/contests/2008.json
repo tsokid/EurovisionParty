@@ -958,5 +958,7 @@
   "host_iso": "RS",
   "indexable": true,
   "stage": "archived",
-  "year": 2008
+  "year": 2008,
+  "city_el": "Βελιγράδι",
+  "city_in_el": "στο Βελιγράδι"
 }

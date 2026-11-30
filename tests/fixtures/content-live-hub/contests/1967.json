@@ -386,5 +386,7 @@
   "host_iso": "AT",
   "indexable": true,
   "stage": "archived",
-  "year": 1967
+  "year": 1967,
+  "city_el": "Βιέννη",
+  "city_in_el": "στη Βιέννη"
 }

@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Millstreet",
+  "city_el": "Μίλστριτ",
+  "city_in_el": "στο Μίλστριτ",
   "city_slug": "millstreet",
   "dates": {
     "final": "1993-05-15",

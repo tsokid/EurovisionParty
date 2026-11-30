@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Zagreb",
+  "city_el": "Ζάγκρεμπ",
+  "city_in_el": "στο Ζάγκρεμπ",
   "city_slug": "zagreb",
   "dates": {
     "final": "1990-05-05",

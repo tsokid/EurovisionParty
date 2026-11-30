@@ -386,5 +386,7 @@
   "host_iso": "GB",
   "indexable": true,
   "stage": "archived",
-  "year": 1974
+  "year": 1974,
+  "city_el": "Μπράιτον",
+  "city_in_el": "στο Μπράιτον"
 }

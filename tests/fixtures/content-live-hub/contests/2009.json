@@ -936,5 +936,7 @@
   "host_iso": "RU",
   "indexable": true,
   "stage": "archived",
-  "year": 2009
+  "year": 2009,
+  "city_el": "Μόσχα",
+  "city_in_el": "στη Μόσχα"
 }

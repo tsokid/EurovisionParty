@@ -958,5 +958,7 @@
   "host_iso": "DE",
   "indexable": true,
   "stage": "archived",
-  "year": 2011
+  "year": 2011,
+  "city_el": "Ντίσελντορφ",
+  "city_in_el": "στο Ντίσελντορφ"
 }

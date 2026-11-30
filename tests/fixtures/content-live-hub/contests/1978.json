@@ -452,5 +452,7 @@
   "host_iso": "FR",
   "indexable": true,
   "stage": "archived",
-  "year": 1978
+  "year": 1978,
+  "city_el": "Παρίσι",
+  "city_in_el": "στο Παρίσι"
 }

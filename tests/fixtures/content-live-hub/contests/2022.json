@@ -892,5 +892,7 @@
   "host_iso": "IT",
   "indexable": true,
   "stage": "archived",
-  "year": 2022
+  "year": 2022,
+  "city_el": "Τορίνο",
+  "city_in_el": "στο Τορίνο"
 }

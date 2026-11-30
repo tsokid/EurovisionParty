@@ -20,6 +20,9 @@ export const CITY_SLUG_RE = /^[a-z]+(-[a-z]+)*$/;
 
 interface Details {
   city: string;
+  /** The city in Greek and "in the city" in Greek (111); null: the English name is shown. */
+  city_el: string | null;
+  city_in_el: string | null;
   city_slug: string;
   host_iso: string | null;
   semi1_date: string | null;
@@ -43,7 +46,7 @@ const DATE_FIELDS: Array<{ key: 'semi1_date' | 'semi2_date' | 'final_date'; labe
   { key: 'final_date', label: t.contests.dates.final_date },
 ];
 
-const KEYS: Key[] = ['city', 'city_slug', 'host_iso', 'semi1_date', 'semi2_date', 'final_date', 'indexable'];
+const KEYS: Key[] = ['city', 'city_el', 'city_in_el', 'city_slug', 'host_iso', 'semi1_date', 'semi2_date', 'final_date', 'indexable'];
 
 interface Props {
   year: number;
@@ -67,7 +70,7 @@ export function ContestDetailsForm({ year, onSaved }: Props) {
       const [c, co] = await Promise.all([
         supabase
           .from('contests')
-          .select('city, city_slug, host_iso, semi1_date, semi2_date, final_date, indexable, stage')
+          .select('city, city_el, city_in_el, city_slug, host_iso, semi1_date, semi2_date, final_date, indexable, stage')
           .eq('year', year)
           .maybeSingle(),
         supabase.from('countries').select('iso, name_en').order('name_en'),
@@ -151,6 +154,27 @@ export function ContestDetailsForm({ year, onSaved }: Props) {
             placeholder={t.contests.eg('Burgas')}
             className={`${INPUT} placeholder:text-white/30`}
           />
+        </label>
+        <label className="text-sm text-white/80 flex flex-col gap-1">
+          <span className="text-xs text-white/50 uppercase tracking-wide">{t.contests.cityEl}</span>
+          <input
+            aria-label={t.contests.cityEl}
+            value={form.city_el ?? ''}
+            onChange={(e) => set('city_el', orNull(e.target.value.trim() === '' ? '' : e.target.value))}
+            placeholder={t.contests.eg('Μπουργκάς')}
+            className={`${INPUT} placeholder:text-white/30`}
+          />
+        </label>
+        <label className="text-sm text-white/80 flex flex-col gap-1">
+          <span className="text-xs text-white/50 uppercase tracking-wide">{t.contests.cityInEl}</span>
+          <input
+            aria-label={t.contests.cityInEl}
+            value={form.city_in_el ?? ''}
+            onChange={(e) => set('city_in_el', orNull(e.target.value.trim() === '' ? '' : e.target.value))}
+            placeholder={t.contests.eg('στο Μπουργκάς')}
+            className={`${INPUT} placeholder:text-white/30`}
+          />
+          <span className="text-xs text-white/40">{t.contests.cityElHint}</span>
         </label>
         <label className="text-sm text-white/80 flex flex-col gap-1">
           <span className="text-xs text-white/50 uppercase tracking-wide">{t.contests.citySlug}</span>

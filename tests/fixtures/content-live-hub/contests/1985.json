@@ -430,5 +430,7 @@
   "host_iso": "SE",
   "indexable": true,
   "stage": "archived",
-  "year": 1985
+  "year": 1985,
+  "city_el": "Γκέτεμποργκ",
+  "city_in_el": "στο Γκέτεμποργκ"
 }

@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Malmö",
+  "city_el": "Μάλμε",
+  "city_in_el": "στο Μάλμε",
   "city_slug": "malmo",
   "dates": {
     "final": "1992-05-09",

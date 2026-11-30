@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Brussels",
+  "city_el": "Βρυξέλλες",
+  "city_in_el": "στις Βρυξέλλες",
   "city_slug": "brussels",
   "dates": {
     "final": "1987-05-09",

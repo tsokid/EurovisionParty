@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Tallinn",
+  "city_el": "Ταλίν",
+  "city_in_el": "στο Ταλίν",
   "city_slug": "tallinn",
   "dates": {
     "final": "2002-05-25",

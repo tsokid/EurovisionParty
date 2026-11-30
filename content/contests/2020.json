@@ -1,6 +1,8 @@
 {
   "cancelled": true,
   "city": "Rotterdam",
+  "city_el": "Ρότερνταμ",
+  "city_in_el": "στο Ρότερνταμ",
   "city_slug": "rotterdam",
   "dates": {
     "final": "2020-05-16",

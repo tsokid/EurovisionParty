@@ -452,5 +452,7 @@
   "host_iso": "DE",
   "indexable": true,
   "stage": "archived",
-  "year": 1983
+  "year": 1983,
+  "city_el": "Μόναχο",
+  "city_in_el": "στο Μόναχο"
 }

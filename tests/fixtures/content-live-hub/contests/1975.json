@@ -430,5 +430,7 @@
   "host_iso": "SE",
   "indexable": true,
   "stage": "archived",
-  "year": 1975
+  "year": 1975,
+  "city_el": "Στοκχόλμη",
+  "city_in_el": "στη Στοκχόλμη"
 }

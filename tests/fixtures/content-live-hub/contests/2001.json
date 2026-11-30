@@ -518,5 +518,7 @@
   "host_iso": "DK",
   "indexable": true,
   "stage": "archived",
-  "year": 2001
+  "year": 2001,
+  "city_el": "Κοπεγχάγη",
+  "city_in_el": "στην Κοπεγχάγη"
 }

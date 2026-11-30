@@ -232,5 +232,7 @@
   "host_iso": "DE",
   "indexable": true,
   "stage": "archived",
-  "year": 1957
+  "year": 1957,
+  "city_el": "Φρανκφούρτη",
+  "city_in_el": "στη Φρανκφούρτη"
 }

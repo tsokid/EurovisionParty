@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Lugano",
+  "city_el": "Λουγκάνο",
+  "city_in_el": "στο Λουγκάνο",
   "city_slug": "lugano",
   "dates": {
     "final": "1956-05-24",

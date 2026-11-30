@@ -870,5 +870,7 @@
   "host_iso": "UA",
   "indexable": true,
   "stage": "archived",
-  "year": 2005
+  "year": 2005,
+  "city_el": "Κίεβο",
+  "city_in_el": "στο Κίεβο"
 }

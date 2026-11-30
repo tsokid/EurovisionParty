@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Naples",
+  "city_el": "Νάπολη",
+  "city_in_el": "στη Νάπολη",
   "city_slug": "naples",
   "dates": {
     "final": "1965-03-20",

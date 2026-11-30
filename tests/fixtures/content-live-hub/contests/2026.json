@@ -782,5 +782,7 @@
   "host_iso": "AT",
   "indexable": false,
   "stage": "finalized",
-  "year": 2026
+  "year": 2026,
+  "city_el": "Βιέννη",
+  "city_in_el": "στη Βιέννη"
 }

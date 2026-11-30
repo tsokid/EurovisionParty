@@ -276,5 +276,7 @@
   "host_iso": "NL",
   "indexable": true,
   "stage": "archived",
-  "year": 1970
+  "year": 1970,
+  "city_el": "Άμστερνταμ",
+  "city_in_el": "στο Άμστερνταμ"
 }

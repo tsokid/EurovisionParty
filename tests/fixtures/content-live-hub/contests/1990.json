@@ -496,5 +496,7 @@
   "host_iso": "YU",
   "indexable": true,
   "stage": "archived",
-  "year": 1990
+  "year": 1990,
+  "city_el": "Ζάγκρεμπ",
+  "city_in_el": "στο Ζάγκρεμπ"
 }

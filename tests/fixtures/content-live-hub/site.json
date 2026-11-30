@@ -15,7 +15,9 @@
       "name_en": "Austria"
     },
     "stage": "finalized",
-    "year": 2026
+    "year": 2026,
+    "city_el": "Βιέννη",
+    "city_in_el": "στη Βιέννη"
   },
   "current_year": 2026,
   "generated_at": "2026-11-18T17:32:15Z",

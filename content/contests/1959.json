@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Cannes",
+  "city_el": "Κάννες",
+  "city_in_el": "στις Κάννες",
   "city_slug": "cannes",
   "dates": {
     "final": "1959-03-11",

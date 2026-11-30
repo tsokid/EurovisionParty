@@ -240,7 +240,7 @@ describe('074 publish_runs', () => {
     );
     expect(Object.keys(input).sort()).toEqual(['cms_documents', 'contests', 'countries', 'entries', 'generated_at', 'media']);
     expect(Object.keys(input.contests[0]).sort()).toEqual(
-      ['cancelled', 'city', 'city_slug', 'final_date', 'host_iso', 'indexable', 'semi1_date', 'semi2_date', 'stage', 'year'],
+      ['cancelled', 'city', 'city_el', 'city_in_el', 'city_slug', 'final_date', 'host_iso', 'indexable', 'semi1_date', 'semi2_date', 'stage', 'year'],
     );
     expect(Object.keys(input.countries[0]).sort()).toEqual(['iso', 'name_el', 'name_en', 'related_iso', 'slug']);
     expect(Object.keys(input.entries[0]).sort()).toEqual([

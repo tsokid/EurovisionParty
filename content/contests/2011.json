@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Düsseldorf",
+  "city_el": "Ντίσελντορφ",
+  "city_in_el": "στο Ντίσελντορφ",
   "city_slug": "dusseldorf",
   "dates": {
     "final": "2011-05-14",

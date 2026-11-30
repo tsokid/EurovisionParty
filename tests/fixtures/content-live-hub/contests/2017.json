@@ -936,5 +936,7 @@
   "host_iso": "UA",
   "indexable": true,
   "stage": "archived",
-  "year": 2017
+  "year": 2017,
+  "city_el": "Κίεβο",
+  "city_in_el": "στο Κίεβο"
 }

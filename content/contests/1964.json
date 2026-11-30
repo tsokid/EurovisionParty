@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Copenhagen",
+  "city_el": "Κοπεγχάγη",
+  "city_in_el": "στην Κοπεγχάγη",
   "city_slug": "copenhagen",
   "dates": {
     "final": "1964-03-21",

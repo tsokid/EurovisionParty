@@ -540,5 +540,7 @@
   "host_iso": "EE",
   "indexable": true,
   "stage": "archived",
-  "year": 2002
+  "year": 2002,
+  "city_el": "Ταλίν",
+  "city_in_el": "στο Ταλίν"
 }

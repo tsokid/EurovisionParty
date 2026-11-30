@@ -15,7 +15,9 @@
       "name_en": "Switzerland",
       "points": null,
       "song": "Refrain"
-    }
+    },
+    "city_el": "Λουγκάνο",
+    "city_in_el": "στο Λουγκάνο"
   },
   "1957": {
     "cancelled": false,
@@ -33,7 +35,9 @@
       "name_en": "Netherlands",
       "points": 31,
       "song": "Net als toen"
-    }
+    },
+    "city_el": "Φρανκφούρτη",
+    "city_in_el": "στη Φρανκφούρτη"
   },
   "1958": {
     "cancelled": false,
@@ -51,7 +55,9 @@
       "name_en": "France",
       "points": 27,
       "song": "Dors mon amour"
-    }
+    },
+    "city_el": "Χίλβερσουμ",
+    "city_in_el": "στο Χίλβερσουμ"
   },
   "1959": {
     "cancelled": false,
@@ -69,7 +75,9 @@
       "name_en": "Netherlands",
       "points": 21,
       "song": "Een beetje"
-    }
+    },
+    "city_el": "Κάννες",
+    "city_in_el": "στις Κάννες"
   },
   "1960": {
     "cancelled": false,
@@ -87,7 +95,9 @@
       "name_en": "France",
       "points": 32,
       "song": "Tom Pillibi"
-    }
+    },
+    "city_el": "Λονδίνο",
+    "city_in_el": "στο Λονδίνο"
   },
   "1961": {
     "cancelled": false,
@@ -105,7 +115,9 @@
       "name_en": "Luxembourg",
       "points": 31,
       "song": "Nous les amoureux"
-    }
+    },
+    "city_el": "Κάννες",
+    "city_in_el": "στις Κάννες"
   },
   "1962": {
     "cancelled": false,
@@ -123,7 +135,9 @@
       "name_en": "France",
       "points": 26,
       "song": "Un premier amour"
-    }
+    },
+    "city_el": "Πόλη του Λουξεμβούργου",
+    "city_in_el": "στην Πόλη του Λουξεμβούργου"
   },
   "1963": {
     "cancelled": false,
@@ -141,7 +155,9 @@
       "name_en": "Denmark",
       "points": 42,
       "song": "Dansevise"
-    }
+    },
+    "city_el": "Λονδίνο",
+    "city_in_el": "στο Λονδίνο"
   },
   "1964": {
     "cancelled": false,
@@ -159,7 +175,9 @@
       "name_en": "Italy",
       "points": 49,
       "song": "Non ho l'età"
-    }
+    },
+    "city_el": "Κοπεγχάγη",
+    "city_in_el": "στην Κοπεγχάγη"
   },
   "1965": {
     "cancelled": false,
@@ -177,7 +195,9 @@
       "name_en": "Luxembourg",
       "points": 32,
       "song": "Poupée de cire, poupée de son"
-    }
+    },
+    "city_el": "Νάπολη",
+    "city_in_el": "στη Νάπολη"
   },
   "1966": {
     "cancelled": false,
@@ -195,7 +215,9 @@
       "name_en": "Austria",
       "points": 31,
       "song": "Merci, Chérie"
-    }
+    },
+    "city_el": "Πόλη του Λουξεμβούργου",
+    "city_in_el": "στην Πόλη του Λουξεμβούργου"
   },
   "1967": {
     "cancelled": false,
@@ -213,7 +235,9 @@
       "name_en": "United Kingdom",
       "points": 47,
       "song": "Puppet on a String"
-    }
+    },
+    "city_el": "Βιέννη",
+    "city_in_el": "στη Βιέννη"
   },
   "1968": {
     "cancelled": false,
@@ -231,7 +255,9 @@
       "name_en": "Spain",
       "points": 29,
       "song": "La La La"
-    }
+    },
+    "city_el": "Λονδίνο",
+    "city_in_el": "στο Λονδίνο"
   },
   "1969": {
     "cancelled": false,
@@ -274,7 +300,9 @@
       "name_en": "Spain",
       "points": 18,
       "song": "Vivo cantando"
-    }
+    },
+    "city_el": "Μαδρίτη",
+    "city_in_el": "στη Μαδρίτη"
   },
   "1970": {
     "cancelled": false,
@@ -292,7 +320,9 @@
       "name_en": "Ireland",
       "points": 32,
       "song": "All Kinds of Everything"
-    }
+    },
+    "city_el": "Άμστερνταμ",
+    "city_in_el": "στο Άμστερνταμ"
   },
   "1971": {
     "cancelled": false,
@@ -310,7 +340,9 @@
       "name_en": "Monaco",
       "points": 128,
       "song": "Un banc, un arbre, une rue"
-    }
+    },
+    "city_el": "Δουβλίνο",
+    "city_in_el": "στο Δουβλίνο"
   },
   "1972": {
     "cancelled": false,
@@ -328,7 +360,9 @@
       "name_en": "Luxembourg",
       "points": 128,
       "song": "Après toi"
-    }
+    },
+    "city_el": "Εδιμβούργο",
+    "city_in_el": "στο Εδιμβούργο"
   },
   "1973": {
     "cancelled": false,
@@ -346,7 +380,9 @@
       "name_en": "Luxembourg",
       "points": 129,
       "song": "Tu te reconnaîtras"
-    }
+    },
+    "city_el": "Πόλη του Λουξεμβούργου",
+    "city_in_el": "στην Πόλη του Λουξεμβούργου"
   },
   "1974": {
     "cancelled": false,
@@ -364,7 +400,9 @@
       "name_en": "Sweden",
       "points": 24,
       "song": "Waterloo"
-    }
+    },
+    "city_el": "Μπράιτον",
+    "city_in_el": "στο Μπράιτον"
   },
   "1975": {
     "cancelled": false,
@@ -382,7 +420,9 @@
       "name_en": "Netherlands",
       "points": 152,
       "song": "Ding-a-dong"
-    }
+    },
+    "city_el": "Στοκχόλμη",
+    "city_in_el": "στη Στοκχόλμη"
   },
   "1976": {
     "cancelled": false,
@@ -400,7 +440,9 @@
       "name_en": "United Kingdom",
       "points": 164,
       "song": "Save Your Kisses for Me"
-    }
+    },
+    "city_el": "Χάγη",
+    "city_in_el": "στη Χάγη"
   },
   "1977": {
     "cancelled": false,
@@ -418,7 +460,9 @@
       "name_en": "France",
       "points": 136,
       "song": "L'Oiseau et l'Enfant"
-    }
+    },
+    "city_el": "Λονδίνο",
+    "city_in_el": "στο Λονδίνο"
   },
   "1978": {
     "cancelled": false,
@@ -436,7 +480,9 @@
       "name_en": "Israel",
       "points": 157,
       "song": "A-Ba-Ni-Bi"
-    }
+    },
+    "city_el": "Παρίσι",
+    "city_in_el": "στο Παρίσι"
   },
   "1979": {
     "cancelled": false,
@@ -454,7 +500,9 @@
       "name_en": "Israel",
       "points": 125,
       "song": "Hallelujah"
-    }
+    },
+    "city_el": "Ιερουσαλήμ",
+    "city_in_el": "στην Ιερουσαλήμ"
   },
   "1980": {
     "cancelled": false,
@@ -472,7 +520,9 @@
       "name_en": "Ireland",
       "points": 143,
       "song": "What's Another Year"
-    }
+    },
+    "city_el": "Χάγη",
+    "city_in_el": "στη Χάγη"
   },
   "1981": {
     "cancelled": false,
@@ -490,7 +540,9 @@
       "name_en": "United Kingdom",
       "points": 136,
       "song": "Making Your Mind Up"
-    }
+    },
+    "city_el": "Δουβλίνο",
+    "city_in_el": "στο Δουβλίνο"
   },
   "1982": {
     "cancelled": false,
@@ -508,7 +560,9 @@
       "name_en": "Germany",
       "points": 161,
       "song": "Ein bißchen Frieden"
-    }
+    },
+    "city_el": "Χάρογκεϊτ",
+    "city_in_el": "στο Χάρογκεϊτ"
   },
   "1983": {
     "cancelled": false,
@@ -526,7 +580,9 @@
       "name_en": "Luxembourg",
       "points": 142,
       "song": "Si la vie est cadeau"
-    }
+    },
+    "city_el": "Μόναχο",
+    "city_in_el": "στο Μόναχο"
   },
   "1984": {
     "cancelled": false,
@@ -544,7 +600,9 @@
       "name_en": "Sweden",
       "points": 145,
       "song": "Diggi-Loo Diggi-Ley"
-    }
+    },
+    "city_el": "Πόλη του Λουξεμβούργου",
+    "city_in_el": "στην Πόλη του Λουξεμβούργου"
   },
   "1985": {
     "cancelled": false,
@@ -562,7 +620,9 @@
       "name_en": "Norway",
       "points": 123,
       "song": "La det swinge"
-    }
+    },
+    "city_el": "Γκέτεμποργκ",
+    "city_in_el": "στο Γκέτεμποργκ"
   },
   "1986": {
     "cancelled": false,
@@ -580,7 +640,9 @@
       "name_en": "Belgium",
       "points": 176,
       "song": "J'aime la vie"
-    }
+    },
+    "city_el": "Μπέργκεν",
+    "city_in_el": "στο Μπέργκεν"
   },
   "1987": {
     "cancelled": false,
@@ -598,7 +660,9 @@
       "name_en": "Ireland",
       "points": 172,
       "song": "Hold Me Now"
-    }
+    },
+    "city_el": "Βρυξέλλες",
+    "city_in_el": "στις Βρυξέλλες"
   },
   "1988": {
     "cancelled": false,
@@ -616,7 +680,9 @@
       "name_en": "Switzerland",
       "points": 137,
       "song": "Ne partez pas sans moi"
-    }
+    },
+    "city_el": "Δουβλίνο",
+    "city_in_el": "στο Δουβλίνο"
   },
   "1989": {
     "cancelled": false,
@@ -634,7 +700,9 @@
       "name_en": "Yugoslavia",
       "points": 137,
       "song": "Rock Me"
-    }
+    },
+    "city_el": "Λωζάνη",
+    "city_in_el": "στη Λωζάνη"
   },
   "1990": {
     "cancelled": false,
@@ -652,7 +720,9 @@
       "name_en": "Italy",
       "points": 149,
       "song": "Insieme: 1992"
-    }
+    },
+    "city_el": "Ζάγκρεμπ",
+    "city_in_el": "στο Ζάγκρεμπ"
   },
   "1991": {
     "cancelled": false,
@@ -670,7 +740,9 @@
       "name_en": "Sweden",
       "points": 146,
       "song": "Fångad av en stormvind"
-    }
+    },
+    "city_el": "Ρώμη",
+    "city_in_el": "στη Ρώμη"
   },
   "1992": {
     "cancelled": false,
@@ -688,7 +760,9 @@
       "name_en": "Ireland",
       "points": 155,
       "song": "Why Me"
-    }
+    },
+    "city_el": "Μάλμε",
+    "city_in_el": "στο Μάλμε"
   },
   "1993": {
     "cancelled": false,
@@ -706,7 +780,9 @@
       "name_en": "Ireland",
       "points": 187,
       "song": "In Your Eyes"
-    }
+    },
+    "city_el": "Μίλστριτ",
+    "city_in_el": "στο Μίλστριτ"
   },
   "1994": {
     "cancelled": false,
@@ -724,7 +800,9 @@
       "name_en": "Ireland",
       "points": 226,
       "song": "Rock 'n' Roll Kids"
-    }
+    },
+    "city_el": "Δουβλίνο",
+    "city_in_el": "στο Δουβλίνο"
   },
   "1995": {
     "cancelled": false,
@@ -742,7 +820,9 @@
       "name_en": "Norway",
       "points": 148,
       "song": "Nocturne"
-    }
+    },
+    "city_el": "Δουβλίνο",
+    "city_in_el": "στο Δουβλίνο"
   },
   "1996": {
     "cancelled": false,
@@ -760,7 +840,9 @@
       "name_en": "Ireland",
       "points": 162,
       "song": "The Voice"
-    }
+    },
+    "city_el": "Όσλο",
+    "city_in_el": "στο Όσλο"
   },
   "1997": {
     "cancelled": false,
@@ -778,7 +860,9 @@
       "name_en": "United Kingdom",
       "points": 227,
       "song": "Love Shine a Light"
-    }
+    },
+    "city_el": "Δουβλίνο",
+    "city_in_el": "στο Δουβλίνο"
   },
   "1998": {
     "cancelled": false,
@@ -796,7 +880,9 @@
       "name_en": "Israel",
       "points": 172,
       "song": "Diva"
-    }
+    },
+    "city_el": "Μπέρμιγχαμ",
+    "city_in_el": "στο Μπέρμιγχαμ"
   },
   "1999": {
     "cancelled": false,
@@ -814,7 +900,9 @@
       "name_en": "Sweden",
       "points": 163,
       "song": "Take Me to Your Heaven"
-    }
+    },
+    "city_el": "Ιερουσαλήμ",
+    "city_in_el": "στην Ιερουσαλήμ"
   },
   "2000": {
     "cancelled": false,
@@ -832,7 +920,9 @@
       "name_en": "Denmark",
       "points": 195,
       "song": "Fly on the Wings of Love"
-    }
+    },
+    "city_el": "Στοκχόλμη",
+    "city_in_el": "στη Στοκχόλμη"
   },
   "2001": {
     "cancelled": false,
@@ -850,7 +940,9 @@
       "name_en": "Estonia",
       "points": 198,
       "song": "Everybody"
-    }
+    },
+    "city_el": "Κοπεγχάγη",
+    "city_in_el": "στην Κοπεγχάγη"
   },
   "2002": {
     "cancelled": false,
@@ -868,7 +960,9 @@
       "name_en": "Latvia",
       "points": 176,
       "song": "I Wanna"
-    }
+    },
+    "city_el": "Ταλίν",
+    "city_in_el": "στο Ταλίν"
   },
   "2003": {
     "cancelled": false,
@@ -886,7 +980,9 @@
       "name_en": "Turkey",
       "points": 167,
       "song": "Everyway That I Can"
-    }
+    },
+    "city_el": "Ρίγα",
+    "city_in_el": "στη Ρίγα"
   },
   "2004": {
     "cancelled": false,
@@ -904,7 +1000,9 @@
       "name_en": "Ukraine",
       "points": 280,
       "song": "Wild Dances"
-    }
+    },
+    "city_el": "Κωνσταντινούπολη",
+    "city_in_el": "στην Κωνσταντινούπολη"
   },
   "2005": {
     "cancelled": false,
@@ -922,7 +1020,9 @@
       "name_en": "Greece",
       "points": 230,
       "song": "My Number One"
-    }
+    },
+    "city_el": "Κίεβο",
+    "city_in_el": "στο Κίεβο"
   },
   "2006": {
     "cancelled": false,
@@ -940,7 +1040,9 @@
       "name_en": "Finland",
       "points": 292,
       "song": "Hard Rock Hallelujah"
-    }
+    },
+    "city_el": "Αθήνα",
+    "city_in_el": "στην Αθήνα"
   },
   "2007": {
     "cancelled": false,
@@ -958,7 +1060,9 @@
       "name_en": "Serbia",
       "points": 268,
       "song": "Molitva"
-    }
+    },
+    "city_el": "Ελσίνκι",
+    "city_in_el": "στο Ελσίνκι"
   },
   "2008": {
     "cancelled": false,
@@ -976,7 +1080,9 @@
       "name_en": "Russia",
       "points": 272,
       "song": "Believe"
-    }
+    },
+    "city_el": "Βελιγράδι",
+    "city_in_el": "στο Βελιγράδι"
   },
   "2009": {
     "cancelled": false,
@@ -994,7 +1100,9 @@
       "name_en": "Norway",
       "points": 387,
       "song": "Fairytale"
-    }
+    },
+    "city_el": "Μόσχα",
+    "city_in_el": "στη Μόσχα"
   },
   "2010": {
     "cancelled": false,
@@ -1012,7 +1120,9 @@
       "name_en": "Germany",
       "points": 246,
       "song": "Satellite"
-    }
+    },
+    "city_el": "Όσλο",
+    "city_in_el": "στο Όσλο"
   },
   "2011": {
     "cancelled": false,
@@ -1030,7 +1140,9 @@
       "name_en": "Azerbaijan",
       "points": 221,
       "song": "Running Scared"
-    }
+    },
+    "city_el": "Ντίσελντορφ",
+    "city_in_el": "στο Ντίσελντορφ"
   },
   "2012": {
     "cancelled": false,
@@ -1048,7 +1160,9 @@
       "name_en": "Sweden",
       "points": 372,
       "song": "Euphoria"
-    }
+    },
+    "city_el": "Μπακού",
+    "city_in_el": "στο Μπακού"
   },
   "2013": {
     "cancelled": false,
@@ -1066,7 +1180,9 @@
       "name_en": "Denmark",
       "points": 281,
       "song": "Only Teardrops"
-    }
+    },
+    "city_el": "Μάλμε",
+    "city_in_el": "στο Μάλμε"
   },
   "2014": {
     "cancelled": false,
@@ -1084,7 +1200,9 @@
       "name_en": "Austria",
       "points": 290,
       "song": "Rise Like a Phoenix"
-    }
+    },
+    "city_el": "Κοπεγχάγη",
+    "city_in_el": "στην Κοπεγχάγη"
   },
   "2015": {
     "cancelled": false,
@@ -1102,7 +1220,9 @@
       "name_en": "Sweden",
       "points": 365,
       "song": "Heroes"
-    }
+    },
+    "city_el": "Βιέννη",
+    "city_in_el": "στη Βιέννη"
   },
   "2016": {
     "cancelled": false,
@@ -1120,7 +1240,9 @@
       "name_en": "Ukraine",
       "points": 534,
       "song": "1944"
-    }
+    },
+    "city_el": "Στοκχόλμη",
+    "city_in_el": "στη Στοκχόλμη"
   },
   "2017": {
     "cancelled": false,
@@ -1138,7 +1260,9 @@
       "name_en": "Portugal",
       "points": 758,
       "song": "Amar pelos dois"
-    }
+    },
+    "city_el": "Κίεβο",
+    "city_in_el": "στο Κίεβο"
   },
   "2018": {
     "cancelled": false,
@@ -1156,7 +1280,9 @@
       "name_en": "Israel",
       "points": 529,
       "song": "Toy"
-    }
+    },
+    "city_el": "Λισαβόνα",
+    "city_in_el": "στη Λισαβόνα"
   },
   "2019": {
     "cancelled": false,
@@ -1174,7 +1300,9 @@
       "name_en": "Netherlands",
       "points": 498,
       "song": "Arcade"
-    }
+    },
+    "city_el": "Τελ Αβίβ",
+    "city_in_el": "στο Τελ Αβίβ"
   },
   "2020": {
     "cancelled": true,
@@ -1185,7 +1313,9 @@
     "host_iso": "NL",
     "indexable": true,
     "stage": "archived",
-    "winner": null
+    "winner": null,
+    "city_el": "Ρότερνταμ",
+    "city_in_el": "στο Ρότερνταμ"
   },
   "2021": {
     "cancelled": false,
@@ -1203,7 +1333,9 @@
       "name_en": "Italy",
       "points": 524,
       "song": "Zitti e buoni"
-    }
+    },
+    "city_el": "Ρότερνταμ",
+    "city_in_el": "στο Ρότερνταμ"
   },
   "2022": {
     "cancelled": false,
@@ -1221,7 +1353,9 @@
       "name_en": "Ukraine",
       "points": 631,
       "song": "Stefania"
-    }
+    },
+    "city_el": "Τορίνο",
+    "city_in_el": "στο Τορίνο"
   },
   "2023": {
     "cancelled": false,
@@ -1239,7 +1373,9 @@
       "name_en": "Sweden",
       "points": 583,
       "song": "Tattoo"
-    }
+    },
+    "city_el": "Λίβερπουλ",
+    "city_in_el": "στο Λίβερπουλ"
   },
   "2024": {
     "cancelled": false,
@@ -1257,7 +1393,9 @@
       "name_en": "Switzerland",
       "points": 591,
       "song": "The Code"
-    }
+    },
+    "city_el": "Μάλμε",
+    "city_in_el": "στο Μάλμε"
   },
   "2025": {
     "cancelled": false,
@@ -1275,7 +1413,9 @@
       "name_en": "Austria",
       "points": 436,
       "song": "Wasted Love"
-    }
+    },
+    "city_el": "Βασιλεία",
+    "city_in_el": "στη Βασιλεία"
   },
   "2026": {
     "cancelled": false,
@@ -1293,7 +1433,9 @@
       "name_en": "Bulgaria",
       "points": 516,
       "song": "Bangaranga"
-    }
+    },
+    "city_el": "Βιέννη",
+    "city_in_el": "στη Βιέννη"
   },
   "2027": {
     "cancelled": false,
@@ -1304,6 +1446,8 @@
     "host_iso": "BG",
     "indexable": false,
     "stage": "upcoming",
-    "winner": null
+    "winner": null,
+    "city_el": "Μπουργκάς",
+    "city_in_el": "στο Μπουργκάς"
   }
 }

@@ -496,5 +496,7 @@
   "host_iso": "IT",
   "indexable": true,
   "stage": "archived",
-  "year": 1991
+  "year": 1991,
+  "city_el": "Ρώμη",
+  "city_in_el": "στη Ρώμη"
 }

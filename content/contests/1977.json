@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "London",
+  "city_el": "Λονδίνο",
+  "city_in_el": "στο Λονδίνο",
   "city_slug": "london",
   "dates": {
     "final": "1977-05-07",

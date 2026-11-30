@@ -518,5 +518,7 @@
   "host_iso": "NO",
   "indexable": true,
   "stage": "archived",
-  "year": 1996
+  "year": 1996,
+  "city_el": "Όσλο",
+  "city_in_el": "στο Όσλο"
 }

@@ -826,5 +826,7 @@
   "host_iso": "SE",
   "indexable": true,
   "stage": "archived",
-  "year": 2024
+  "year": 2024,
+  "city_el": "Μάλμε",
+  "city_in_el": "στο Μάλμε"
 }

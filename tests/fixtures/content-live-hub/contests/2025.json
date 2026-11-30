@@ -826,5 +826,7 @@
   "host_iso": "CH",
   "indexable": true,
   "stage": "archived",
-  "year": 2025
+  "year": 2025,
+  "city_el": "Βασιλεία",
+  "city_in_el": "στη Βασιλεία"
 }

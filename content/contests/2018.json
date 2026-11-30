@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Lisbon",
+  "city_el": "Λισαβόνα",
+  "city_in_el": "στη Λισαβόνα",
   "city_slug": "lisbon",
   "dates": {
     "final": "2018-05-12",

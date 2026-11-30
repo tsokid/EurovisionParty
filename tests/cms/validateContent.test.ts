@@ -91,14 +91,13 @@ describe('hardcoded live-contest year/city (warning, never an error)', () => {
 
   it('defaults to the live contest in content/site.json, not a pinned year', () => {
     const site = JSON.parse(readFileSync(join(__dirname, '../../content/site.json'), 'utf8')) as {
-      current: { year: number; city: string; city_slug: string };
+      current: { year: number; city: string; city_el?: string | null };
     };
     const facts = liveContestFacts();
     expect(facts.year).toBe(site.current.year);
     expect(facts.cities).toContain(site.current.city);
-    // en and el names (one when the city has no Greek form): not tied to a CITY_EL entry.
-    const { city, city_slug } = site.current;
-    expect(facts.cities).toEqual([...new Set([city, cityName('el', city_slug, city).name])]);
+    // en and el names (one when the contest has no Greek form), from the contest data (111).
+    expect(facts.cities).toEqual([...new Set([site.current.city, cityName('el', site.current).name])]);
   });
 
   it('works for a host city with no Greek form (one name)', () => {

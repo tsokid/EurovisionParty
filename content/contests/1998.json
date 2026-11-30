@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Birmingham",
+  "city_el": "Μπέρμιγχαμ",
+  "city_in_el": "στο Μπέρμιγχαμ",
   "city_slug": "birmingham",
   "dates": {
     "final": "1998-05-09",

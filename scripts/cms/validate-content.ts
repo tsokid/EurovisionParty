@@ -130,9 +130,9 @@ export function mediaRefReport(contentDir: string, mediaDir: string): { errors: 
 export type LiveContestFacts = ValidationContext;
 
 export function liveContestFacts(sitePath = resolve(ROOT, 'content/site.json')): LiveContestFacts {
-  const site = JSON.parse(readFileSync(sitePath, 'utf8')) as { current: { year: number; city: string; city_slug: string } };
-  const { year, city, city_slug } = site.current;
-  return { year, cities: [...new Set([city, cityName('el', city_slug, city).name])] };
+  const site = JSON.parse(readFileSync(sitePath, 'utf8')) as { current: { year: number; city: string; city_el?: string | null; city_in_el?: string | null } };
+  const { year, city } = site.current;
+  return { year, cities: [...new Set([city, cityName('el', site.current).name])] };
 }
 
 const INDEX_FILE = 'index.json';

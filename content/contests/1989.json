@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Lausanne",
+  "city_el": "Λωζάνη",
+  "city_in_el": "στη Λωζάνη",
   "city_slug": "lausanne",
   "dates": {
     "final": "1989-05-06",

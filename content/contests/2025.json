@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Basel",
+  "city_el": "Βασιλεία",
+  "city_in_el": "στη Βασιλεία",
   "city_slug": "basel",
   "dates": {
     "final": "2025-05-17",

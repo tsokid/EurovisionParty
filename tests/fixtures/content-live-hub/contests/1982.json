@@ -408,5 +408,7 @@
   "host_iso": "GB",
   "indexable": true,
   "stage": "archived",
-  "year": 1982
+  "year": 1982,
+  "city_el": "Χάρογκεϊτ",
+  "city_in_el": "στο Χάρογκεϊτ"
 }

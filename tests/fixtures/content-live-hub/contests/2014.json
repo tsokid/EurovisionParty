@@ -826,5 +826,7 @@
   "host_iso": "DK",
   "indexable": true,
   "stage": "archived",
-  "year": 2014
+  "year": 2014,
+  "city_el": "Κοπεγχάγη",
+  "city_in_el": "στην Κοπεγχάγη"
 }

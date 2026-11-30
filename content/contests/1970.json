@@ -1,6 +1,8 @@
 {
   "cancelled": false,
   "city": "Amsterdam",
+  "city_el": "Άμστερνταμ",
+  "city_in_el": "στο Άμστερνταμ",
   "city_slug": "amsterdam",
   "dates": {
     "final": "1970-03-21",

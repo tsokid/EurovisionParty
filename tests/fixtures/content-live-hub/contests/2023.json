@@ -826,5 +826,7 @@
   "host_iso": "GB",
   "indexable": true,
   "stage": "archived",
-  "year": 2023
+  "year": 2023,
+  "city_el": "Λίβερπουλ",
+  "city_in_el": "στο Λίβερπουλ"
 }

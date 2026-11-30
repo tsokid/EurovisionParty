@@ -364,5 +364,7 @@
   "host_iso": "GB",
   "indexable": true,
   "stage": "archived",
-  "year": 1963
+  "year": 1963,
+  "city_el": "Λονδίνο",
+  "city_in_el": "στο Λονδίνο"
 }

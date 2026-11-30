@@ -20,6 +20,9 @@ export interface CurrentContest {
   /** English city name, e.g. "Vienna". */
   city: string;
   citySlug: string;
+  /** The city in Greek and "in the city" in Greek (111); null: not set. */
+  cityEl: string | null;
+  cityInEl: string | null;
   finalDate: string | null;
   semi1Date: string | null;
   semi2Date: string | null;
@@ -45,6 +48,8 @@ export function toCurrentContest(c: SiteCurrentContest): CurrentContest {
       year: c.year,
       city: c.city,
       citySlug: c.city_slug,
+      cityEl: c.city_el ?? null,
+      cityInEl: c.city_in_el ?? null,
       finalDate: c.dates.final,
       semi1Date: c.dates.semi1,
       semi2Date: c.dates.semi2,

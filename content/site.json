@@ -2,6 +2,8 @@
   "current": {
     "announced_count": 0,
     "city": "Burgas",
+    "city_el": "Μπουργκάς",
+    "city_in_el": "στο Μπουργκάς",
     "city_slug": "burgas",
     "dates": {
       "final": "2027-05-15",

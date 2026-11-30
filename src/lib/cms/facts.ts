@@ -78,7 +78,7 @@ export function factValues(t: FactTables, locale: Locale): (fact: Fact) => strin
     switch (field) {
       case 'year': return String(year);
       case 'date': return c.final_date ? formatDate(c.final_date, locale) : undefined;
-      case 'city': return cityName(locale, c.city_slug, c.city).name;
+      case 'city': return cityName(locale, c).name;
       case 'host': { const h = c.host_iso ? names.get(c.host_iso) : undefined; return h && name(h); }
       case 'country': return w ? joinList([w, ...c.co_winners].map(name), locale) : undefined;
       case 'artist': return w?.artist ?? undefined;
@@ -162,7 +162,7 @@ export function factValues(t: FactTables, locale: Locale): (fact: Fact) => strin
     // current: the live contest from site.json (its row may not have a winner yet).
     const cur = t.site.current;
     if (fact.field === 'year') return String(cur.year);
-    if (fact.field === 'city') return cityName(locale, cur.city_slug, cur.city).name;
+    if (fact.field === 'city') return cityName(locale, cur).name;
     if (fact.field === 'host') return cur.host ? name(cur.host) : undefined;
     if (fact.field === 'date') return cur.dates.final ? formatDate(cur.dates.final, locale) : undefined;
     return yearValue(cur.year, fact.field);

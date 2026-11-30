@@ -13,61 +13,17 @@ import { fit, TITLE_MAX, DESCRIPTION_MAX } from './archiveCopy';
 
 // ─── Cities ─────────────────────────────────────────────────────────────────
 
-/** Greek name and "in <city>" phrase per city_slug (preposition follows the noun's gender). */
-export const CITY_EL: Record<string, { name: string; in: string }> = {
-  amsterdam: { name: 'Άμστερνταμ', in: 'στο Άμστερνταμ' },
-  athens: { name: 'Αθήνα', in: 'στην Αθήνα' },
-  baku: { name: 'Μπακού', in: 'στο Μπακού' },
-  basel: { name: 'Βασιλεία', in: 'στη Βασιλεία' },
-  belgrade: { name: 'Βελιγράδι', in: 'στο Βελιγράδι' },
-  bergen: { name: 'Μπέργκεν', in: 'στο Μπέργκεν' },
-  birmingham: { name: 'Μπέρμιγχαμ', in: 'στο Μπέρμιγχαμ' },
-  brighton: { name: 'Μπράιτον', in: 'στο Μπράιτον' },
-  brussels: { name: 'Βρυξέλλες', in: 'στις Βρυξέλλες' },
-  burgas: { name: 'Μπουργκάς', in: 'στο Μπουργκάς' },
-  cannes: { name: 'Κάννες', in: 'στις Κάννες' },
-  copenhagen: { name: 'Κοπεγχάγη', in: 'στην Κοπεγχάγη' },
-  dublin: { name: 'Δουβλίνο', in: 'στο Δουβλίνο' },
-  dusseldorf: { name: 'Ντίσελντορφ', in: 'στο Ντίσελντορφ' },
-  edinburgh: { name: 'Εδιμβούργο', in: 'στο Εδιμβούργο' },
-  frankfurt: { name: 'Φρανκφούρτη', in: 'στη Φρανκφούρτη' },
-  gothenburg: { name: 'Γκέτεμποργκ', in: 'στο Γκέτεμποργκ' },
-  harrogate: { name: 'Χάρογκεϊτ', in: 'στο Χάρογκεϊτ' },
-  helsinki: { name: 'Ελσίνκι', in: 'στο Ελσίνκι' },
-  hilversum: { name: 'Χίλβερσουμ', in: 'στο Χίλβερσουμ' },
-  istanbul: { name: 'Κωνσταντινούπολη', in: 'στην Κωνσταντινούπολη' },
-  jerusalem: { name: 'Ιερουσαλήμ', in: 'στην Ιερουσαλήμ' },
-  kyiv: { name: 'Κίεβο', in: 'στο Κίεβο' },
-  lausanne: { name: 'Λωζάνη', in: 'στη Λωζάνη' },
-  lisbon: { name: 'Λισαβόνα', in: 'στη Λισαβόνα' },
-  liverpool: { name: 'Λίβερπουλ', in: 'στο Λίβερπουλ' },
-  london: { name: 'Λονδίνο', in: 'στο Λονδίνο' },
-  lugano: { name: 'Λουγκάνο', in: 'στο Λουγκάνο' },
-  'luxembourg-city': { name: 'Πόλη του Λουξεμβούργου', in: 'στην Πόλη του Λουξεμβούργου' },
-  madrid: { name: 'Μαδρίτη', in: 'στη Μαδρίτη' },
-  malmo: { name: 'Μάλμε', in: 'στο Μάλμε' },
-  millstreet: { name: 'Μίλστριτ', in: 'στο Μίλστριτ' },
-  moscow: { name: 'Μόσχα', in: 'στη Μόσχα' },
-  munich: { name: 'Μόναχο', in: 'στο Μόναχο' },
-  naples: { name: 'Νάπολη', in: 'στη Νάπολη' },
-  oslo: { name: 'Όσλο', in: 'στο Όσλο' },
-  paris: { name: 'Παρίσι', in: 'στο Παρίσι' },
-  riga: { name: 'Ρίγα', in: 'στη Ρίγα' },
-  rome: { name: 'Ρώμη', in: 'στη Ρώμη' },
-  rotterdam: { name: 'Ρότερνταμ', in: 'στο Ρότερνταμ' },
-  stockholm: { name: 'Στοκχόλμη', in: 'στη Στοκχόλμη' },
-  tallinn: { name: 'Ταλίν', in: 'στο Ταλίν' },
-  'tel-aviv': { name: 'Τελ Αβίβ', in: 'στο Τελ Αβίβ' },
-  'the-hague': { name: 'Χάγη', in: 'στη Χάγη' },
-  turin: { name: 'Τορίνο', in: 'στο Τορίνο' },
-  vienna: { name: 'Βιέννη', in: 'στη Βιέννη' }, // fact: Greek name of a host city (lookup table)
-  zagreb: { name: 'Ζάγκρεμπ', in: 'στο Ζάγκρεμπ' },
-};
+/** A contest's city as the site names it: from the contest data (111, edited in Contests). */
+export type CityFacts = { city: string; city_el?: string | null; city_in_el?: string | null };
 
-/** Localized city name and "in <city>" phrase; EL falls back to the English name. */
-export function cityName(locale: Locale, citySlug: string, cityEn: string): { name: string; in: string } {
-  if (locale === 'en') return { name: cityEn, in: `in ${cityEn}` };
-  return CITY_EL[citySlug] ?? { name: cityEn, in: `στο ${cityEn}` };
+/**
+ * The city's name and "in the city" in the page's language. Greek comes from
+ * the contest (city_el, city_in_el); without them the English name is used.
+ */
+export function cityName(locale: Locale, c: CityFacts): { name: string; in: string } {
+  if (locale === 'en') return { name: c.city, in: `in ${c.city}` };
+  const name = c.city_el?.trim() || c.city;
+  return { name, in: c.city_in_el?.trim() || `στο ${name}` };
 }
 
 /** The entry count followed by a space, or nothing before any entry exists (no "0 entries"). */
@@ -162,7 +118,7 @@ export interface HubFacts {
 
 export function hubFacts(contest: ContestSnapshot, locale: Locale): HubFacts {
   const { entries } = contest;
-  const city = cityName(locale, contest.city_slug, contest.city);
+  const city = cityName(locale, contest);
   const hostEntry = entries.find((e) => e.iso === contest.host_iso);
   const top = entries.find((e) => e.final_place === 1 && e.total_points != null);
   const inSemi = entries.filter((e) => e.semi != null);

@@ -518,5 +518,7 @@
   "host_iso": "IL",
   "indexable": true,
   "stage": "archived",
-  "year": 1999
+  "year": 1999,
+  "city_el": "Ιερουσαλήμ",
+  "city_in_el": "στην Ιερουσαλήμ"
 }
