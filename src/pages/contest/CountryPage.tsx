@@ -22,7 +22,7 @@ import { byDecade, type ResultColumn } from './table';
 import ResultsTable, { AnchorNav, Lead } from './ResultsTable';
 import { DecadeBlock, LinkCard } from './StageBits';
 import { EditorialBlocks, EditorialTop } from './EditorialLayer';
-import { editorialDescription, editorialHero, useEditorial } from './editorialContent';
+import { editorialDescription, editorialHero, useEditorialState } from './editorialContent';
 import { mergeFaqJsonLd } from '../../components/cms/extraFaq';
 import { editorialDocId } from '../../../supabase/functions/_shared/cms/pagesIndex';
 
@@ -63,7 +63,8 @@ function CountryBody({ data, locale }: { data: CountryData; locale: Locale }) {
   const completed = new Set(completedContests(contests).map((c) => c.year));
   const f = countryFacts(country, locale, completed);
   const path = countryPath(slug);
-  const editorial = useEditorial(editorialDocId('country', country.iso));
+  const { editorial, pending } = useEditorialState(editorialDocId('country', country.iso));
+  if (pending) return <ContentPending locale={locale} />;
   const name = (x: { name_en: string; name_el: string }) => (locale === 'el' ? x.name_el : x.name_en);
 
   const crumbs: Crumb[] = [

@@ -17,10 +17,22 @@ export interface Editorial {
   metaDescription?: string;
 }
 
+/**
+ * The page's editorial in the active locale (null: none), and whether it is
+ * still loading. A page shows its body only once `pending` is false, so an
+ * editorial that arrives after a client navigation does not push the data
+ * tables down (CMS 3c leftover "no layout shift when editorial loads"). On
+ * the server and after hydration it is never pending; a page with no
+ * editorial knows it from the cached index at once.
+ */
+export function useEditorialState(docId: string): { editorial: Editorial | null; pending: boolean } {
+  const state = usePageContent<Editorial>(docId, { optional: true });
+  return { editorial: state.status === 'ready' ? state.data : null, pending: state.status === 'loading' };
+}
+
 /** The page's editorial in the active locale, or null (none, or not loaded yet). */
 export function useEditorial(docId: string): Editorial | null {
-  const state = usePageContent<Editorial>(docId, { optional: true });
-  return state.status === 'ready' ? state.data : null;
+  return useEditorialState(docId).editorial;
 }
 
 /** The editorial's own text for a hero field when set (not blank), else the page's templated one. */

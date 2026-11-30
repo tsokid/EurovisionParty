@@ -245,6 +245,29 @@ describe('Pages module: editorial groups', () => {
     await waitFor(() => expect(within(screen.getByTestId("form-panel")).getByText(/Same meta description as "faq"/)).toBeTruthy());
     expect(screen.getByText(/1 λάθος/)).toBeTruthy();
   });
+
+  // CMS 3c leftover «remove editorial»: an empty editorial renders like none.
+  it('«Αφαίρεση editorial» empties the doc after a confirmation; the draft then saves it', async () => {
+    h.drafts['archive-2005'] = {
+      doc_id: 'archive-2005', doc_type: 'archive-editorial', updated_at: '2026-10-30T09:15:00Z',
+      data: { en: editorial({ intro: 'Hi', heroTitle: 'Kyiv' }), el: editorial({ intro: 'Γεια' }) },
+    };
+    render(<Pages docId="archive-2005" onOpen={vi.fn()} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Αφαίρεση editorial' }));
+    const dialog = await screen.findByRole('alertdialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Αφαίρεση editorial' }));
+    await waitFor(() => {
+      const saves = h.rpc.mock.calls.filter(([n]) => n === 'cms_save').map(([, a]) => (a as { p_data: unknown }).p_data);
+      expect(saves.at(-1)).toEqual(emptyEditorialDoc());
+    }, { timeout: 5000 });
+    expect(screen.queryByRole('button', { name: 'Αφαίρεση editorial' })).toBeNull();
+  });
+
+  it('a static page has no «Αφαίρεση editorial»', async () => {
+    render(<Pages docId="faq" onOpen={vi.fn()} />);
+    expect(await screen.findByRole('heading', { level: 3 })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Αφαίρεση editorial' })).toBeNull();
+  });
 });
 
 describe('PreviewPane: editorial on its data page', () => {

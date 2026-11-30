@@ -191,18 +191,27 @@ describe('uploadImage', () => {
   });
 });
 
+/** An MP4 whose first track's sample description (stsd) names `format` (avc1 = H.264). */
+const mp4Bytes = (bytes = 1000, format = 'avc1') => {
+  const b = new Uint8Array(bytes);
+  if (bytes < 24) return b; // too small to hold a track: refused before its codec matters
+  b.set([0x73, 0x74, 0x73, 0x64], 4); // 'stsd' after its 4-byte size
+  b.set([...format].map((c) => c.charCodeAt(0)), 20); // first entry's format
+  return b;
+};
+
 describe('uploadVideo', () => {
-  const mp4 = (bytes = 1000, type = 'video/mp4', name = 'clip.mp4') => new File([new Uint8Array(bytes)], name, { type });
+  const mp4 = (bytes = 1000, type = 'video/mp4', name = 'clip.mp4', format = 'avc1') => new File([mp4Bytes(bytes, format)], name, { type });
 
   it('uploads <uuid>.mp4 and registers it without dimensions', async () => {
     expect(await uploadVideo(mp4())).toBe(`cms-media/${UUID}`);
-    expect(h.calls).toEqual([`upload:cms-media/${UUID}.mp4`, `rpc:media_register:${UUID}.mp4`]);
+    expect(h.calls).toEqual([`upload:cms-media/${UUID}.mp4`, `rpc:media_register:${UUID}.mp4`, 'rpc:media_set_meta:']);
     expect(h.upload.mock.calls[0][2]).toEqual({ contentType: 'video/mp4', upsert: false });
     expect(h.rpc.mock.calls[0][1]).toMatchObject({ p_id: UUID, p_kind: 'video', p_mime: 'video/mp4', p_bytes: 1000, p_width: null, p_height: null, p_sha256: HASH, p_variant_of: null });
   });
 
   it('hashes exactly the uploaded bytes', async () => {
-    await uploadVideo(new File([new Uint8Array([1, 2, 3, 4, 5])], 'clip.mp4', { type: 'video/mp4' }));
+    await uploadVideo(new File([mp4Bytes(64)], 'clip.mp4', { type: 'video/mp4' }));
     await expectHashedBodies();
   });
 
@@ -214,6 +223,18 @@ describe('uploadVideo', () => {
     // No type and another extension is still refused.
     await expect(uploadVideo(mp4(10, '', 'clip.mov'))).rejects.toThrow(/MP4/);
     expect(h.upload).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the original file name as the library title', async () => {
+    await uploadVideo(mp4(1000, 'video/mp4', 'Eurovision night – final rehearsal.mp4'));
+    expect(h.rpc.mock.calls[1]).toEqual(['media_set_meta', { p_id: UUID, p_alt: { en: '', el: '' }, p_title: 'Eurovision night – final rehearsal.mp4' }]);
+  });
+
+  it('refuses an MP4 that is not H.264 (HEVC from a phone, AV1) or has no video track, before uploading', async () => {
+    await expect(uploadVideo(mp4(1000, 'video/mp4', 'iphone.mp4', 'hvc1'))).rejects.toThrow(/HEVC \(H\.265\), not H\.264/);
+    await expect(uploadVideo(mp4(1000, 'video/mp4', 'av1.mp4', 'av01'))).rejects.toThrow(/AV1, not H.264/);
+    await expect(uploadVideo(mp4(1000, 'video/mp4', 'audio.mp4', 'mp4a'))).rejects.toThrow(/no video track/);
+    expect(h.calls).toEqual([]);
   });
 
   it('refuses another type and a file over 20 MB', async () => {

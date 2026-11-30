@@ -12,6 +12,9 @@ import type { ValidationError } from '../../supabase/functions/_shared/cms/valid
 import { SchemaForm, type DocValue } from '../../src/admin/modules/pages/form/SchemaForm';
 import { __resetMediaCacheForTests, type MediaRow } from '../../src/admin/modules/pages/media/mediaApi';
 
+/** The smallest MP4 the upload accepts: one track whose sample description (stsd) is H.264 (avc1). */
+const H264_CLIP = (() => { const b = new Uint8Array(32); b.set([115, 116, 115, 100], 4); b.set([97, 118, 99, 49], 20); return b; })();
+
 const IMG = '0b7c1f3e-5a4d-4c2e-9f10-1234567890ab';
 const IMG2 = '1b7c1f3e-5a4d-4c2e-9f10-1234567890ab';
 const VID = '2b7c1f3e-5a4d-4c2e-9f10-1234567890ab';
@@ -157,7 +160,7 @@ describe('media picker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Επιλογή: βίντεο για Clip › Video (EN + EL)' }));
     const dialog = await screen.findByRole('dialog');
     expect(await within(dialog).findByRole('button', { name: `Επιλογή ${VID}.mp4` })).toBeInTheDocument();
-    const file = new File([new Uint8Array(10)], 'clip.mp4', { type: 'video/mp4' });
+    const file = new File([H264_CLIP], 'clip.mp4', { type: 'video/mp4' });
     await act(async () => {
       fireEvent.change(within(dialog).getByLabelText('Ανέβασμα: βίντεο'), { target: { files: [file] } });
     });

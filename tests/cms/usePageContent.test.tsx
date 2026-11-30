@@ -163,3 +163,33 @@ describe('usePageContent(docId, { optional: true })', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
+
+// CMS 3c leftover: the data pages hold their body while an editorial that
+// exists is loading, so it cannot push the tables down when it arrives.
+describe('useEditorialState (no layout shift on client navigation)', () => {
+  async function probe() {
+    const { useEditorialState } = await import('@/pages/contest/editorialContent');
+    return function Probe({ docId }: { docId: string }) {
+      const { editorial, pending } = useEditorialState(docId);
+      return <p>{pending ? 'pending' : editorial ? `body + ${editorial.intro}` : 'body'}</p>;
+    };
+  }
+
+  it('an editorial the index lists: pending until it arrives, then the body with it (one reveal)', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(jsonResponse({ en: { intro: 'Kyiv intro', blocks: [] } }));
+    seedContent({ 'pages/index.json': { editorial: ['archive-1070'] } });
+    const Probe = await probe();
+    render(<LocaleProvider locale="en"><Probe docId="archive-1070" /></LocaleProvider>);
+    expect(screen.getByText('pending')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText('body + Kyiv intro')).toBeInTheDocument());
+  });
+
+  it('no editorial (the usual case): the body at once, no request', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    seedContent({ 'pages/index.json': { editorial: [] } });
+    const Probe = await probe();
+    render(<LocaleProvider locale="en"><Probe docId="archive-1071" /></LocaleProvider>);
+    expect(screen.getByText('body')).toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+});

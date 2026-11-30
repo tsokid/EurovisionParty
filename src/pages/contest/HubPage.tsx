@@ -18,7 +18,8 @@ import { visibleTable } from './table';
 import { HubGate } from './HubFrame';
 import { EntryCards } from './EntryCards';
 import { EditorialBlocks, EditorialTop } from './EditorialLayer';
-import { editorialDescription, editorialHero, useEditorial } from './editorialContent';
+import { editorialDescription, editorialHero, useEditorialState } from './editorialContent';
+import { ContentPending } from './ContentPending';
 import { mergeFaqJsonLd } from '../../components/cms/extraFaq';
 import { editorialDocId } from '../../../supabase/functions/_shared/cms/pagesIndex';
 import { contestEventJsonLd, countryCell, hubCrumbs, hubRelated, numCell, songCell, type Hub } from './hub';
@@ -110,8 +111,9 @@ function HubBody({ hub }: { hub: Hub }) {
   const crumbs = hubCrumbs(hub);
   const results = showsResults(f);
   const description = c.hub.description(f);
-  const editorial = useEditorial(editorialDocId('hub', contest.year));
+  const { editorial, pending } = useEditorialState(editorialDocId('hub', contest.year));
   const subNav = usePageHeroSlot();
+  if (pending) return <ContentPending locale={locale} />;
 
   const event = contestEventJsonLd(contest, f.city, description, absoluteUrl(locale, base));
 

@@ -22,7 +22,7 @@ import type { ResultColumn } from './table';
 import ResultsTable, { AnchorNav, Lead, type RowTone } from './ResultsTable';
 import { Chevron } from './StageBits';
 import { EditorialBlocks, EditorialTop } from './EditorialLayer';
-import { editorialDescription, editorialHero, useEditorial } from './editorialContent';
+import { editorialDescription, editorialHero, useEditorialState } from './editorialContent';
 import { mergeFaqJsonLd } from '../../components/cms/extraFaq';
 import { editorialDocId } from '../../../supabase/functions/_shared/cms/pagesIndex';
 
@@ -172,7 +172,8 @@ function ArchiveYearBody({ data, locale }: { data: ArchiveYearData; locale: Loca
   const f = archiveFacts(contest, locale);
   const path = archivePath(contest.year, contest.city_slug);
   const description = a.year.description(f);
-  const editorial = useEditorial(editorialDocId('archive', contest.year));
+  const { editorial, pending } = useEditorialState(editorialDocId('archive', contest.year));
+  if (pending) return <ContentPending locale={locale} />;
 
   const crumbs: Crumb[] = [
     { label: a.crumbs.home, href: '/' },

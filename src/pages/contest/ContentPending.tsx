@@ -15,7 +15,8 @@ import { hubCopy } from './content/hubCopy';
 export function ContentPending({ locale, retry, inline = false }: { locale: Locale; retry?: () => void; inline?: boolean }) {
   const c = hubCopy[locale];
   const error = retry !== undefined;
-  const Tag = inline ? 'div' : 'main';
+  // A div: LocaleRoot's <main id="main"> already holds the page (one main landmark).
+  const Tag = 'div';
   const layout = inline ? 'py-6 flex flex-col items-start gap-3' : 'min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4';
   const body = (
     <Tag className={layout} aria-busy={!error} data-content-state={error ? 'error' : 'pending'}>

@@ -97,6 +97,7 @@ export function PageEditor({ docId, label, previewPath, onChanged, autosaveMs }:
   const [tab, setTab] = useState<Tab>('edit');
   const [fresh, setFresh] = useState(false);
   const [discarding, setDiscarding] = useState(false);
+  const [removing, setRemoving] = useState(false);
   const [discardErr, setDiscardErr] = useState<string | null>(null);
   // The other site pages as published, for the cross-page SEO check.
   const [others, setOthers] = useState<Record<string, unknown> | null>(null);
@@ -159,6 +160,10 @@ export function PageEditor({ docId, label, previewPath, onChanged, autosaveMs }:
   }, [docId, missing]);
 
   const onChange = useCallback((next: DocValue) => doc.edit(next), [doc]);
+  // «Αφαίρεση editorial» (CMS 3c leftover): an editorial with nothing in it renders
+  // exactly like none, so removing one is emptying it; Publish ships that.
+  const editorialDoc = isEditorialDocId(docId);
+  const emptyEditorial = editorialDoc && JSON.stringify(value) === JSON.stringify(emptyEditorialDoc());
 
   // The SEO panel (CMS P6, spec §4.1): live while typing, the same checks Publish enforces.
   const seo = useSeoReport({ docId, doc: shown, path: previewPath, vars, duplicates });
@@ -218,6 +223,11 @@ export function PageEditor({ docId, label, previewPath, onChanged, autosaveMs }:
             <AdminLink to={adminPaths.history(docId)} className="btn btn-ghost btn-sm">
               <History size={15} aria-hidden />{t.history.open}
             </AdminLink>
+            {editorialDoc && !emptyEditorial && (
+              <button type="button" onClick={() => setRemoving(true)} className="btn btn-ghost btn-sm">
+                {t.editor.removeEditorial}
+              </button>
+            )}
             {hasDraft && (
               <button type="button" onClick={() => setDiscarding(true)} className="btn btn-ghost btn-sm">
                 {t.editor.discard}
@@ -287,6 +297,16 @@ export function PageEditor({ docId, label, previewPath, onChanged, autosaveMs }:
         onConfirm={() => { void discard(); }}
       >
         <p>{t.editor.discardText(label)}</p>
+      </ConfirmDialog>
+      <ConfirmDialog
+        open={removing}
+        title={t.editor.removeEditorialTitle}
+        confirmLabel={t.editor.removeEditorial}
+        danger
+        onCancel={() => setRemoving(false)}
+        onConfirm={() => { setRemoving(false); onChange(emptyEditorialDoc()); }}
+      >
+        <p>{t.editor.removeEditorialText}</p>
       </ConfirmDialog>
     </section>
   );

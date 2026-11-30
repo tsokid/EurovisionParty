@@ -9,14 +9,17 @@
 // publish sweep, so nothing is rolled back here.
 //
 // Video: MP4 only (video/mp4, or an .mp4 name with no type), at most 20 MB,
-// stored as video/mp4 (its poster is a separate image field).
+// H.264 (its tracks are read before the upload, mp4Codec.ts), stored as
+// video/mp4 (its poster is a separate image field). Its original file name
+// becomes its library title (media_set_meta), so it can be found again.
 // Captions: WebVTT, at most 200 KB.
 //
 // Limits mirror media_register (migration 077), which enforces them again.
 import type { MediaKind } from '../../../../../supabase/functions/_shared/cms/fields';
 import { formatError } from '../../../lib/formatError';
 import { decodeImage, encodeWebp, sha256Hex } from './imageResize';
-import { draftRef, invalidateLibrary, mediaRegister, uploadObject } from './mediaApi';
+import { draftRef, invalidateLibrary, mediaRegister, mediaSetMeta, uploadObject } from './mediaApi';
+import { h264Problem } from './mp4Codec';
 
 const MB = 1024 * 1024;
 export const IMAGE_INPUT_MAX_BYTES = 15 * MB;
@@ -86,8 +89,11 @@ export async function uploadImage(file: File): Promise<string> {
   return draftRef(id);
 }
 
-/** A single-file upload (video, captions): upload, then register. */
-async function uploadFile(file: File, body: Blob, kind: MediaKind, ext: string, mime: string): Promise<string> {
+/** The library title of an upload: its file name, cut to the 120 characters media_set_meta takes. */
+export const titleFromName = (name: string) => Array.from(name.trim()).slice(0, 120).join('');
+
+/** A single-file upload (video, captions): upload, register, then (with `title`) name it in the library. */
+async function uploadFile(file: File, body: Blob, kind: MediaKind, ext: string, mime: string, title?: string): Promise<string> {
   const id = crypto.randomUUID().toLowerCase();
   const path = `${id}.${ext}`;
   const sha256 = await step(file, 'hashing', () => sha256Hex(body));
@@ -95,6 +101,7 @@ async function uploadFile(file: File, body: Blob, kind: MediaKind, ext: string, 
   await step(file, 'registering', () => mediaRegister({
     id, kind, storagePath: path, mime, bytes: body.size, width: null, height: null, sha256, variantOf: null,
   }));
+  if (title) await step(file, 'naming', () => mediaSetMeta(id, { en: '', el: '' }, title));
   invalidateLibrary();
   return draftRef(id);
 }
@@ -104,7 +111,9 @@ export async function uploadVideo(file: File): Promise<string> {
   const mp4 = file.type === 'video/mp4' || (file.type === '' && /\.mp4$/i.test(file.name));
   if (!mp4) throw fail(file, 'only MP4 (H.264) video is accepted');
   if (file.size > VIDEO_MAX_BYTES) throw fail(file, 'larger than 20 MB');
-  return uploadFile(file, file, 'video', 'mp4', 'video/mp4');
+  const problem = h264Problem(new Uint8Array(await step(file, 'reading', () => file.arrayBuffer())));
+  if (problem) throw fail(file, problem);
+  return uploadFile(file, file, 'video', 'mp4', 'video/mp4', titleFromName(file.name));
 }
 
 export async function uploadCaptions(file: File): Promise<string> {
