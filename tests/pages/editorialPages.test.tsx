@@ -172,3 +172,34 @@ describe('live hub page', () => {
     expect(Object.keys(r.content).filter((k) => k.startsWith('pages/'))).toEqual([]);
   });
 });
+
+// The H1 and the line under it per page (spec §11), set in the editorial.
+describe('hero title and line from the editorial', () => {
+  const h1Text = (html: string) => (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '');
+
+  it('replace the archive and country headings when set, in each locale', async () => {
+    docs.set('pages/archive-2004.json', {
+      en: editorial('en', { heroTitle: 'Istanbul 2004: the first semi-final', heroLede: 'One night, two shows, a new format.' }),
+      el: editorial('el', { heroTitle: 'Κωνσταντινούπολη 2004: ο πρώτος ημιτελικός', heroLede: 'Μία βραδιά, δύο εκπομπές.' }),
+    });
+    const en = await render('/en/past-contests/eurovision-2004-istanbul');
+    expect(h1Text(en.html)).toBe('Istanbul 2004: the first semi-final');
+    expect(en.html).toContain('One night, two shows, a new format.');
+    const el = await render('/el/past-contests/eurovision-2004-istanbul');
+    expect(h1Text(el.html)).toBe('Κωνσταντινούπολη 2004: ο πρώτος ημιτελικός');
+  });
+
+  it('a blank or absent field keeps the automatic heading', async () => {
+    const before = h1Text((await render('/en/countries/morocco')).html);
+    expect(before.length).toBeGreaterThan(0);
+    docs.set('pages/country-ma.json', doc({ heroTitle: '   ' }));
+    expect(h1Text((await render('/en/countries/morocco')).html)).toBe(before);
+  });
+
+  it('the live hub takes them too', async () => {
+    docs.set('pages/hub-2026.json', doc({ heroTitle: 'Vienna 2026, our way', heroLede: 'Everything about the week.' }));
+    const r = await render('/en/eurovision-2026');
+    expect(h1Text(r.html)).toBe('Vienna 2026, our way');
+    expect(r.html).toContain('Everything about the week.');
+  });
+});

@@ -22,7 +22,7 @@ import { byDecade, type ResultColumn } from './table';
 import ResultsTable, { AnchorNav, Lead } from './ResultsTable';
 import { DecadeBlock, LinkCard } from './StageBits';
 import { EditorialBlocks, EditorialTop } from './EditorialLayer';
-import { editorialDescription, useEditorial } from './editorialContent';
+import { editorialDescription, editorialHero, useEditorial } from './editorialContent';
 import { mergeFaqJsonLd } from '../../components/cms/extraFaq';
 import { editorialDocId } from '../../../supabase/functions/_shared/cms/pagesIndex';
 
@@ -172,8 +172,8 @@ function CountryBody({ data, locale }: { data: CountryData; locale: Locale }) {
         crumbs={crumbs}
         chip={c.chip}
         chipTone="gold"
-        title={k.h1(f)}
-        lede={k.lede(f)}
+        title={editorialHero(editorial, 'heroTitle', k.h1(f))}
+        lede={editorialHero(editorial, 'heroLede', k.lede(f))}
         titleLead={<Flag iso={country.iso} size="lg" className="ctry-flag" />}
         aside={summaryBlock}
       />

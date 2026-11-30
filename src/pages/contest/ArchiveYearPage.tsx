@@ -22,7 +22,7 @@ import type { ResultColumn } from './table';
 import ResultsTable, { AnchorNav, Lead, type RowTone } from './ResultsTable';
 import { Chevron } from './StageBits';
 import { EditorialBlocks, EditorialTop } from './EditorialLayer';
-import { editorialDescription, useEditorial } from './editorialContent';
+import { editorialDescription, editorialHero, useEditorial } from './editorialContent';
 import { mergeFaqJsonLd } from '../../components/cms/extraFaq';
 import { editorialDocId } from '../../../supabase/functions/_shared/cms/pagesIndex';
 
@@ -274,8 +274,8 @@ function ArchiveYearBody({ data, locale }: { data: ArchiveYearData; locale: Loca
         crumbs={crumbs}
         chip={`${contest.cancelled ? a.chip.cancelled : a.chip.archive} · ${f.city} ${contest.year}`}
         chipTone="gold"
-        title={a.year.h1(f)}
-        lede={a.year.lede(f)}
+        title={editorialHero(editorial, 'heroTitle', a.year.h1(f))}
+        lede={editorialHero(editorial, 'heroLede', a.year.lede(f))}
         aside={heroAside}
       />
 

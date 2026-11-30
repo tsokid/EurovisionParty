@@ -33,9 +33,12 @@ describe('editorial doc types', () => {
     expect(docTypeFor('hub-2026')).toBe('hub-editorial');
   });
 
-  it('the schema is { intro: richText, image?: image, blocks, metaDescription?: metaDescription (soft 160) }', () => {
+  it('the schema is { heroTitle?, heroLede?, intro: richText, image?: image, blocks, metaDescription?: metaDescription (soft 160) }', () => {
     const schema = CMS_DOC_TYPES['archive-editorial'].schema as unknown as { shape: Record<string, never> };
-    expect(Object.keys(schema.shape).sort()).toEqual(['blocks', 'image', 'intro', 'metaDescription']);
+    expect(Object.keys(schema.shape).sort()).toEqual(['blocks', 'heroLede', 'heroTitle', 'image', 'intro', 'metaDescription']);
+    // H1 and lede per page (spec §11): optional overrides of the templated ones.
+    expect(fieldMeta(schema.shape.heroTitle)).toMatchObject({ kind: 'text', optional: true, softMaxLength: 70 });
+    expect(fieldMeta(schema.shape.heroLede)).toMatchObject({ kind: 'multiline', optional: true, softMaxLength: 220 });
     expect(fieldMeta(schema.shape.intro).kind).toBe('richText');
     expect(fieldMeta(schema.shape.image)).toMatchObject({ kind: 'image', optional: true });
     expect(fieldMeta(schema.shape.blocks).kind).toBe('blocks');

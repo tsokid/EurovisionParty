@@ -18,7 +18,7 @@ import { visibleTable } from './table';
 import { HubGate } from './HubFrame';
 import { EntryCards } from './EntryCards';
 import { EditorialBlocks, EditorialTop } from './EditorialLayer';
-import { editorialDescription, useEditorial } from './editorialContent';
+import { editorialDescription, editorialHero, useEditorial } from './editorialContent';
 import { mergeFaqJsonLd } from '../../components/cms/extraFaq';
 import { editorialDocId } from '../../../supabase/functions/_shared/cms/pagesIndex';
 import { contestEventJsonLd, countryCell, hubCrumbs, hubRelated, numCell, songCell, type Hub } from './hub';
@@ -32,7 +32,7 @@ const Chevron = () => (
   </svg>
 );
 
-/** H1 with the host city in the stage gradient; the text is exactly `c.hub.h1(f)`. */
+/** H1 with the host city in the stage gradient when the text names it (`c.hub.h1(f)`, or the editorial's own heroTitle). */
 function HubTitle({ text, f }: { text: string; f: HubFacts }) {
   const at = text.lastIndexOf(f.cityIn);
   const cityAt = f.cityIn.lastIndexOf(f.city);
@@ -169,8 +169,8 @@ function HubBody({ hub }: { hub: Hub }) {
             <div className="hub-hero-text">
               <Breadcrumbs items={crumbs} />
               <Chip tone="gold"><span className="dot" aria-hidden />{c.chip[contest.stage]}</Chip>
-              <HubTitle text={c.hub.h1(f)} f={f} />
-              <p className="hero-lede">{c.hub.lede(f)}</p>
+              <HubTitle text={editorialHero(editorial, 'heroTitle', c.hub.h1(f))} f={f} />
+              <p className="hero-lede">{editorialHero(editorial, 'heroLede', c.hub.lede(f))}</p>
             </div>
             <HostCard hub={hub} />
           </div>
