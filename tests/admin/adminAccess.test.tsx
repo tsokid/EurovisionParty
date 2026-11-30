@@ -37,6 +37,8 @@ const ADMIN_URLS = [
   '/admin/contests/2027',
   '/admin/contests/2027/entries',
   '/admin/contests/2027/entries/SE',
+  '/admin/countries',
+  '/admin/countries/GR',
   '/admin/game/monitor',
   '/admin/game/parser',
   '/admin/game/parser/2026',

@@ -16,6 +16,7 @@ import Winners from './modules/Winners';
 import EurovisionParser from './modules/EurovisionParser';
 import PhaseMonitor from './modules/PhaseMonitor';
 import Questions from './modules/questions/Questions';
+import Countries from './modules/countries/Countries';
 import SuperAdmins from './modules/SuperAdmins';
 import DbSize from './modules/overview/DbSize';
 import { PublishBar } from './modules/contests/PublishBar';
@@ -268,6 +269,20 @@ function ContestsScreen({ splat }: ScreenProps) {
   );
 }
 
+// ── Countries ────────────────────────────────────────────────────────
+function CountriesScreen({ splat }: ScreenProps) {
+  const parts = splatSegments(splat);
+  const iso = parts[0] ?? null;
+  const valid = parts.length === 0 || (parts.length === 1 && /^[A-Za-z]{2}$/.test(parts[0]));
+  useAdminCrumbs(
+    !valid ? NOT_FOUND : iso === null
+      ? [{ label: t.nav.countries }]
+      : [{ label: t.nav.countries, to: adminPaths.countries() }, { label: iso.toUpperCase() }],
+  );
+  if (!valid) return <NotFound />;
+  return <Countries key={iso ?? 'list'} iso={iso} />;
+}
+
 // ── Game ─────────────────────────────────────────────────────────────
 function MonitorScreen() {
   useAdminCrumbs([{ label: t.nav.game }, { label: t.nav.monitor }]);
@@ -365,6 +380,7 @@ const SCREENS: Array<{ pattern: string; Screen: ComponentType<ScreenProps> }> = 
   { pattern: '/admin/pages/*', Screen: PagesScreen },
   { pattern: '/admin/publish/*', Screen: PublishScreen },
   { pattern: '/admin/contests/*', Screen: ContestsScreen },
+  { pattern: '/admin/countries/*', Screen: CountriesScreen },
   { pattern: '/admin/game/monitor', Screen: MonitorScreen },
   { pattern: '/admin/game/parser/*', Screen: ParserScreen },
   { pattern: '/admin/game/winners/*', Screen: WinnersScreen },

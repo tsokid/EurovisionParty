@@ -48,6 +48,7 @@ export const t = {
     pages: 'Σελίδες',
     contests: 'Διαγωνισμοί',
     yearsEntries: 'Χρονιές και συμμετοχές',
+    countries: 'Χώρες',
     game: 'Παιχνίδι',
     monitor: 'Φάσεις δωματίων',
     parser: 'Parser και χειρισμοί',
@@ -565,6 +566,34 @@ export const t = {
     field: 'Πεδίο',
     otherDoc: (doc: string) => `${doc} · άνοιξε για επεξεργασία`,
     badUrl: 'Αυτή η διεύθυνση προεπισκόπησης δεν είναι σωστή.',
+  },
+
+  /** Countries (spec 2026-11-21 §3: /admin/countries, /admin/countries/:iso). */
+  countries: {
+    title: 'Χώρες',
+    lede: 'Οι χώρες και οι σελίδες τους στο site. Τα ονόματα έρχονται από το αρχείο των διαγωνισμών· εδώ προσθέτεις ή αλλάζεις το κείμενο (editorial) της σελίδας κάθε χώρας.',
+    search: 'Αναζήτηση χώρας',
+    count: (n: number) => `${n} χώρες`,
+    cols: { country: 'Χώρα', participations: 'Συμμετοχές', wins: 'Νίκες', best: 'Καλύτερη θέση', google: 'Στη Google', editorial: 'Editorial' },
+    yes: 'Ναι',
+    no: 'Όχι',
+    noPage: 'Χωρίς σελίδα',
+    editorial: {
+      none: 'Κανένα',
+      draft: 'Πρόχειρο',
+      published: 'Δημοσιευμένο',
+      'published + draft': 'Δημοσιευμένο + αλλαγές',
+    } as Record<string, string>,
+    open: 'Άνοιγμα',
+    addEditorial: 'Προσθήκη editorial',
+    editEditorial: 'Επεξεργασία editorial',
+    viewPage: 'Η σελίδα στο site ↗',
+    googleHelp: 'Η σελίδα μπαίνει στη Google από 3 συμμετοχές και πάνω (αυτόματα).',
+    noPageHelp: 'Η χώρα δεν έχει πάρει μέρος ακόμα, άρα δεν έχει σελίδα στο site.',
+    notFound: (iso: string) => `Δεν υπάρχει χώρα με κωδικό ${iso}.`,
+    namesEl: 'Όνομα στα ελληνικά',
+    namesEn: 'Όνομα στα αγγλικά',
+    slug: 'Διεύθυνση',
   },
 
   contests: {

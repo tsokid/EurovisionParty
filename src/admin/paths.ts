@@ -31,6 +31,8 @@ export const adminPaths = {
     if (iso) return `${base}/entries/${seg(iso)}`;
     return section === 'entries' ? `${base}/entries` : base;
   },
+  /** Countries (spec §3): the list, or one country by ISO. */
+  countries: (iso?: string | null) => (iso ? `${ADMIN_ROOT}/countries/${seg(iso.toUpperCase())}` : `${ADMIN_ROOT}/countries`),
   monitor: () => `${ADMIN_ROOT}/game/monitor`,
   parser: (year?: number | null) => (year == null ? `${ADMIN_ROOT}/game/parser` : `${ADMIN_ROOT}/game/parser/${year}`),
   winners: (roomId?: string | null) => (roomId ? `${ADMIN_ROOT}/game/winners/${seg(roomId)}` : `${ADMIN_ROOT}/game/winners`),

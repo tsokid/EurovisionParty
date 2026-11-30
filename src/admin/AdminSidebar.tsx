@@ -12,7 +12,7 @@ import clsx from 'clsx';
 import { useCallback, useState, type ComponentType, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
-  Activity, Award, CalendarDays, ChevronRight, FileText, Image, LayoutDashboard,
+  Activity, Award, CalendarDays, ChevronRight, Globe, FileText, Image, LayoutDashboard,
   MessageCircleQuestionMark, PanelBottom, PanelTop, Radar, Rocket, Settings, Shield, Smile,
 } from 'lucide-react';
 import { adminPaths } from './paths';
@@ -49,7 +49,10 @@ const SECTIONS: Array<{ key: string; title: string; items: Item[] }> = [
   {
     key: 'contests',
     title: t.nav.contests,
-    items: [{ label: t.nav.yearsEntries, to: adminPaths.contests(), icon: CalendarDays }],
+    items: [
+      { label: t.nav.yearsEntries, to: adminPaths.contests(), icon: CalendarDays },
+      { label: t.nav.countries, to: adminPaths.countries(), icon: Globe },
+    ],
   },
   {
     key: 'game',

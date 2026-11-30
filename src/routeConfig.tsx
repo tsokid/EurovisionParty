@@ -54,6 +54,7 @@ export const ADMIN_ROUTE_PATTERNS = [
   '/admin/pages/*',
   '/admin/publish/*',
   '/admin/contests/*',
+  '/admin/countries/*',
   '/admin/game/*',
   '/admin/media/*',
   '/admin/settings/*',
