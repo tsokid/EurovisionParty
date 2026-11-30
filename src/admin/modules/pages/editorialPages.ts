@@ -118,7 +118,7 @@ export function emptyEditorialDoc(): DocValue {
 export type EditorialLevel = 'none' | 'text' | 'image' | 'text + image';
 
 const IMAGE_BLOCKS = new Set(['image', 'video']);
-const TEXT_BLOCKS = new Set(['text', 'callout', 'faq', 'cta']);
+const TEXT_BLOCKS = new Set(['text', 'callout', 'faq', 'cta', 'steps', 'table']);
 
 export function editorialLevel(doc: unknown): EditorialLevel {
   const locales = doc && typeof doc === 'object' ? Object.values(doc as Record<string, unknown>) : [];

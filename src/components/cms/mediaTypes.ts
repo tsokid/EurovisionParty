@@ -29,7 +29,9 @@ export type CmsBlock =
   | { type: 'image'; image: CmsImageValue; caption?: string }
   | { type: 'video'; video: CmsVideoValue; caption?: string }
   | { type: 'faq'; items: { q: string; a: string }[] }
-  | { type: 'cta'; title: string; body: string; label: string; href: string };
+  | { type: 'cta'; title: string; body: string; label: string; href: string }
+  | { type: 'steps'; items: { title: string; body?: string }[] }
+  | { type: 'table'; caption?: string; columns: string[]; rows: { cells: string[] }[] };
 
 export type MediaExt = 'webp' | 'mp4' | 'vtt';
 

@@ -91,7 +91,7 @@ describe('one schema walker', () => {
 describe('blockVariants of an optional blocks() field (extraBlocks)', () => {
   it('reads the variants through the optional wrapper, like the plain field', () => {
     const plain = Object.keys(blockVariants(blocks()));
-    expect(plain).toEqual(['text', 'image', 'video', 'callout', 'faq', 'cta']);
+    expect(plain).toEqual(['text', 'image', 'video', 'callout', 'faq', 'cta', 'steps', 'table']);
     expect(Object.keys(blockVariants(optional(blocks())))).toEqual(plain);
   });
 });

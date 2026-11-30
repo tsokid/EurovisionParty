@@ -1,4 +1,4 @@
-// Renders a blocks() zone (text, callout, image, video, faq, cta).
+// Renders a blocks() zone (text, callout, image, video, faq, cta, steps, table).
 //
 // FAQ blocks feed FAQPage JSON-LD. Effects do not run under SSR, so a page that
 // needs the entries in the prerendered HTML calls faqEntries(value) while
@@ -87,6 +87,52 @@ function renderBlock(b: CmsBlock, preview: boolean, at: At = NO_AT): ReactNode {
       );
     case 'cta':
       return <Cta block={b} />;
+    case 'steps': {
+      const items = (Array.isArray(b.items) ? b.items : []).map((it, i) => ({ it, i })).filter(({ it }) => it && typeof it.title === 'string' && it.title.trim());
+      if (!items.length) return null;
+      // The how-to-play page's numbered steps (.hsteps), without its last-step lock.
+      return (
+        <ol className="hsteps">
+          {items.map(({ it, i }, n) => (
+            <li key={i} className={n === items.length - 1 && n > 0 ? 'hstep last' : 'hstep'} {...at(`items.${i}`)}>
+              <div className="hstep-row">
+                <span className="hstep-dot num" aria-hidden>{n + 1}</span>
+                <div className="card hstep-card">
+                  <h3 className="t-h3">{it.title}</h3>
+                  {it.body ? <RichText source={it.body} className="t-small space-y-2" /> : null}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+    }
+    case 'table': {
+      const columns = (Array.isArray(b.columns) ? b.columns : []).filter((c) => typeof c === 'string');
+      const rows = (Array.isArray(b.rows) ? b.rows : []).filter((r) => r && Array.isArray(r.cells));
+      if (!columns.length || !rows.length) return null;
+      // The site's data table (.dt): stacked rows on phones.
+      return (
+        <div className="dt-card">
+          <table className="dt dt-cms">
+            {b.caption ? <caption>{b.caption}</caption> : null}
+            <thead>
+              <tr>{columns.map((c, j) => <th key={j} scope="col">{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={i} {...at(`rows.${i}`)}>
+                  {columns.map((c, j) => {
+                    const v = typeof r.cells[j] === 'string' ? r.cells[j] : '';
+                    return <td key={j} data-label={c}>{v}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
     default:
       return null; // unknown type: skipped
   }

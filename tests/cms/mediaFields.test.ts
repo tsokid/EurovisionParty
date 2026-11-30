@@ -148,9 +148,9 @@ describe('blocks()', () => {
     { type: 'cta', title: 'Join', body: 'Come along', label: 'Go', href: '/faq' },
   ];
 
-  it('is a list of exactly six block types', () => {
-    expect(fieldMeta(b)).toMatchObject({ kind: 'blocks', discriminator: 'type', variants: ['text', 'image', 'video', 'callout', 'faq', 'cta'] });
-    expect(Object.keys(blockVariants(b))).toEqual(['text', 'image', 'video', 'callout', 'faq', 'cta']);
+  it('is a list of exactly eight block types', () => {
+    expect(fieldMeta(b)).toMatchObject({ kind: 'blocks', discriminator: 'type', variants: ['text', 'image', 'video', 'callout', 'faq', 'cta', 'steps', 'table'] });
+    expect(Object.keys(blockVariants(b))).toEqual(['text', 'image', 'video', 'callout', 'faq', 'cta', 'steps', 'table']);
   });
 
   it('accepts one of each block', () => {
@@ -159,7 +159,7 @@ describe('blocks()', () => {
   });
 
   it.each([
-    ['unknown type', [{ type: 'steps', items: [] }]],
+    ['unknown type', [{ type: 'gallery', items: [] }]],
     ['missing type', [{ body: 'x' }]],
     ['extra key', [{ type: 'text', body: 'x', more: 1 }]],
     ['bad tone', [{ type: 'callout', tone: 'danger', body: 'x' }]],

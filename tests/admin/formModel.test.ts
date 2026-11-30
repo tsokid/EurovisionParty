@@ -5,7 +5,7 @@ import { schemaInfo } from '../../src/admin/modules/pages/form/formModel';
 
 describe('schemaInfo: blocks and their union', () => {
   const zone = blocks({ label: 'Zone' });
-  const NAMES = ['text', 'image', 'video', 'callout', 'faq', 'cta'];
+  const NAMES = ['text', 'image', 'video', 'callout', 'faq', 'cta', 'steps', 'table'];
 
   it('a blocks() list exposes its union element and every variant keyed by type', () => {
     const info = schemaInfo(zone);

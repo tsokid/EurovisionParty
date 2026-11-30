@@ -468,7 +468,7 @@ export const t = {
     block: (n: number) => `Μπλοκ ${n}`,
     blockTitle: (n: number, type: string) => `Μπλοκ ${n}: ${type}`,
     noType: 'Χωρίς τύπο',
-    blockTypes: { text: 'Κείμενο', image: 'Εικόνα', video: 'Βίντεο', callout: 'Πλαίσιο', faq: 'Συχνές ερωτήσεις', cta: 'Κάλεσμα σε δράση' } as Record<string, string>,
+    blockTypes: { text: 'Κείμενο', image: 'Εικόνα', video: 'Βίντεο', callout: 'Πλαίσιο', faq: 'Συχνές ερωτήσεις', cta: 'Κάλεσμα σε δράση', steps: 'Βήματα', table: 'Πίνακας' } as Record<string, string>,
     moveUp: (name: string) => `Μετακίνηση πάνω: ${name}`,
     moveDown: (name: string) => `Μετακίνηση κάτω: ${name}`,
     remove: 'Αφαίρεση',

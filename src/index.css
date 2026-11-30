@@ -524,6 +524,9 @@ body { margin: 0; overscroll-behavior: none; }
     .dt.dt-pos td:first-child { grid-column: 1; grid-row: 1 / span 12; align-self: center; margin: 0; text-align: center; font-size: 26px; }
     .dt.dt-pos td:first-child::before { content: none; }
     .dt.dt-pos td:nth-child(2) { margin-top: 0; font-size: 16px; }
+    /* A CMS table block: each cell after the first says which column it is. */
+    .dt.dt-cms td + td::before { content: attr(data-label); margin-right: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-stage-text-3); }
+    .dt.dt-cms td:last-child:nth-child(n+3) { font-size: 14px; color: var(--color-stage-text-2); }
   }
 
   /* ---------- Accordion (FAQ) ---------- */

@@ -382,7 +382,13 @@ function blockId() {
   return optional(schema);
 }
 
-/** The six block types of the design system (text, image, video, callout, faq, cta), each with an optional stable id. */
+/**
+ * The block types of the design system (text, image, video, callout, faq,
+ * cta, steps, table), each with an optional stable id. steps and table are
+ * the spec's (2026-10-30 §11) last two: a numbered how-to list, and a plain
+ * data table whose rows hold one cell per column (the renderer pads a short
+ * row and drops extra cells).
+ */
 function blockOptions() {
   const id = blockId();
   return [
@@ -397,6 +403,16 @@ function blockOptions() {
       body: multiline({ label: 'Text' }),
       label: text({ label: 'Button label' }),
       href: href({ label: 'Button link', localeLink: true }),
+    }),
+    variant('steps', {
+      id,
+      items: list(group({ title: text({ label: 'Step' }), body: richText({ label: 'Text', required: false }) }), { label: 'Steps' }),
+    }),
+    variant('table', {
+      id,
+      caption: optional(text({ label: 'Caption' })),
+      columns: list(text({ label: 'Column' }), { label: 'Columns' }),
+      rows: list(group({ cells: list(text({ label: 'Cell', required: false }), { label: 'Cells' }) }), { label: 'Rows' }),
     }),
   ] as const;
 }
@@ -418,7 +434,8 @@ const DUPLICATE_ID = 'Two blocks have the same id: duplicate the block again';
 
 /**
  * The flexible zone of a page: an ordered list of blocks, each a group of one
- * of six `type`s (text, image, video, callout, faq, cta). The `type` is shared,
+ * of the `type`s of blockOptions() (text, image, video, callout, faq, cta,
+ * steps, table). The `type` is shared,
  * so both locales hold the same blocks in the same order; their translatable
  * text differs. Walk it with walkSchema (the `union` node, then the variant that
  * matches each value's type) and get one variant's schema from blockVariants().
