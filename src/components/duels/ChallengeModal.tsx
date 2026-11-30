@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Swords } from 'lucide-react';
 import Modal from '../ui/Modal';
-import { PlayerAvatar } from '../stage';
+import { PlayerAvatar } from '../stage/motion';
 import { useGameStore } from '../../stores/gameStore';
 import type { Duel } from '../../lib/types';
 

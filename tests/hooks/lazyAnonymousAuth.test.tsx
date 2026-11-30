@@ -25,6 +25,7 @@ import { ensureUser } from '../../src/lib/ensureUser';
 
 beforeEach(() => {
   h.session = null;
+  localStorage.clear();
   h.signIn.mockReset();
   h.signIn.mockImplementation(async () => {
     h.session = { user: { id: 'anon-1' } };
@@ -42,6 +43,8 @@ describe('anonymous account only on create/join', () => {
 
   it('a returning player keeps the existing session', async () => {
     h.session = { user: { id: 'u-9' } };
+    // supabase-js keeps a session under sb-<project>-auth-token; only then is the client loaded.
+    localStorage.setItem('sb-test-auth-token', '{}');
     const { result } = renderHook(() => useAuth());
     await waitFor(() => expect(result.current.userId).toBe('u-9'));
     expect(h.signIn).not.toHaveBeenCalled();
@@ -57,4 +60,5 @@ describe('anonymous account only on create/join', () => {
     h.signIn.mockResolvedValueOnce({ data: { session: null, user: null }, error: { message: 'down' } });
     await expect(ensureUser()).rejects.toMatchObject({ message: 'down' });
   });
+
 });

@@ -6,7 +6,7 @@ import BottomNav, { GAME_TABS, isTabLocked } from '../../../src/components/layou
 import PhaseStrip from '../../../src/components/layout/PhaseStrip';
 import PhaseBanner, { usePhaseBanner, PHASE_BANNER_MS } from '../../../src/components/layout/PhaseBanner';
 import LobbyScreen from '../../../src/components/lobby/LobbyScreen';
-import { ScoreChip } from '../../../src/components/stage';
+import { ScoreChip } from '../../../src/components/stage/motion';
 import { roomJoinUrl, useInvite } from '../../../src/hooks/useInvite';
 import type { Player, Room, RoomPhase } from '../../../src/lib/types';
 

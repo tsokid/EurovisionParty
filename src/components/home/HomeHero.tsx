@@ -16,6 +16,8 @@ interface Props {
   onJoin: (code: string) => void;
   /** The page's H1: the CMS headline (SEO-frozen text). Null until the CMS doc is ready. */
   headline?: string | null;
+  /** The pointer or focus is on the create/join controls: start loading the form. */
+  onIntent?: () => void;
 }
 
 /**
@@ -27,7 +29,7 @@ interface Props {
  * DOM order, a compact line under the chip. The tagline below it is the
  * visual headline but is a <p>.
  */
-export default function HomeHero({ onCreate, onJoin, headline }: Props) {
+export default function HomeHero({ onCreate, onJoin, headline, onIntent }: Props) {
   const { t } = useTranslation();
   const locale = useLocale();
   const contest = useCurrentContest();
@@ -83,7 +85,7 @@ export default function HomeHero({ onCreate, onJoin, headline }: Props) {
             </p>
             <p className="home-lede">{t('home.hero.lede')}</p>
 
-            <div className="home-actions">
+            <div className="home-actions" onPointerEnter={onIntent} onFocusCapture={onIntent} onTouchStart={onIntent}>
               <button type="button" className="btn btn-primary btn-lg home-cta" onClick={onCreate}>
                 {t('home.hero.create')}
               </button>

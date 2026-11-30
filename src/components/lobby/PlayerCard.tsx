@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Crown } from 'lucide-react';
 import type { Player } from '../../lib/types';
-import { PlayerAvatar } from '../stage';
+import { PlayerAvatar } from '../stage/motion';
 
 interface PlayerCardProps {
   player: Player;

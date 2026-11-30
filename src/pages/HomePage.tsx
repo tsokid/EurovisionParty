@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import NameEntry, { type NameEntryData } from '../components/onboarding/NameEntry';
 import HomeSeoBlock from '../components/seo/HomeSeoBlock';
 import HomeHero from '../components/home/HomeHero';
 import HomeSections from '../components/home/HomeSections';
@@ -15,12 +14,23 @@ import type { HomeContent } from '../../supabase/functions/_shared/cms/schemas/h
 import { interpolate } from '../../supabase/functions/_shared/cms/placeholders';
 import { useCurrentYear } from '../lib/currentContest';
 import { useAuth } from '../hooks/useAuth';
-import { useRoom, SecretSaveError, WRONG_PASSWORD_ERROR } from '../hooks/useRoom';
-import { useTranslation } from 'react-i18next';
-import { captureQrPassword, peekQrPassword, clearQrPassword } from '../lib/qrJoin';
+import { captureQrPassword, peekQrPassword } from '../lib/qrJoin';
+import { importWithReload } from '../lib/chunkReload';
 import { useSiteSettings } from '../lib/cms/siteSettings';
 
 type Mode = 'welcome' | 'create' | 'join';
+
+// The create/join form and the room code behind it load only when the form
+// opens (speed step 6, 30 Nov).
+const loadJoinForm = () => importWithReload(() => import('../components/home/HomeJoinForm'));
+const HomeJoinForm = lazy(loadJoinForm);
+/** Starts the form's download when the visitor reaches for the buttons (once; the browser caches it). */
+let joinFormRequested = false;
+const preloadJoinForm = () => {
+  if (joinFormRequested) return;
+  joinFormRequested = true;
+  void loadJoinForm().catch(() => { joinFormRequested = false; });
+};
 
 export function HomePage() {
   const [searchParams] = useSearchParams();
@@ -34,10 +44,6 @@ export function HomePage() {
   // non-member here (a direct ?join=CODE#k=… link is read here too).
   const [qrPassword] = useState(() => captureQrPassword(prefillCode) ?? peekQrPassword(prefillCode));
   const { isLoading: authLoading } = useAuth();
-  const { createRoom, joinRoom, retryRealName, isLoading, error } = useRoom();
-  const { t } = useTranslation();
-  // The player row exists but the real name is not stored yet: retry only that.
-  const [secretPending, setSecretPending] = useState(false);
   const navigate = useNavigate();
   const locale = useLocale();
   const settings = useSiteSettings();
@@ -83,6 +89,7 @@ export function HomePage() {
     <div className="home-behind">
         <HomeHero
           headline={doc?.seo.headline ?? null}
+          onIntent={preloadJoinForm}
           onCreate={() => setMode('create')}
           onJoin={(code) => {
             setJoinCode(code);
@@ -103,48 +110,18 @@ export function HomePage() {
     return <>{seo}{welcome}</>;
   }
 
-  const handleSubmit = async (data: NameEntryData) => {
-    const identity = { realName: data.realName, avatarId: data.avatarId };
-    try {
-      if (mode === 'create') {
-        const code = await createRoom(data.name, data.emoji, data.password, identity);
-        navigate(`/room/${code}`);
-      } else if (data.roomCode) {
-        await joinRoom(data.roomCode, data.name, data.emoji, data.password, identity);
-        clearQrPassword();
-        navigate(`/room/${data.roomCode.toUpperCase()}`);
-      }
-    } catch (err) {
-      if (err instanceof SecretSaveError) setSecretPending(true);
-      console.error('Failed:', err);
-    }
-  };
-
-  const handleRetrySecret = async () => {
-    try {
-      const code = await retryRealName();
-      setSecretPending(false);
-      navigate(`/room/${code.toUpperCase()}`);
-    } catch (err) {
-      console.error('Real name still not saved:', err);
-    }
-  };
-
   return (
     <>
       {seo}
       {welcome}
-      <NameEntry
-        mode={mode}
-        onSubmit={handleSubmit}
-        onBack={closeForm}
-        isLoading={isLoading}
-        error={secretPending ? t('nameEntry.secretFailed') : error}
-        initialRoomCode={joinCode || prefillCode}
-        qrPassword={mode === 'join' && !joinCode && qrPassword ? qrPassword : undefined}
-        passwordRejected={error === WRONG_PASSWORD_ERROR}
-        onRetrySecret={secretPending ? handleRetrySecret : undefined}
-      />
+      <Suspense fallback={null}>
+        <HomeJoinForm
+          mode={mode}
+          onBack={closeForm}
+          initialRoomCode={joinCode || prefillCode}
+          qrPassword={mode === 'join' && !joinCode && qrPassword ? qrPassword : undefined}
+        />
+      </Suspense>
     </>
   );
 }

@@ -57,7 +57,10 @@ export default function LanguageSwitcher({ placement = 'bottom', variant = 'defa
   // Warm the other locale's CMS doc for this page on hover, focus or open,
   // so the switch renders at once. Not in the admin preview (no navigation).
   const prefetch = () => {
-    if (!preview) prefetchOtherLocaleContent(pathname);
+    if (preview) return;
+    prefetchOtherLocaleContent(pathname);
+    // The other language's UI strings too (the page loads only its own).
+    void i18n.loadLanguages(locale === 'en' ? 'el' : 'en');
   };
 
   const select = (code: Locale) => {

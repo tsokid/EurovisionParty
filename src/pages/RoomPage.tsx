@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { useGameStore } from '../stores/gameStore';
 import { onResync } from '../lib/resync';
 import { useRoom } from '../hooks/useRoom';
@@ -27,7 +28,21 @@ import IncomingChallenge from '../components/duels/IncomingChallenge';
 
 const INTRO_SEEN_KEY = (code: string) => `eurovision-games-intro-seen-${code}`;
 
+/**
+ * reducedMotion="user": with the OS "reduce motion" setting every
+ * framer-motion transform becomes opacity-only, also in screens that do not
+ * call useReducedMotion themselves. Set here, around the game, not around the
+ * whole app: the public pages do not load framer-motion (speed, 30 Nov).
+ */
 export function RoomPage() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <RoomScreens />
+    </MotionConfig>
+  );
+}
+
+function RoomScreens() {
   const { roomCode } = useParams<{ roomCode: string }>();
   const navigate = useNavigate();
   const { room, advancePhase, refetchRoom, leaveRoom } = useRoom();

@@ -6,7 +6,8 @@ import { Check, Minus, Play, RotateCcw, X } from 'lucide-react';
 import { useGameStore } from '../../stores/gameStore';
 import { duelAnswerChip, duelOutcome, duelRewardPreview, needsRewardChoice } from '../../lib/answerPoints';
 import { duelChipView } from '../quiz/chipText';
-import { PlayerAvatar, PointsChip } from '../stage';
+import { PointsChip } from '../stage';
+import { PlayerAvatar } from '../stage/motion';
 import type { Duel, DuelAnswer, DuelDecision } from '../../lib/types';
 
 interface DuelResultCardProps {

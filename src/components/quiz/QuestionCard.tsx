@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import { Check, Clock, X } from 'lucide-react';
 import TimerRing from './TimerRing';
 import AnswerButton from './AnswerButton';
-import { PointsFlight } from '../stage';
+import { PointsFlight } from '../stage/motion';
 import { TIMER_SECONDS, SCORING } from '../../lib/constants';
 import { getLocalizedQuestion } from '../../lib/questionLocale';
 import type { QuizQuestion } from '../../lib/types';

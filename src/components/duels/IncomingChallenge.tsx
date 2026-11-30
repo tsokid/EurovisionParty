@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Swords, X } from 'lucide-react';
 import { useGameStore } from '../../stores/gameStore';
 import { buzz } from '../../lib/haptics';
-import { PlayerAvatar } from '../stage';
+import { PlayerAvatar } from '../stage/motion';
 
 /** How long the sheet stays before it slides away by itself. */
 export const INCOMING_SHEET_MS = 8000;

@@ -5,6 +5,7 @@
 // keep saying which language they edit (EN / EL).
 //
 // Add new admin copy here, not inline in components.
+import { ADMIN_LOAD_ERROR, ADMIN_RUNTIME_ERROR } from './loadErrorText';
 
 export const t = {
   common: {
@@ -550,8 +551,8 @@ export const t = {
     previewBar: 'Προεπισκόπηση · κλικ σε ένα κείμενο για επεξεργασία',
     previewLang: 'Γλώσσα προεπισκόπησης',
     finding: 'Αναζήτηση της σελίδας για προεπισκόπηση…',
-    loadError2: 'Η διαχείριση δεν φορτώθηκε. Ίσως το site μόλις ενημερώθηκε.',
-    runtimeError: 'Κάτι πήγε στραβά στη διαχείριση',
+    loadError2: ADMIN_LOAD_ERROR,
+    runtimeError: ADMIN_RUNTIME_ERROR,
   },
 
   /** The live preview and click-to-edit (CMS P4). */

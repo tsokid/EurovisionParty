@@ -7,10 +7,9 @@
 //   rather than blaming a deploy; a reload is still the way out.
 import { Component, type ReactNode } from 'react';
 import { isChunkLoadError } from './chunkLoadError';
-import { t } from './i18n';
+import { ADMIN_LOAD_ERROR, ADMIN_RUNTIME_ERROR } from './loadErrorText';
 
-export const ADMIN_LOAD_ERROR: string = t.media2.loadError2;
-export const ADMIN_RUNTIME_ERROR: string = t.media2.runtimeError;
+export { ADMIN_LOAD_ERROR, ADMIN_RUNTIME_ERROR };
 
 type Props = { children: ReactNode; reload?: () => void };
 

@@ -10,7 +10,8 @@ import {
   duelAnswerChip, duelOutcome, duelRewardPreview, formatSeconds, needsRewardChoice, type DuelChip,
 } from '../../lib/answerPoints';
 import { buzz } from '../../lib/haptics';
-import { PlayerAvatar, useCountUp, useTimeline } from '../stage';
+import { useTimeline } from '../stage';
+import { PlayerAvatar, useCountUp } from '../stage/motion';
 import { StageVfx, type StageVfxHandle } from '../stage/vfx';
 import { duelChipView } from '../quiz/chipText';
 import type { Duel, DuelAnswer, DuelDecision, Player } from '../../lib/types';

@@ -25,7 +25,8 @@ import { supabase } from '../../lib/supabase';
 import { buildBreakdown, type BreakdownRow } from '../../lib/predictionBreakdown';
 import { worstRange, TOP_N, WORST_N } from '../../lib/predictionSlots';
 import { getLocalizedCountryName } from '../../lib/countryLocale';
-import { Flag, PointsChip, useCountUp, useTimeline } from '../stage';
+import { Flag, PointsChip, useTimeline } from '../stage';
+import { useCountUp } from '../stage/motion';
 import { SkipForward } from 'lucide-react';
 import type { Country } from '../../lib/types';
 

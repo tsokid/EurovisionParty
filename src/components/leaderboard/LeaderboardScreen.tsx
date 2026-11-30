@@ -19,7 +19,7 @@ import { useActivityFeed } from '../../hooks/useActivityFeed';
 import { useGameStore } from '../../stores/gameStore';
 import { rankOrder, diffRanks } from '../../lib/rankMoves';
 import { feedAge, feedRefreshKey, type FeedEvent } from '../../lib/activityFeed';
-import { PlayerAvatar, useCountUp } from '../stage';
+import { PlayerAvatar, useCountUp } from '../stage/motion';
 import { StageVfx, type StageVfxHandle } from '../stage/vfx';
 import type { Player } from '../../lib/types';
 

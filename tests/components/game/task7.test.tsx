@@ -9,7 +9,8 @@ import {
 } from '../../../src/lib/answerPoints';
 import { standingsMove } from '../../../src/lib/roundStandings';
 import { quizChipView, duelChipView } from '../../../src/components/quiz/chipText';
-import { PointsChip, PlayerAvatar } from '../../../src/components/stage';
+import { PointsChip } from '../../../src/components/stage';
+import { PlayerAvatar } from '../../../src/components/stage/motion';
 import RoundResults from '../../../src/components/quiz/RoundResults';
 import DuelResultCard from '../../../src/components/duels/DuelResultCard';
 import TimerRing from '../../../src/components/quiz/TimerRing';

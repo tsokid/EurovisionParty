@@ -1,4 +1,6 @@
 // Stage design-system primitives (docs/design/stage/ds.css → src/index.css).
+// The animated ones (framer-motion) are in ./motion: the public pages import
+// this file, and must not carry framer-motion (speed, 30 Nov).
 export { Button, buttonClass } from './Button';
 export type { ButtonProps, ButtonVariant, ButtonSize } from './Button';
 export { Card } from './Card';
@@ -17,12 +19,6 @@ export { PointsChip, formatPoints } from './PointsChip';
 export type { PointsChipProps } from './PointsChip';
 export { AVATARS, SVG_AVATARS, IMAGE_AVATARS, AVATAR_IDS, AvatarArt, AvatarVisual, getAvatar, isAvatarId, isImageAvatar, randomAvatarId } from './avatars';
 export type { AvatarSpec, ImageAvatarSpec, AvatarEntry, AvatarArtProps, AvatarVisualProps } from './avatars';
-export { PlayerAvatar, AvatarModal } from './AvatarViewer';
-export type { PlayerAvatarProps, AvatarModalProps } from './AvatarViewer';
-export { PointsFlight, POINTS_LANDED_EVENT } from './PointsFlight';
-export type { PointsFlightProps } from './PointsFlight';
 export { QrCode } from './QrCode';
 export type { QrCodeProps } from './QrCode';
-export { ScoreChip, useCountUp, SCORE_COUNT_MS } from './ScoreChip';
-export type { ScoreChipProps } from './ScoreChip';
 export { useTimeline } from './useTimeline';

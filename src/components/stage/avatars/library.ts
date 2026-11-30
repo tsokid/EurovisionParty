@@ -17,7 +17,8 @@
 // Paths in a row are a static site path (/avatars/…) or an object in the
 // public Storage bucket `avatars`.
 import { useEffect, useSyncExternalStore } from 'react';
-import { supabase } from '../../../lib/supabase';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { loadSupabase } from '../../../lib/supabaseLazy';
 import { AVATARS, getAvatar } from './registry';
 import { isImageAvatar, type AvatarEntry, type ImageAvatarSpec } from './types';
 
@@ -33,12 +34,12 @@ export interface AvatarRow {
   full_path: string;
 }
 
-type Client = typeof supabase;
+type Client = SupabaseClient;
 
-// The app's client (already in the main chunk: the header reads the rooms).
-// Only effects call it, so the server render never queries.
+// The app's client, loaded on first use (supabaseLazy.ts). Only effects
+// call it, so the server render never queries.
 let override: Client | null = null;
-const client = async (): Promise<Client> => override ?? supabase;
+const client = async (): Promise<Client> => override ?? loadSupabase();
 
 /** Test hook: use this client instead of src/lib/supabase (null: back to it). */
 export function __setAvatarClientForTests(c: unknown): void {

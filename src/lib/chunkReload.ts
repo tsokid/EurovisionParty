@@ -1,4 +1,4 @@
-// A page file that fails to load after a deploy (29 Nov 2026).
+// A page file that fails to load after a deploy (29 Nov).
 //
 // A tab that was open during a deploy still runs the old code. When it asks
 // for one of the old files (the game, the admin) and the new service worker

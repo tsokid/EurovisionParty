@@ -30,7 +30,8 @@ import { useChampionVote } from '../../hooks/useChampionVote';
 import { useActivityFeed } from '../../hooks/useActivityFeed';
 import { feedRefreshKey } from '../../lib/activityFeed';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-import { Avatar, PlayerAvatar } from '../stage';
+import { Avatar } from '../stage';
+import { PlayerAvatar } from '../stage/motion';
 import type { Player } from '../../lib/types';
 
 interface Props {

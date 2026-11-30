@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import clsx from 'clsx';
 import { Swords } from 'lucide-react';
 import { useGameStore } from '../../stores/gameStore';
-import { PlayerAvatar } from '../stage';
+import { PlayerAvatar } from '../stage/motion';
 import type { Duel } from '../../lib/types';
 
 interface DuelCardProps {

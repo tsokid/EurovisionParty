@@ -21,10 +21,9 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
 }
 import { RouterProvider } from 'react-router-dom';
 import { reloadForNewVersion } from './lib/chunkReload';
-import { MotionConfig } from 'framer-motion';
 import { router, routerReady } from './routes';
 import ErrorBoundary from './components/ErrorBoundary';
-import i18n from './i18n';
+import i18n, { i18nReady } from './i18n';
 import { localeFromPath } from './lib/seo/locale';
 import { startApp } from './lib/bootMode';
 import { seedContentFromDom } from './lib/seo/contentCache';
@@ -38,16 +37,13 @@ window.addEventListener('vite:preloadError', () => {
 });
 
 const root = document.getElementById('root')!;
-// reducedMotion="user": with the OS "reduce motion" setting, every
-// framer-motion transform / layout animation becomes opacity-only, also in
-// screens that do not call useReducedMotion themselves.
+// Screens that animate (the game, the join form) set framer-motion's
+// reducedMotion="user" themselves: the public pages do not load it.
 const app = (
   <StrictMode>
-    <MotionConfig reducedMotion="user">
-      <ErrorBoundary>
-        <RouterProvider router={router} />
-      </ErrorBoundary>
-    </MotionConfig>
+    <ErrorBoundary>
+      <RouterProvider router={router} />
+    </ErrorBoundary>
   </StrictMode>
 );
 
@@ -55,6 +51,8 @@ void startApp(
   root,
   async () => {
     // Match the server render: set language from the URL before hydrating.
+    // The page's strings load first (only its language, src/i18n/index.ts).
+    await i18nReady;
     const lang = localeFromPath(location.pathname);
     if (lang) await i18n.changeLanguage(lang);
     // Content the prerendered page was built from, so hydration renders the same data.

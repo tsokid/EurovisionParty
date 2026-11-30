@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { supabase } from '../lib/supabase';
+import { loadSupabase } from '../lib/supabaseLazy';
 
 const STORAGE_KEY = 'europarty_rooms';
 
@@ -111,6 +111,7 @@ async function loadOnce(force = false): Promise<void> {
     return;
   }
 
+  const supabase = await loadSupabase();
   const { data, error } = await supabase
     .from('players')
     .select('id, status, left_at, joined_at, total_points, is_host, rooms!inner(id, code, phase, host_name, last_activity_at)')
@@ -214,6 +215,7 @@ export function useUserRooms() {
   /** Leave a room: the player row becomes 'exited' (the room stays listed). */
   const leave = useCallback(async (entry: RoomEntry) => {
     const now = new Date().toISOString();
+    const supabase = await loadSupabase();
     const { error } = await supabase
       .from('players')
       .update({ is_active: false, status: 'exited', left_at: now })
@@ -229,6 +231,7 @@ export function useUserRooms() {
   const remove = useCallback(async (entry: RoomEntry) => {
     // 097: a host deletes their own room through the server (the table
     // itself only lets admins delete).
+    const supabase = await loadSupabase();
     const { error } = await supabase.rpc('delete_room', { p_room_id: entry.roomId });
     if (error) {
       console.error('[useUserRooms] delete failed:', error.message);
