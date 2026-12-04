@@ -22,6 +22,7 @@ import { byDecade, type ResultColumn } from './table';
 import ResultsTable, { AnchorNav, Lead } from './ResultsTable';
 import { DecadeBlock, LinkCard } from './StageBits';
 import { EditorialBlocks, EditorialTop } from './EditorialLayer';
+import { countryNumbers, countryNumbersTitle } from './content/countryNumbers';
 import { editorialDescription, editorialHero, useEditorialState } from './editorialContent';
 import { mergeFaqJsonLd } from '../../components/cms/extraFaq';
 import { editorialDocId } from '../../../supabase/functions/_shared/cms/pagesIndex';
@@ -66,6 +67,8 @@ function CountryBody({ data, locale }: { data: CountryData; locale: Locale }) {
   const { editorial, pending } = useEditorialState(editorialDocId('country', country.iso));
   if (pending) return <ContentPending locale={locale} />;
   const name = (x: { name_en: string; name_el: string }) => (locale === 'el' ? x.name_el : x.name_en);
+  // Facts computed from the country's own history (countryNumbers.ts).
+  const numbers = countryNumbers(country, contests, locale);
 
   const crumbs: Crumb[] = [
     { label: c.crumbs.home, href: '/' },
@@ -186,6 +189,21 @@ function CountryBody({ data, locale }: { data: CountryData; locale: Locale }) {
           <Section id="last-10" title={k.lastTenTitle}>
             <ResultsTable columns={columns} rows={newestFirst.slice(0, 10)} rowKey={(p) => p.year} tone={tone} className="rt-ctry rt-years" />
           </Section>
+
+          {numbers.length > 0 && (
+            <Section id="in-numbers" title={countryNumbersTitle(locale)}>
+              <div className="card facts">
+                <dl>
+                  {numbers.map((r) => (
+                    <div key={r.key}>
+                      <dt>{r.label}</dt>
+                      <dd>{r.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </Section>
+          )}
 
           <Section id="history" title={k.historyTitle}>
             <AnchorNav label={au.decadesNav} items={decades.map((d) => ({ id: d.id, label: d.short }))} />
