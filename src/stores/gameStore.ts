@@ -72,8 +72,14 @@ export const useGameStore = create<GameState>()((set) => ({
   setRoomPassword: (roomPassword) => set({ roomPassword }),
 
   setPlayers: (players) =>
-    set({
-      players: [...players].sort((a, b) => b.total_points - a.total_points),
+    set((state) => {
+      // The host role can move to me while I wait in the lobby (112): take
+      // is_host for my own row from the live list, so «Ξεκίνα» appears at once.
+      const mine = state.player ? players.find((p) => p.id === state.player!.id) : undefined;
+      return {
+        players: [...players].sort((a, b) => b.total_points - a.total_points),
+        ...(mine && state.player && mine.is_host !== state.player.is_host && { player: { ...state.player, is_host: mine.is_host } }),
+      };
     }),
 
   updatePlayer: (partial) =>
