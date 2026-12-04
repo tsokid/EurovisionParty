@@ -22,6 +22,7 @@ import type { ResultColumn } from './table';
 import ResultsTable, { AnchorNav, Lead, type RowTone } from './ResultsTable';
 import { Chevron } from './StageBits';
 import { EditorialBlocks, EditorialTop } from './EditorialLayer';
+import { yearNumbers, yearNumbersTitle } from './content/yearNumbers';
 import { editorialDescription, editorialHero, useEditorialState } from './editorialContent';
 import { mergeFaqJsonLd } from '../../components/cms/extraFaq';
 import { editorialDocId } from '../../../supabase/functions/_shared/cms/pagesIndex';
@@ -238,6 +239,8 @@ function ArchiveYearBody({ data, locale }: { data: ArchiveYearData; locale: Loca
 
   const finalists = contest.entries.filter((e) => e.in_final).length;
   const knockedOut = contest.entries.filter((e) => e.qualified === false).length;
+  // Facts computed from this year's results (yearNumbers.ts).
+  const numbers = yearNumbers(contest, locale);
   const factRows: { k: string; v: string; num?: boolean }[] = [
     { k: u.facts.city, v: f.host ? `${f.city}, ${f.host}` : f.city },
     ...semis.flatMap(({ n, date }) => (date ? [{ k: semiLabel(n, semis.length === 1), v: dmy(date), num: true }] : [])),
@@ -301,6 +304,20 @@ function ArchiveYearBody({ data, locale }: { data: ArchiveYearData; locale: Loca
                   tone={(e) => highlight(e) ?? podium(e.final_place)}
                 />
               </Section>
+              {numbers.length > 0 && (
+                <Section id="year-numbers" title={yearNumbersTitle(locale)}>
+                  <div className="card facts">
+                    <dl>
+                      {numbers.map((r) => (
+                        <div key={r.key}>
+                          <dt>{r.label}</dt>
+                          <dd>{r.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </Section>
+              )}
               {semis.map(({ n, date, entries }) => (
                 <Section key={n} id={`semi-${n}`} title={a.year.semiTitle(n, semis.length === 1, date ? formatDate(date, locale) : null)}>
                   <p>{a.year.semiIntro}</p>
