@@ -102,7 +102,7 @@ export function AuditFrames({ docId, doc, path, onAudit }: { docId: string; doc:
 // ── The report ───────────────────────────────────────────────────────────
 const COPY = {
   titleEmpty: t.seo.titleEmpty, titleShort: t.seo.titleShort, titleLong: t.seo.titleLong, titleOk: t.seo.titleOk,
-  descEmpty: t.seo.descEmpty, descShort: t.seo.descShort, descLong: t.seo.descLong, descOk: t.seo.descOk, descDuplicate: t.seo.duplicate,
+  descEmpty: t.seo.descEmpty, descShort: t.seo.descShort, descLong: t.seo.descLong, descOk: t.seo.descOk, descDuplicate: t.seo.duplicate, descAuto: t.seo.descAuto,
   noSeoFields: t.seo.noSeoFields, h1None: t.seo.h1None, h1Many: t.seo.h1Many, h1Ok: t.seo.h1Ok, pending: t.seo.pending,
   slug: t.seo.slug, slugNone: t.seo.slugNone, altMissing: t.seo.altMissing, altOk: t.seo.altOk,
   hreflangOk: t.seo.hreflangOk, hreflangMissing: t.seo.hreflangMissing,

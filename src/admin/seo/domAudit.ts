@@ -9,7 +9,7 @@ export type DomAudit = {
   /** The text of every <h1>, in document order. */
   h1: string[];
   /** Every <img>: its source and alt attribute (null when the attribute is missing). */
-  images: Array<{ src: string; alt: string | null }>;
+  images: Array<{ src: string; alt: string | null; decorative?: boolean }>;
   /** Every <a href> of the page itself (not the header or footer): the raw href, its rel and text. */
   links: Array<{ href: string; rel: string; text: string }>;
   /** The ids on the page (in-page anchors resolve to these). */
@@ -29,7 +29,12 @@ export const CHROME_SELECTOR = 'header.topbar, #site-drawer, footer.footer';
 /** The audit of `scope` (the preview's page; the admin's own overlays hold no h1, images or links). */
 export function auditDom(scope: ParentNode): DomAudit {
   const h1 = [...scope.querySelectorAll('h1')].map((el) => norm(el.textContent));
-  const images = [...scope.querySelectorAll('img')].map((img) => ({ src: img.getAttribute('src') ?? '', alt: img.hasAttribute('alt') ? img.getAttribute('alt') : null }));
+  const images = [...scope.querySelectorAll('img')].map((img) => ({
+    src: img.getAttribute('src') ?? '',
+    alt: img.hasAttribute('alt') ? img.getAttribute('alt') : null,
+    // Hidden from assistive tech on purpose (aria-hidden, itself or an ancestor; or role presentation).
+    decorative: !!img.closest('[aria-hidden="true"]') || ['presentation', 'none'].includes(img.getAttribute('role') ?? ''),
+  }));
   const links = [...scope.querySelectorAll('a[href]')].filter((a) => !a.closest(CHROME_SELECTOR)).map((a) => ({ href: a.getAttribute('href') ?? '', rel: a.getAttribute('rel') ?? '', text: norm(a.textContent).slice(0, 80) }));
   const ids = [...scope.querySelectorAll('[id]')].map((el) => el.id).filter(Boolean);
   return { h1, images, links, ids };

@@ -43,6 +43,20 @@ describe('seoChecks', () => {
     expect(find(run({ duplicates: [{ locale: 'el', path: 'meta.description', message: 'x' }] }), 'description', 'el').severity).toBe('block');
   });
 
+  it("an editorial's empty description is fine: the data page keeps its own (it only replaces it)", () => {
+    const ed = { en: { intro: '', blocks: [] }, el: { intro: '', blocks: [] } };
+    const c = find(run({ docType: 'country-editorial', doc: ed }), 'description', 'el');
+    expect(c.severity).toBe('ok');
+    expect(blockingChecks(run({ docType: 'country-editorial', doc: ed })).map((x) => x.id)).not.toContain('description');
+  });
+
+  it('a decorative image (alt="" with aria-hidden: the flag by a name) is fine; a content image needs real alt', () => {
+    const imgs = run({ audits: { en: { ...okAudit, images: [{ src: '/flags/w40-gr.png', alt: '', decorative: true }, { src: '/media/x.webp', alt: '', decorative: false }] }, el: okAudit } });
+    expect(find(imgs, 'images')).toMatchObject({ severity: 'block', items: ['/media/x.webp'] });
+    const flagOnly = run({ audits: { en: { ...okAudit, images: [{ src: '/flags/w40-gr.png', alt: '', decorative: true }] }, el: okAudit } });
+    expect(find(flagOnly, 'images').severity).toBe('ok');
+  });
+
   it('H1: none or two block; images without alt block; until the page is read, the DOM checks are pending (and hold Publish)', () => {
     expect(find(run({ audits: { en: { ...okAudit, h1: [] }, el: okAudit } }), 'h1').severity).toBe('block');
     expect(find(run({ audits: { en: { ...okAudit, h1: ['A', 'B'] }, el: okAudit } }), 'h1').severity).toBe('block');
@@ -90,11 +104,11 @@ describe('auditDom', () => {
     const root = document.createElement('div');
     root.innerHTML = `
       <header class="topbar"><a href="/en/broken-but-chrome">x</a><img src="/logo.png" alt="logo"></header>
-      <h1> Title </h1><section id="s1"><a href="/en/rules" rel="nofollow">Rules</a><img src="/a.webp"></section>
+      <h1> Title </h1><section id="s1"><a href="/en/rules" rel="nofollow">Rules</a><img src="/a.webp"><span aria-hidden="true"><img src="/flags/w40-gr.png" alt=""></span></section>
       <footer class="footer"><a href="/en/also-chrome">y</a></footer>`;
     expect(auditDom(root)).toEqual({
       h1: ['Title'],
-      images: [{ src: '/logo.png', alt: 'logo' }, { src: '/a.webp', alt: null }],
+      images: [{ src: '/logo.png', alt: 'logo', decorative: false }, { src: '/a.webp', alt: null, decorative: false }, { src: '/flags/w40-gr.png', alt: '', decorative: true }],
       links: [{ href: '/en/rules', rel: 'nofollow', text: 'Rules' }],
       ids: ['s1'],
     });

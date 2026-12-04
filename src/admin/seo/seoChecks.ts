@@ -79,6 +79,8 @@ export type SeoCopy = {
   descLong: (n: number) => string;
   descOk: (n: number) => string;
   descDuplicate: (message: string) => string;
+  /** An editorial's empty description: the data page keeps its own (not a gap). */
+  descAuto: string;
   noSeoFields: string;
   h1None: string;
   h1Many: (n: number) => string;
@@ -184,10 +186,12 @@ export function seoChecks(input: SeoInput): SeoCheck[] {
       const n = text.length;
       const [min, max] = DESCRIPTION_RANGE;
       const dup = input.duplicates.find((d) => d.locale === l && d.path === fields.description);
+      // An editorial's description only replaces the data page's own: empty is fine.
+      const optional = input.docType.endsWith('-editorial');
       out.push({
         id: 'description', locale: l, field: `${l}.${fields.description}`, count: { length: n, min, max },
-        severity: n === 0 || dup ? 'block' : n < min || n > max ? 'warn' : 'ok',
-        message: dup ? copy.descDuplicate(dup.message) : n === 0 ? copy.descEmpty : n < min ? copy.descShort(n) : n > max ? copy.descLong(n) : copy.descOk(n),
+        severity: dup || (n === 0 && !optional) ? 'block' : n === 0 ? 'ok' : n < min || n > max ? 'warn' : 'ok',
+        message: dup ? copy.descDuplicate(dup.message) : n === 0 ? (optional ? copy.descAuto : copy.descEmpty) : n < min ? copy.descShort(n) : n > max ? copy.descLong(n) : copy.descOk(n),
       });
     }
     const dupTitle = fields?.title ? input.duplicates.find((d) => d.locale === l && d.path === fields.title) : undefined;
@@ -208,7 +212,10 @@ export function seoChecks(input: SeoInput): SeoCheck[] {
         message: audit.h1.length === 0 || h1.length === 0 ? copy.h1None : audit.h1.length > 1 ? copy.h1Many(audit.h1.length) : copy.h1Ok(h1[0]),
         field: `${l}.hero.title`,
       });
-      const noAlt = audit.images.filter((i) => blank(i.alt));
+      // alt="" with aria-hidden marks a decorative image (a flag next to its
+      // country's name, the Stage Flag): correct, not a gap. Content images
+      // (the CMS's) never carry aria-hidden, so they still need real alt text.
+      const noAlt = audit.images.filter((i) => blank(i.alt) && !(i.alt === '' && i.decorative));
       out.push({
         id: 'images', locale: l, severity: noAlt.length ? 'block' : 'ok',
         message: noAlt.length ? copy.altMissing(noAlt.length) : copy.altOk(audit.images.length),
