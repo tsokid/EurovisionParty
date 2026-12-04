@@ -5,6 +5,7 @@ import clsx from 'clsx';
 import { useGameStore } from '../../stores/gameStore';
 import { INTEL_COSTS } from '../../lib/constants';
 import { COUNTRY_MAP } from '../../lib/countries2026';
+import { useParticipants } from '../../hooks/useParticipants';
 import { getLocalizedCountryName } from '../../lib/countryLocale';
 import { supabase } from '../../lib/supabase';
 import Card from '../ui/Card';
@@ -19,6 +20,10 @@ interface IntelCard {
   icon: string;
   cost: number;
 }
+
+/** A reveal: the country codes in order, or NOT_ENTERED (the results are not in yet). */
+const NOT_ENTERED = 'not-entered' as const;
+type Reveal = string[] | typeof NOT_ENTERED;
 
 const INTEL_CARDS: IntelCard[] = [
   {
@@ -47,9 +52,22 @@ const INTEL_CARDS: IntelCard[] = [
 export default function IntelMarket() {
   const { t } = useTranslation();
   const { room, player } = useGameStore();
+  // Names come from the room's own year line-up (shared, read once per year);
+  // the fixed 2026 list is only a fallback, so a new entrant is named, not shown as its code.
+  const { byId } = useParticipants(room?.year);
+  const countryOf = (code: string) => byId.get(code) ?? COUNTRY_MAP.get(code);
+  // Revealed lists keep the country codes; names are drawn at render, so a
+  // line-up that loads after the reveal (or a language switch) still names them.
+  const revealLines = (r: Reveal): string[] =>
+    r === NOT_ENTERED
+      ? [t('intel.notEntered')]
+      : r.map((code, i) => {
+          const c = countryOf(code);
+          return c ? `${i + 1}. ${c.flag ? `${c.flag} ` : ''}${getLocalizedCountryName(c)}` : `${i + 1}. ${code}`;
+        });
   const [purchased, setPurchased] = useState<Set<IntelRevealType>>(new Set());
   const [revealedData, setRevealedData] = useState<
-    Record<IntelRevealType, string[] | null>
+    Record<IntelRevealType, Reveal | null>
   >({ top3: null, top10: null, worst3: null });
   const [flipped, setFlipped] = useState<Set<IntelRevealType>>(new Set());
   const [purchasing, setPurchasing] = useState<IntelRevealType | null>(null);
@@ -76,14 +94,9 @@ export default function IntelMarket() {
             supabase.rpc('get_intel_reveal', { p_room_id: room.id, p_reveal_type: type })
               .then(({ data: revealResult }) => {
                 if (revealResult?.available) {
-                  const countryCodes = revealResult.data as string[];
-                  const revealed = countryCodes.map((code: string, i: number) => {
-                    const c = COUNTRY_MAP.get(code);
-                    return c ? `${i + 1}. ${c.flag} ${getLocalizedCountryName(c)}` : `${i + 1}. ${code}`;
-                  });
-                  setRevealedData(prev => ({ ...prev, [type]: revealed }));
+                  setRevealedData(prev => ({ ...prev, [type]: revealResult.data as string[] }));
                 } else {
-                  setRevealedData(prev => ({ ...prev, [type]: [t('intel.notEntered')] }));
+                  setRevealedData(prev => ({ ...prev, [type]: NOT_ENTERED }));
                 }
               });
           }
@@ -126,17 +139,9 @@ export default function IntelMarket() {
 
         // Parse reveal data
         if (revealResult?.available) {
-          const countryCodes = revealResult.data as string[];
-          const revealed = countryCodes.map((code: string, i: number) => {
-            const c = COUNTRY_MAP.get(code);
-            return c ? `${i + 1}. ${c.flag} ${getLocalizedCountryName(c)}` : `${i + 1}. ${code}`;
-          });
-          setRevealedData((prev) => ({ ...prev, [card.type]: revealed }));
+          setRevealedData((prev) => ({ ...prev, [card.type]: revealResult.data as string[] }));
         } else {
-          setRevealedData((prev) => ({
-            ...prev,
-            [card.type]: [t('intel.notEntered')],
-          }));
+          setRevealedData((prev) => ({ ...prev, [card.type]: NOT_ENTERED }));
         }
       } catch (err) {
         const message =
@@ -266,7 +271,7 @@ export default function IntelMarket() {
 
                         {revealedData[card.type] ? (
                           <div className="space-y-1">
-                            {revealedData[card.type]!.map((item, idx) => (
+                            {revealLines(revealedData[card.type]!).map((item, idx) => (
                               <div
                                 key={idx}
                                 className="glass rounded-lg px-3 py-1.5 text-white text-sm"
