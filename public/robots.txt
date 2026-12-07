@@ -2,6 +2,9 @@
 # Note: per robots.txt spec, when a User-agent block exists for a specific
 # bot, the wildcard (*) rules do NOT apply to that bot. Each AI-bot block
 # must repeat the disallows for /admin, /room/ and /_seo/.
+# ?action= and ?join= open the create/join form over the home page: the
+# same page as /en or /el (canonical), so crawling them only wastes crawl
+# budget the archive and country pages need (Search Console, 7 Dec 2026).
 
 User-agent: *
 Allow: /
@@ -9,6 +12,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 # AI crawlers — allowed for public pages only. Admin + game rooms stay
 # private (player names, room codes, share passwords, host email).
@@ -18,6 +23,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 User-agent: ChatGPT-User
 Allow: /
@@ -25,6 +32,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 User-agent: PerplexityBot
 Allow: /
@@ -32,6 +41,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 User-agent: ClaudeBot
 Allow: /
@@ -39,6 +50,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 User-agent: anthropic-ai
 Allow: /
@@ -46,6 +59,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 User-agent: Google-Extended
 Allow: /
@@ -53,6 +68,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 User-agent: Applebot-Extended
 Allow: /
@@ -60,6 +77,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 User-agent: cohere-ai
 Allow: /
@@ -67,6 +86,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 User-agent: Bytespider
 Allow: /
@@ -74,6 +95,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /room/
 Disallow: /_seo/
+Disallow: /*?action=
+Disallow: /*?join=
 
 Sitemap: https://eurovision.games/sitemap.xml
 
