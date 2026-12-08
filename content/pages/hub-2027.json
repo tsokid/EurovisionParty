@@ -1,0 +1,54 @@
+{
+  "el": {
+    "blocks": [
+      {
+        "items": [
+          {
+            "a": "Ο Α΄ ημιτελικός είναι την Τρίτη 11 Μαΐου 2027, ο Β΄ την Πέμπτη 13 Μαΐου και ο μεγάλος τελικός το Σάββατο 15 Μαΐου 2027.",
+            "q": "Πότε είναι η Eurovision 2027;"
+          },
+          {
+            "a": "Στο Μπουργκάς της Βουλγαρίας, στην Arena Burgas. Η Βουλγαρία διοργανώνει επειδή η DARA κέρδισε τον διαγωνισμό του 2026 με το «Bangaranga».",
+            "q": "Πού γίνεται η Eurovision 2027;"
+          },
+          {
+            "a": "Και οι τρεις ζωντανές εκπομπές αρχίζουν στις 22:00 ώρα Ελλάδας και Κύπρου (21:00 ώρα Κεντρικής Ευρώπης).",
+            "q": "Τι ώρα αρχίζουν οι εκπομπές;"
+          },
+          {
+            "a": "Όχι ακόμα. Οι ημερομηνίες και οι τιμές θα ανακοινωθούν από τα επίσημα κανάλια της Eurovision.",
+            "q": "Κυκλοφορούν εισιτήρια;"
+          }
+        ],
+        "type": "faq"
+      }
+    ],
+    "intro": "Η Eurovision 2027 είναι ο 71ος διαγωνισμός. Έρχεται για πρώτη φορά στη Βουλγαρία, μετά τη νίκη της DARA στη Βιέννη, και γίνεται στην Arena Burgas, στις ακτές της Μαύρης Θάλασσας."
+  },
+  "en": {
+    "blocks": [
+      {
+        "items": [
+          {
+            "a": "The first semi-final is on Tuesday 11 May 2027, the second on Thursday 13 May, and the grand final on Saturday 15 May 2027.",
+            "q": "When is Eurovision 2027?"
+          },
+          {
+            "a": "In Burgas, Bulgaria, at Arena Burgas. Bulgaria hosts because DARA won the 2026 contest with “Bangaranga”.",
+            "q": "Where is Eurovision 2027 held?"
+          },
+          {
+            "a": "All three live shows start at 21:00 CEST, which is 22:00 in Greece, Cyprus and Bulgaria.",
+            "q": "What time do the shows start?"
+          },
+          {
+            "a": "Not yet. Ticket dates and prices will be announced through the official Eurovision channels.",
+            "q": "Are tickets on sale?"
+          }
+        ],
+        "type": "faq"
+      }
+    ],
+    "intro": "Eurovision 2027 is the 71st contest. It comes to Bulgaria for the first time, after DARA's win in Vienna, and takes place at Arena Burgas on the Black Sea coast."
+  }
+}

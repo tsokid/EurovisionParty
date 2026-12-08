@@ -1,0 +1,10 @@
+{
+  "el": {
+    "blocks": [],
+    "intro": "Η Ουκρανία κέρδισε το 2022 αλλά δεν μπορούσε να διοργανώσει εν μέσω πολέμου, έτσι το Ηνωμένο Βασίλειο, που είχε τερματίσει δεύτερο, διοργάνωσε στο Λίβερπουλ εκ μέρους της, με την ουκρανική κουλτούρα παρούσα σε όλες τις εκπομπές.\n\nΗ Loreen κέρδισε ξανά για τη Σουηδία με το «Tattoo» και {2023.points} βαθμούς, έντεκα χρόνια μετά το «Euphoria»: η {2023.wins}η νίκη της Σουηδίας, ίση με το ρεκόρ της Ιρλανδίας."
+  },
+  "en": {
+    "blocks": [],
+    "intro": "Ukraine won in 2022 but could not host during the war, so the United Kingdom, the runner-up, hosted in Liverpool on Ukraine's behalf, with Ukrainian culture woven through the shows.\n\nLoreen won again for Sweden with “Tattoo” and {2023.points} points, eleven years after “Euphoria”: Sweden's {2023.wins}th win, level with Ireland's record."
+  }
+}
