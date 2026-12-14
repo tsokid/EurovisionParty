@@ -93,7 +93,10 @@ export default function RoomIntroOverlay({ onDismiss }: RoomIntroOverlayProps) {
           className="absolute inset-0 w-full h-full object-cover z-[1]"
           src="/intro-video.mp4"
           playsInline
-          preload="auto"
+          // Only its size and first frame until the tap that plays it: a player
+          // who skips never downloads the clip (12.5 MB, 30″; the file starts
+          // playing before it has fully loaded).
+          preload="metadata"
         />
 
         {/* Letterbox bars (top + bottom 6%) — overlay the video for cinematic feel */}
