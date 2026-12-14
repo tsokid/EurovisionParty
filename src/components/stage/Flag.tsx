@@ -2,11 +2,11 @@ import clsx from 'clsx';
 
 /**
  * ISO codes the app uses: every code in content/ (countries + contests
- * 1956–today) and src/lib/countries2026.ts, plus GR.
+ * 1956–today) and src/lib/countries2026.ts, plus GR and CA (debut 2027).
  * CS = Serbia and Montenegro, YU = Yugoslavia (historic archive entries).
  */
 export const FLAG_CODES: ReadonlySet<string> = new Set([
-  'AD', 'AL', 'AM', 'AT', 'AU', 'AZ', 'BA', 'BE', 'BG', 'BY', 'CH', 'CS', 'CY', 'CZ',
+  'AD', 'AL', 'AM', 'AT', 'AU', 'AZ', 'BA', 'BE', 'BG', 'BY', 'CA', 'CH', 'CS', 'CY', 'CZ',
   'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GE', 'GR', 'HR', 'HU', 'IE', 'IL', 'IS',
   'IT', 'LT', 'LU', 'LV', 'MA', 'MC', 'MD', 'ME', 'MK', 'MT', 'NL', 'NO', 'PL', 'PT',
   'RO', 'RS', 'RU', 'SE', 'SI', 'SK', 'SM', 'TR', 'UA', 'YU',
