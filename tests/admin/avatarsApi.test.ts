@@ -59,6 +59,6 @@ describe('avatarsApi Storage removal (final review I4)', () => {
     const blob = new Blob(['x'], { type: 'image/webp' });
     await expect(addAvatar({ id: 'my-avatar', title_en: 'Mine', title_el: '', status: 'unpublished', sort: 10, thumb: blob, full: blob }))
       .rejects.toMatchObject({ message: 'duplicate key' });
-    expect(h.remove).toHaveBeenCalledWith(NAMES);
+    expect(h.remove).toHaveBeenCalledWith(['my-avatar-96.webp', 'my-avatar-768.webp']);
   });
 });

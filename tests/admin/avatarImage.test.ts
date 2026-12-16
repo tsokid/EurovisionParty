@@ -1,5 +1,5 @@
 // The avatar upload pipeline's image logic: the square crop, the preview
-// background, panning, the 96/512 WebP rendering (canvas toBlob), titles from
+// background, panning, the 96/768 WebP rendering (canvas toBlob), titles from
 // file names, ids, and when a purge is allowed.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
@@ -51,7 +51,7 @@ describe('cropBackground', () => {
   });
 });
 
-describe('the 96px and 512px WebP files', () => {
+describe('the 96px and 768px WebP files', () => {
   afterEach(() => vi.restoreAllMocks());
 
   function fakeCanvas(type = 'image/webp') {
@@ -84,14 +84,14 @@ describe('the 96px and 512px WebP files', () => {
     await expect(renderSquareWebp({} as CanvasImageSource, { x: 0, y: 0, side: 10 }, 96)).rejects.toThrow(/WebP/);
   });
 
-  it('flags a crop under 512px (the full file would be blown up)', () => {
+  it('flags a crop under 768px (the full file would be blown up)', () => {
     expect(isUpscale(400, 300)).toBe(true);
     expect(isUpscale(1200, 900)).toBe(false);
     expect(isUpscale(1200, 900, { zoom: 2, cx: 0.5, cy: 0.5 })).toBe(true);
   });
 
   it('names the bucket objects after the id', () => {
-    expect(avatarObjectNames('up-abc')).toEqual({ thumb: 'up-abc-96.webp', full: 'up-abc-512.webp' });
+    expect(avatarObjectNames('up-abc')).toEqual({ thumb: 'up-abc-96.webp', full: 'up-abc-768.webp' });
   });
 });
 

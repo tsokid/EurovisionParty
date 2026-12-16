@@ -1,5 +1,5 @@
 // «Αρχεία» of one avatar: the big picture at its real size and, for each of
-// its two files (96px list picture, 512px big view), the file name, where it
+// its two files (96px list picture, 768px or 512px big view), the file name, where it
 // lives, its real resolution and size. Measured only when the dialog opens:
 // one HEAD request and one image load per file, nothing on the grid itself.
 import { useEffect, useState } from 'react';

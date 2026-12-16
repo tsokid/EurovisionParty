@@ -1,14 +1,17 @@
 // The browser side of adding an avatar: a square crop of the dropped image,
-// drawn to 96px (every in-game avatar) and 512px (the avatar viewer) WebP
+// drawn to 96px (every in-game avatar) and 768px (the big view) WebP
 // with canvas toBlob('image/webp'), and a title from the file name.
 // Pure helpers (cropRect, cropBackground, titleFromFilename, newAvatarId)
 // are unit-tested; renderSquareWebp needs a real canvas.
 
-/** The two files every avatar has: 96px thumb, 512px full. */
-export const AVATAR_SIZES = { thumb: 96, full: 512 } as const;
+/**
+ * The two files every avatar has: 96px thumb, 768px full (migration 114;
+ * the shipped collection and older uploads have 512px full files).
+ */
+export const AVATAR_SIZES = { thumb: 96, full: 768 } as const;
 export const AVATAR_WEBP_QUALITY = 0.86;
-/** Under this side (px) the 512px file is an upscale: the admin says so. */
-export const MIN_SOURCE_SIDE = 512;
+/** Under this side (px) the big file is an upscale: the admin says so. */
+export const MIN_SOURCE_SIDE = AVATAR_SIZES.full;
 /** Files the drop zone takes. */
 export const ACCEPTED_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/avif'] as const;
 export const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
@@ -58,7 +61,7 @@ export function cropBackground(width: number, height: number, rect: Rect): { siz
   };
 }
 
-/** Whether the 512px file would be blown up from a smaller square. */
+/** Whether the big file would be blown up from a smaller square. */
 export const isUpscale = (width: number, height: number, crop: Crop = DEFAULT_CROP): boolean =>
   cropRect(width, height, crop).side < MIN_SOURCE_SIDE;
 

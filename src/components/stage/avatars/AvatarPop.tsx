@@ -23,6 +23,9 @@ export interface AvatarPopProps {
  * circle's width and about 1.3 × as tall; size it with `width` from CSS.
  * SVG recipes (fallback set) draw their own round art inside the circle.
  */
+/** Width of a big file: 768 for uploads since migration 114, else 512 (its name says). */
+const fullWidth = (url: string): number => (/-768\.webp(\?|$)/.test(url) ? 768 : 512);
+
 export function AvatarPop({ entry, sizes = '180px', loading = 'lazy', title, className }: AvatarPopProps) {
   return (
     <span className={clsx('avpop', className)} data-avatar-pop={entry.id}>
@@ -33,7 +36,7 @@ export function AvatarPop({ entry, sizes = '180px', loading = 'lazy', title, cla
         <img
           className="avpop-img"
           src={entry.full}
-          srcSet={`${entry.thumb} 96w, ${entry.full} 512w`}
+          srcSet={`${entry.thumb} 96w, ${entry.full} ${fullWidth(entry.full)}w`}
           sizes={sizes}
           width={512}
           height={512}

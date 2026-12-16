@@ -1,14 +1,14 @@
 // Adding avatars: the dropped (or chosen) images, one card each. Every image
 // is cropped square in the browser (drag to move, slider to zoom), previewed
 // on the Stage circle at in-game and viewer size, titled (from the file name,
-// editable) and then drawn to 96px and 512px WebP and uploaded.
+// editable) and then drawn to 96px and 768px WebP and uploaded.
 import clsx from 'clsx';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
 import { Field, IconButton, Switch, TextInput } from '../../ui/kit';
 import {
-  ACCEPTED_TYPES, DEFAULT_CROP, MAX_SOURCE_BYTES, cropBackground, cropRect, isUpscale, panCrop, titleFromFilename,
+  ACCEPTED_TYPES, DEFAULT_CROP, MAX_SOURCE_BYTES, MIN_SOURCE_SIDE, cropBackground, cropRect, isUpscale, panCrop, titleFromFilename,
   type Crop,
 } from './avatarImage';
 
@@ -238,7 +238,7 @@ export function AddAvatarsDialog({
                       {small && (
                         <p className="flex items-start gap-1.5 text-[13px] text-stage-gold m-0">
                           <AlertTriangle size={15} aria-hidden className="shrink-0 mt-0.5" />
-                          Η περιοχή είναι μικρότερη από 512 px· στη μεγάλη προβολή ίσως φαίνεται θολή.
+                          Η περιοχή είναι μικρότερη από {MIN_SOURCE_SIDE} px· στη μεγάλη προβολή ίσως φαίνεται θολή.
                         </p>
                       )}
                       {!p.cutout && (

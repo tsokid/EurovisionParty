@@ -32,7 +32,7 @@ describe('replaceAvatarImage', () => {
 
   it('new names each time, valid for the table', () => {
     const a = replacementObjectNames('img-01', 'ab12cd34');
-    expect(a).toEqual({ thumb: 'img-01-rab12cd34-96.webp', full: 'img-01-rab12cd34-512.webp' });
+    expect(a).toEqual({ thumb: 'img-01-rab12cd34-96.webp', full: 'img-01-rab12cd34-768.webp' });
     expect(a.thumb).toMatch(/^[a-z0-9][a-z0-9-]*-96\.webp$/);
     expect(replacementObjectNames('img-01').thumb).not.toBe(replacementObjectNames('img-01').thumb);
   });
