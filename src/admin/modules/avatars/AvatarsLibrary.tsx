@@ -7,7 +7,7 @@
 // restored, or removed for good once nobody uses them (or after 30 days).
 import clsx from 'clsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronRight, GripVertical, ImagePlus, ImageUp, RotateCcw, Trash2, Upload, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, GripVertical, ImagePlus, ImageUp, Info, RotateCcw, Trash2, Upload, Users } from 'lucide-react';
 import { ConfirmDialog, IconButton, StatusChip, Switch, TextInput, moveItem, useDragReorder, useToast } from '../../ui/kit';
 import { formatError } from '../../lib/formatError';
 import {
@@ -15,6 +15,7 @@ import {
   PURGE_AFTER_DAYS, type AdminAvatar, type AvatarStatus,
 } from './avatarsApi';
 import { AddAvatarsDialog, readFiles, type PendingAvatar } from './AddAvatars';
+import { AvatarFilesDialog } from './AvatarFiles';
 import { newAvatarId, renderAvatarFiles } from './avatarImage';
 
 const people = (n: number) => (n === 1 ? '1 άτομο' : `${n} άτομα`);
@@ -71,6 +72,8 @@ export default function AvatarsLibrary() {
   const replaceRef = useRef<HTMLInputElement>(null);
   const replaceTarget = useRef<string | null>(null);
   const [replacing, setReplacing] = useState<{ id: string; items: PendingAvatar[] } | null>(null);
+  // The «Αρχεία» dialog: which avatar.
+  const [details, setDetails] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -300,14 +303,14 @@ export default function AvatarsLibrary() {
               </div>
               <button
                 type="button"
-                onClick={() => pickReplacement(a.id)}
-                title="Αλλαγή εικόνας"
-                aria-label={`Αλλαγή εικόνας: ${a.title_el || a.title_en}`}
+                onClick={() => setDetails(a.id)}
+                title="Αρχεία και ανάλυση"
+                aria-label={`Αρχεία: ${a.title_el || a.title_en}`}
                 className={clsx('group relative mx-auto -mt-3 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-stage-pink-2', !pub && 'opacity-45 grayscale-[.6]')}
               >
                 <img src={thumbUrl(a)} alt="" width={96} height={96} loading="lazy" className="avatar-img size-24" draggable={false} />
                 <span className="absolute inset-0 rounded-full grid place-items-center bg-black/55 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" aria-hidden>
-                  <ImageUp size={22} className="text-white" />
+                  <Info size={22} className="text-white" />
                 </span>
               </button>
               <TitleEditor a={a} onSave={(patch) => { void setTitle(a.id, patch); }} />
@@ -322,6 +325,7 @@ export default function AvatarsLibrary() {
                 <span className="flex-1" />
                 <IconButton label="Μετακίνηση αριστερά" disabled={i === 0} onClick={() => onMove(i, i - 1)} className="sm:hidden"><ArrowLeft size={15} aria-hidden /></IconButton>
                 <IconButton label="Μετακίνηση δεξιά" disabled={i === live.length - 1} onClick={() => onMove(i, i + 1)} className="sm:hidden"><ArrowRight size={15} aria-hidden /></IconButton>
+                <IconButton label="Αρχεία και ανάλυση" onClick={() => setDetails(a.id)}><Info size={15} aria-hidden /></IconButton>
                 <IconButton label="Αλλαγή εικόνας" onClick={() => pickReplacement(a.id)}><ImageUp size={15} aria-hidden /></IconButton>
                 <IconButton label="Διαγραφή" className="hover:!text-stage-bad" onClick={() => setConfirm({ kind: 'delete', ids: [a.id] })}><Trash2 size={15} aria-hidden /></IconButton>
               </div>
@@ -400,6 +404,14 @@ export default function AvatarsLibrary() {
           publishNow={publishNow}
           setPublishNow={setPublishNow}
           progress={progress}
+        />
+      )}
+
+      {details && rows?.find((r) => r.id === details) && (
+        <AvatarFilesDialog
+          avatar={rows.find((r) => r.id === details)!}
+          onClose={() => setDetails(null)}
+          onReplace={() => { const id = details; setDetails(null); pickReplacement(id); }}
         />
       )}
 
