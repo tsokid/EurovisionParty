@@ -22,6 +22,8 @@ export interface PendingAvatar {
   crop: Crop;
   title_en: string;
   title_el: string;
+  /** The top corners are see-through: the big "sticker" view needs a cut-out picture. */
+  cutout: boolean;
   error?: string;
 }
 
@@ -43,13 +45,51 @@ export async function readFiles(files: Iterable<File>): Promise<{ ok: PendingAva
         img.src = url;
       });
       const title = titleFromFilename(file.name);
-      ok.push({ key: `p${++seq}`, file, url, image, width: image.naturalWidth, height: image.naturalHeight, crop: DEFAULT_CROP, title_en: title, title_el: '' });
+      ok.push({ key: `p${++seq}`, file, url, image, width: image.naturalWidth, height: image.naturalHeight, crop: DEFAULT_CROP, title_en: title, title_el: '', cutout: hasSeeThroughCorners(image) });
     } catch {
       URL.revokeObjectURL(url);
       refused.push(`${file.name}: δεν διαβάζεται`);
     }
   }
   return { ok, refused };
+}
+
+/**
+ * Whether both top corners of the picture are see-through. The big view
+ * draws the picture above its circle, so a picture with a background shows
+ * as a square block there. Unknown (no canvas) counts as see-through.
+ */
+function hasSeeThroughCorners(img: HTMLImageElement): boolean {
+  try {
+    const n = 32;
+    const c = document.createElement('canvas');
+    c.width = n;
+    c.height = n;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return true;
+    ctx.drawImage(img, 0, 0, n, n);
+    const alpha = (x: number, y: number) => ctx.getImageData(x, y, 1, 1).data[3];
+    return alpha(1, 1) < 32 && alpha(n - 2, 1) < 32;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * The big view exactly as players see it (picker, player card, reel): the
+ * same .avpop rules, with the cropped square drawn as a background.
+ */
+function StickerCrop({ p, width }: { p: PendingAvatar; width: number }) {
+  const bg = cropBackground(p.width, p.height, cropRect(p.width, p.height, p.crop));
+  return (
+    <span className="avpop shrink-0" style={{ width }} aria-hidden>
+      <span className="avpop-disc" />
+      <span
+        className="avpop-img block"
+        style={{ aspectRatio: '1', backgroundImage: `url("${p.url}")`, backgroundSize: bg.size, backgroundPosition: bg.position, backgroundRepeat: 'no-repeat' }}
+      />
+    </span>
+  );
 }
 
 /** A square crop of the image on the Stage circle. */
@@ -111,7 +151,7 @@ function Cropper({ p, onCrop }: { p: PendingAvatar; onCrop: (c: Crop) => void })
 }
 
 export function AddAvatarsDialog({
-  items, onChange, onClose, onUpload, uploading, publishNow, setPublishNow, progress,
+  items, onChange, onClose, onUpload, uploading, publishNow, setPublishNow, progress, replacing,
 }: {
   items: PendingAvatar[];
   onChange: (items: PendingAvatar[]) => void;
@@ -121,6 +161,8 @@ export function AddAvatarsDialog({
   publishNow: boolean;
   setPublishNow: (v: boolean) => void;
   progress: string | null;
+  /** A new picture for this existing avatar (its title): one image, no title or publish fields. */
+  replacing?: string;
 }) {
   const [open, setOpen] = useState<string | null>(items[0]?.key ?? null);
   useEffect(() => {
@@ -133,16 +175,16 @@ export function AddAvatarsDialog({
   }, [onClose, uploading]);
 
   const set = (key: string, patch: Partial<PendingAvatar>) => onChange(items.map((i) => (i.key === key ? { ...i, ...patch } : i)));
-  const invalid = items.some((i) => !i.title_en.trim());
+  const invalid = !replacing && items.some((i) => !i.title_en.trim());
   if (typeof document === 'undefined') return null;
 
   return createPortal(
     <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center sm:p-4">
       <div className="absolute inset-0 bg-black/60" aria-hidden onClick={() => { if (!uploading) onClose(); }} />
-      <div role="dialog" aria-modal="true" aria-label="Νέα avatars" className="card relative w-full sm:max-w-3xl max-h-[92vh] flex flex-col rounded-b-none sm:rounded-b-[var(--radius-stage-lg)]">
+      <div role="dialog" aria-modal="true" aria-label={replacing ? 'Νέα εικόνα avatar' : 'Νέα avatars'} className="card relative w-full sm:max-w-3xl max-h-[92vh] flex flex-col rounded-b-none sm:rounded-b-[var(--radius-stage-lg)]">
         <div className="flex items-center gap-2 p-4 border-b border-stage-line">
           <h2 className="t-h3 text-stage-text flex-1">
-            {items.length === 1 ? 'Νέο avatar' : `${items.length} νέα avatars`}
+            {replacing ? `Νέα εικόνα: «${replacing}»` : items.length === 1 ? 'Νέο avatar' : `${items.length} νέα avatars`}
           </h2>
           <IconButton label="Κλείσιμο" disabled={uploading} onClick={onClose}><X size={18} aria-hidden /></IconButton>
         </div>
@@ -157,6 +199,9 @@ export function AddAvatarsDialog({
                   <button type="button" onClick={() => setOpen(expanded ? null : p.key)} className="shrink-0 cursor-pointer" aria-expanded={expanded} aria-label={`Περικοπή: ${p.title_en}`}>
                     <CircleCrop p={p} size={56} />
                   </button>
+                  {replacing ? (
+                    <p className="min-w-0 flex-1 t-small m-0">Σύρε την εικόνα για να διαλέξεις το κομμάτι που φαίνεται, και άλλαξε το ζουμ. Ο τίτλος και οι παίκτες που το έχουν διαλέξει μένουν ίδιοι.</p>
+                  ) : (
                   <div className="min-w-0 flex-1 grid gap-2 sm:grid-cols-2">
                     <Field label="Τίτλος · English" error={p.title_en.trim() ? null : 'Γράψε έναν τίτλο'}>
                       <TextInput value={p.title_en} invalid={!p.title_en.trim()} onChange={(e) => set(p.key, { title_en: e.target.value })} maxLength={60} lang="en" />
@@ -165,9 +210,10 @@ export function AddAvatarsDialog({
                       <TextInput value={p.title_el} onChange={(e) => set(p.key, { title_el: e.target.value })} maxLength={60} lang="el" />
                     </Field>
                   </div>
-                  <IconButton label="Αφαίρεση από τη λίστα" disabled={uploading} onClick={() => { URL.revokeObjectURL(p.url); onChange(items.filter((i) => i.key !== p.key)); }}>
+                  )}
+                  {!replacing && <IconButton label="Αφαίρεση από τη λίστα" disabled={uploading} onClick={() => { URL.revokeObjectURL(p.url); onChange(items.filter((i) => i.key !== p.key)); }}>
                     <Trash2 size={16} aria-hidden />
-                  </IconButton>
+                  </IconButton>}
                 </div>
                 {expanded && (
                   <div className="border-t border-stage-line p-3 sm:p-4 flex flex-col sm:flex-row gap-5 items-center sm:items-start">
@@ -176,7 +222,7 @@ export function AddAvatarsDialog({
                       <p className="t-small m-0">Έτσι φαίνεται στο παιχνίδι:</p>
                       <div className="flex items-end gap-4 flex-wrap">
                         <figure className="m-0 flex flex-col items-center gap-1.5">
-                          <CircleCrop p={p} size={160} />
+                          <StickerCrop p={p} width={130} />
                           <figcaption className="t-meta">Μεγάλη προβολή</figcaption>
                         </figure>
                         <figure className="m-0 flex flex-col items-center gap-1.5">
@@ -195,6 +241,12 @@ export function AddAvatarsDialog({
                           Η περιοχή είναι μικρότερη από 512 px· στη μεγάλη προβολή ίσως φαίνεται θολή.
                         </p>
                       )}
+                      {!p.cutout && (
+                        <p className="flex items-start gap-1.5 text-[13px] text-stage-gold m-0">
+                          <AlertTriangle size={15} aria-hidden className="shrink-0 mt-0.5" />
+                          Η εικόνα έχει φόντο. Στη μεγάλη προβολή το κεφάλι βγαίνει πάνω από τον κύκλο, οπότε το φόντο φαίνεται σαν τετράγωνο. Ανέβασε PNG ή WebP χωρίς φόντο, όπως τα υπάρχοντα avatars.
+                        </p>
+                      )}
                       {p.error && <p className="text-[13px] text-stage-bad m-0">{p.error}</p>}
                     </div>
                   </div>
@@ -205,13 +257,17 @@ export function AddAvatarsDialog({
         </ul>
 
         <div className="border-t border-stage-line p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+          {replacing ? (
+            <span className="t-meta flex-1">Η νέα εικόνα φαίνεται αμέσως σε όλους, και σε όσους το έχουν ήδη διαλέξει.</span>
+          ) : (
           <label className="flex items-center gap-2.5 text-sm text-stage-text flex-1">
             <Switch checked={publishNow} onChange={setPublishNow} label="Δημοσίευση αμέσως" />
             Δημοσίευση αμέσως (εμφανίζονται στην επιλογή avatar)
           </label>
+          )}
           {progress && <span className="t-meta" aria-live="polite">{progress}</span>}
           <button type="button" className="btn btn-primary btn-sm" disabled={uploading || invalid || items.length === 0} onClick={onUpload}>
-            {uploading ? 'Ανέβασμα…' : items.length === 1 ? 'Προσθήκη' : `Προσθήκη ${items.length}`}
+            {uploading ? 'Ανέβασμα…' : replacing ? 'Αντικατάσταση εικόνας' : items.length === 1 ? 'Προσθήκη' : `Προσθήκη ${items.length}`}
           </button>
         </div>
       </div>

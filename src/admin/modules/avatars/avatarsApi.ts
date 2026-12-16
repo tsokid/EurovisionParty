@@ -3,7 +3,7 @@
 // usage, reorder and purge are RPCs. Every call throws on failure.
 import { supabase } from '../../../lib/supabase';
 import { AVATAR_BUCKET, avatarFileUrl } from '../../../components/stage/avatars';
-import { avatarObjectNames } from './avatarImage';
+import { avatarObjectNames, replacementObjectNames } from './avatarImage';
 
 export type AvatarStatus = 'published' | 'unpublished';
 
@@ -69,6 +69,37 @@ export async function addAvatar(a: { id: string; title_en: string; title_el: str
     throw error;
   }
   return { ...row, created_at: new Date().toISOString(), deleted_at: null };
+}
+
+/**
+ * A new picture for an existing avatar: uploads the two files under fresh
+ * names, points the row at them (players see it on their next load, no
+ * rebuild), then removes the old files when they were uploads (the original
+ * /avatars/… pictures ship with the site and stay). A failed update removes
+ * the new files again. Returns the new paths.
+ */
+export async function replaceAvatarImage(a: Pick<AdminAvatar, 'id' | 'thumb_path' | 'full_path'>, files: { thumb: Blob; full: Blob }): Promise<Pick<AdminAvatar, 'thumb_path' | 'full_path'>> {
+  const names = replacementObjectNames(a.id);
+  const bucket = supabase.storage.from(AVATAR_BUCKET);
+  const uploaded: string[] = [];
+  try {
+    for (const [name, blob] of [[names.thumb, files.thumb], [names.full, files.full]] as const) {
+      const { error } = await bucket.upload(name, blob, { contentType: 'image/webp', upsert: false, cacheControl: '31536000' });
+      if (error) throw error;
+      uploaded.push(name);
+    }
+    const paths = { thumb_path: names.thumb, full_path: names.full };
+    const { data, error } = await supabase.from('avatars').update(paths).eq('id', a.id).select('id');
+    if (error) throw error;
+    if (!data?.length) throw new Error('Το avatar δεν βρέθηκε');
+    const old = [a.thumb_path, a.full_path].filter((p) => !p.startsWith('/'));
+    // Best effort: the picture already changed; a file left behind only costs storage.
+    if (old.length) await removeObjects(old).catch(() => {});
+    return paths;
+  } catch (e) {
+    if (uploaded.length) await removeObjects(uploaded).catch(() => {});
+    throw e;
+  }
 }
 
 /** Removes a deleted avatar for good (and its uploaded files). Refused while players use it, for 30 days. */

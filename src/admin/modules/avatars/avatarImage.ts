@@ -81,6 +81,15 @@ export function newAvatarId(uuid: () => string = () => crypto.randomUUID()): str
 /** Bucket object names of an avatar's two files. */
 export const avatarObjectNames = (id: string) => ({ thumb: `${id}-${AVATAR_SIZES.thumb}.webp`, full: `${id}-${AVATAR_SIZES.full}.webp` });
 
+/**
+ * Bucket object names for a new picture of avatar `id`. A fresh name each
+ * time: the files are cached for a year (cacheControl), so reusing a name
+ * would keep the old picture on phones that saw it.
+ */
+export function replacementObjectNames(id: string, rev: string = crypto.randomUUID().replace(/[^a-z0-9]/gi, '').slice(0, 8).toLowerCase()) {
+  return avatarObjectNames(`${id}-r${rev}`);
+}
+
 /** Draws `rect` of `source` to a `size`×`size` WebP. Throws when the browser cannot encode WebP. */
 export async function renderSquareWebp(source: CanvasImageSource, rect: Rect, size: number): Promise<Blob> {
   const canvas = document.createElement('canvas');

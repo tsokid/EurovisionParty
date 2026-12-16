@@ -7,11 +7,11 @@
 // restored, or removed for good once nobody uses them (or after 30 days).
 import clsx from 'clsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronRight, GripVertical, ImagePlus, RotateCcw, Trash2, Upload, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, GripVertical, ImagePlus, ImageUp, RotateCcw, Trash2, Upload, Users } from 'lucide-react';
 import { ConfirmDialog, IconButton, StatusChip, Switch, TextInput, moveItem, useDragReorder, useToast } from '../../ui/kit';
 import { formatError } from '../../lib/formatError';
 import {
-  addAvatar, avatarUsage, canPurge, listAvatars, purgeAvatar, reorderAvatars, thumbUrl, updateAvatars,
+  addAvatar, avatarUsage, canPurge, listAvatars, purgeAvatar, reorderAvatars, replaceAvatarImage, thumbUrl, updateAvatars,
   PURGE_AFTER_DAYS, type AdminAvatar, type AvatarStatus,
 } from './avatarsApi';
 import { AddAvatarsDialog, readFiles, type PendingAvatar } from './AddAvatars';
@@ -67,6 +67,10 @@ export default function AvatarsLibrary() {
   const [dropping, setDropping] = useState(false);
   const [showDeleted, setShowDeleted] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  // A new picture for an existing avatar: which one, and the chosen image.
+  const replaceRef = useRef<HTMLInputElement>(null);
+  const replaceTarget = useRef<string | null>(null);
+  const [replacing, setReplacing] = useState<{ id: string; items: PendingAvatar[] } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -171,6 +175,42 @@ export default function AvatarsLibrary() {
     if (done.length) toast.show(done.length === 1 ? `Προστέθηκε: «${done[0].title_el || done[0].title_en}»` : `Προστέθηκαν ${done.length} avatars`);
   };
 
+  // ── A new picture for an existing avatar ──
+  const pickReplacement = (id: string) => {
+    replaceTarget.current = id;
+    replaceRef.current?.click();
+  };
+  const takeReplacement = async (files: FileList | null) => {
+    const id = replaceTarget.current;
+    if (!id || !files?.length) return;
+    const { ok, refused } = await readFiles([files[0]]);
+    if (refused.length) toast.show(refused.join(' · '));
+    if (ok.length) setReplacing({ id, items: ok });
+  };
+  const closeReplacement = () => {
+    for (const p of replacing?.items ?? []) URL.revokeObjectURL(p.url);
+    setReplacing(null);
+  };
+  const uploadReplacement = async () => {
+    const r = replacing;
+    const a = rows?.find((x) => x.id === r?.id);
+    const p = r?.items[0];
+    if (!r || !a || !p) return;
+    setUploading(true);
+    try {
+      const files = await renderAvatarFiles(p.image, p.width, p.height, p.crop);
+      const paths = await replaceAvatarImage(a, files);
+      setRows((rs) => (rs ?? []).map((x) => (x.id === a.id ? { ...x, ...paths } : x)));
+      URL.revokeObjectURL(p.url);
+      setReplacing(null);
+      toast.show(`Άλλαξε η εικόνα: «${a.title_el || a.title_en}»`);
+    } catch (e) {
+      setReplacing({ ...r, items: [{ ...p, error: `Δεν άλλαξε: ${formatError(e)}` }] });
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const toggle = (id: string) => setSelected((s) => {
     const n = new Set(s);
     if (n.has(id)) n.delete(id); else n.add(id);
@@ -212,6 +252,13 @@ export default function AvatarsLibrary() {
           hidden
           onChange={(e) => { void take(e.target.files); e.target.value = ''; }}
         />
+        <input
+          ref={replaceRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+          hidden
+          onChange={(e) => { void takeReplacement(e.target.files); e.target.value = ''; }}
+        />
       </header>
 
       {error && <p className="card card-pad mb-4 text-sm text-stage-bad">Δεν φορτώθηκαν τα avatars: {error}</p>}
@@ -251,9 +298,18 @@ export default function AvatarsLibrary() {
                   <GripVertical size={16} />
                 </span>
               </div>
-              <div className={clsx('mx-auto -mt-3', !pub && 'opacity-45 grayscale-[.6]')}>
+              <button
+                type="button"
+                onClick={() => pickReplacement(a.id)}
+                title="Αλλαγή εικόνας"
+                aria-label={`Αλλαγή εικόνας: ${a.title_el || a.title_en}`}
+                className={clsx('group relative mx-auto -mt-3 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-stage-pink-2', !pub && 'opacity-45 grayscale-[.6]')}
+              >
                 <img src={thumbUrl(a)} alt="" width={96} height={96} loading="lazy" className="avatar-img size-24" draggable={false} />
-              </div>
+                <span className="absolute inset-0 rounded-full grid place-items-center bg-black/55 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" aria-hidden>
+                  <ImageUp size={22} className="text-white" />
+                </span>
+              </button>
               <TitleEditor a={a} onSave={(patch) => { void setTitle(a.id, patch); }} />
               <div className="flex items-center gap-2 flex-wrap">
                 <StatusChip tone={pub ? 'ok' : 'muted'}>{pub ? 'Δημοσιευμένο' : 'Μη δημοσιευμένο'}</StatusChip>
@@ -266,6 +322,7 @@ export default function AvatarsLibrary() {
                 <span className="flex-1" />
                 <IconButton label="Μετακίνηση αριστερά" disabled={i === 0} onClick={() => onMove(i, i - 1)} className="sm:hidden"><ArrowLeft size={15} aria-hidden /></IconButton>
                 <IconButton label="Μετακίνηση δεξιά" disabled={i === live.length - 1} onClick={() => onMove(i, i + 1)} className="sm:hidden"><ArrowRight size={15} aria-hidden /></IconButton>
+                <IconButton label="Αλλαγή εικόνας" onClick={() => pickReplacement(a.id)}><ImageUp size={15} aria-hidden /></IconButton>
                 <IconButton label="Διαγραφή" className="hover:!text-stage-bad" onClick={() => setConfirm({ kind: 'delete', ids: [a.id] })}><Trash2 size={15} aria-hidden /></IconButton>
               </div>
             </li>
@@ -343,6 +400,20 @@ export default function AvatarsLibrary() {
           publishNow={publishNow}
           setPublishNow={setPublishNow}
           progress={progress}
+        />
+      )}
+
+      {replacing && (
+        <AddAvatarsDialog
+          items={replacing.items}
+          onChange={(items) => { if (items.length) setReplacing({ ...replacing, items }); else closeReplacement(); }}
+          onClose={closeReplacement}
+          onUpload={() => { void uploadReplacement(); }}
+          uploading={uploading}
+          publishNow={publishNow}
+          setPublishNow={setPublishNow}
+          progress={null}
+          replacing={titleOf(replacing.id)}
         />
       )}
 
