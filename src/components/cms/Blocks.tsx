@@ -6,6 +6,8 @@
 import { useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import LocaleLink from '../seo/LocaleLink';
 import { buttonClass } from '../stage/Button';
+import { CreateRoomLink } from '../stage/CreateRoomSoon';
+import { isCreateRoomHref } from '../stage/createRoomHref';
 import { isSafeHref } from '../../../supabase/functions/_shared/cms/html';
 import type { FaqEntry } from '../../lib/seo/schema';
 import CmsImage from './CmsImage';
@@ -33,7 +35,11 @@ function Cta({ block }: { block: Extract<CmsBlock, { type: 'cta' }> }) {
       {safe && block.label ? (
         <div className="mt-4">
           {block.href.startsWith('/') ? (
-            <LocaleLink to={block.href} className={cls}>{block.label}</LocaleLink>
+            isCreateRoomHref(block.href) ? (
+              <CreateRoomLink to={block.href} className={cls}>{block.label}</CreateRoomLink>
+            ) : (
+              <LocaleLink to={block.href} className={cls}>{block.label}</LocaleLink>
+            )
           ) : (
             <a href={block.href} target="_blank" rel="noopener noreferrer" className={cls}>{block.label}</a>
           )}

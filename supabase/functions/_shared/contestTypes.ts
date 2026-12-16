@@ -148,6 +148,8 @@ export type SiteSnapshot = {
   /** That contest's facts (same contest as current_year). */
   current: SiteCurrentContest;
   generated_at: string;
+  /** Players can create rooms (113, admin switch). Absent in older snapshots: closed. */
+  room_creation_open?: boolean;
 };
 
 /** A contest winner as listed in content/contests/index.json. */

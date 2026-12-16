@@ -280,6 +280,11 @@ body { margin: 0; overscroll-behavior: none; }
   .btn:active { transform: scale(.98); }
   .btn:focus-visible { outline: 2px solid var(--color-stage-pink-2); outline-offset: 2px; }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
+  /* Room creation closed (113): the create button, greyed, with «Σύντομα». */
+  .btn.btn-soon { opacity: .6; box-shadow: none; gap: 8px; }
+  .soon-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: rgba(255, 255, 255, .18); color: #fff; }
+  .home-cta-soon { display: flex; flex-direction: column; gap: 8px; }
+  .home-soon-note { margin: 0; color: var(--color-stage-text-2); max-width: 420px; }
   .btn-primary { background: var(--stage-gradient); color: #fff; box-shadow: var(--shadow-stage-glow); }
   .btn-secondary { background: var(--color-stage-surface-2); color: var(--color-stage-text); border-color: var(--color-stage-line-2); }
   .btn-ghost { background: transparent; color: var(--color-stage-text-2); border-color: var(--color-stage-line-2); }

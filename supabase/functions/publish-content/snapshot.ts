@@ -51,6 +51,11 @@ export type SnapshotInput = {
    * never by buildSnapshotFiles.
    */
   media?: MediaRow[];
+  /**
+   * site_settings.room_creation_open (113), read by publish-content after
+   * publish_input and written to site.json. Absent: closed.
+   */
+  room_creation_open?: boolean;
 };
 
 /** One publish_input().cms_documents row. */
@@ -99,6 +104,7 @@ function siteSnapshot(
   countries: Map<string, CountryRow>,
   entriesByYear: Map<number, EntryRow[]>,
   generated_at: string,
+  room_creation_open: boolean,
 ): SiteSnapshot {
   if (contests.length === 0) throw new Error('buildSnapshotFiles: no contests');
   const pick = siteContest(contests);
@@ -121,6 +127,7 @@ function siteSnapshot(
       announced_count: entries.filter((e) => (e.artist ?? '').trim() !== '' && (e.song ?? '').trim() !== '').length,
     },
     generated_at,
+    room_creation_open,
   };
 }
 
@@ -263,6 +270,6 @@ export function buildSnapshotFiles(input: SnapshotInput): Record<string, string>
   }
   files['content/countries/index.json'] = stableJson(countryIndex);
 
-  files['content/site.json'] = stableJson(siteSnapshot(input.contests, countries, entriesByYear, input.generated_at));
+  files['content/site.json'] = stableJson(siteSnapshot(input.contests, countries, entriesByYear, input.generated_at, input.room_creation_open === true));
   return files;
 }

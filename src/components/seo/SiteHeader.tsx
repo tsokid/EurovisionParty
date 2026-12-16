@@ -14,6 +14,8 @@ import LockedBadge from '../ui/LockedBadge';
 import type { SiteSnapshot } from '../../content/contests/types';
 import { useContent } from '../../lib/seo/useContent';
 import { buttonClass } from '../stage';
+import { CreateRoomSoon } from '../stage/CreateRoomSoon';
+import { useRoomCreationOpen } from '../../lib/currentContest';
 import { linkText, resolveLinks, useSiteDoc, type ResolvedLink } from '../../lib/cms/siteChrome';
 import type { LinkTarget, NavLink as NavLinkDoc } from '../../../supabase/functions/_shared/cms/siteLinks';
 import { useCmsAttrs } from '../../lib/cms/cmsAttrs';
@@ -183,6 +185,7 @@ export default function SiteHeader() {
   const menuActive = (e: HeaderEntry, i: number) =>
     openMenu === i || e.links.some((l) => l.to === cleanPath) || cleanPath === MENU_LANDING_PATH;
 
+  const creationOpen = useRoomCreationOpen();
   const handleAction = (action: 'create' | 'join') => {
     setOpen(false);
     navigate(`${localizePath(locale, '/')}?action=${action}`);
@@ -224,9 +227,13 @@ export default function SiteHeader() {
       <nav className="wrap drawer-body" aria-label="Mobile">
         {/* ─── CTAs ─── */}
         <div className="flex flex-col gap-2.5">
-          <button type="button" onClick={() => handleAction('create')} className={buttonClass({ size: 'lg', block: true })} {...attrs('cta.createRoom')}>
-            {cta.createRoom}
-          </button>
+          {creationOpen ? (
+            <button type="button" onClick={() => handleAction('create')} className={buttonClass({ size: 'lg', block: true })} {...attrs('cta.createRoom')}>
+              {cta.createRoom}
+            </button>
+          ) : (
+            <CreateRoomSoon className={buttonClass({ size: 'lg', block: true })} {...attrs('cta.createRoom')}>{cta.createRoom}</CreateRoomSoon>
+          )}
           <button type="button" onClick={() => handleAction('join')} className={buttonClass({ variant: 'secondary', size: 'lg', block: true })} {...attrs('cta.joinRoom')}>
             {cta.joinRoom}
           </button>
@@ -381,14 +388,18 @@ export default function SiteHeader() {
         >
           {cta.joinRoom}
         </button>
-        <button
-          type="button"
-          onClick={() => handleAction('create')}
-          className={buttonClass({ size: 'sm', className: 'hidden lg:inline-flex' })}
-          {...attrs('cta.createRoom')}
-        >
-          {cta.createRoom}
-        </button>
+        {creationOpen ? (
+          <button
+            type="button"
+            onClick={() => handleAction('create')}
+            className={buttonClass({ size: 'sm', className: 'hidden lg:inline-flex' })}
+            {...attrs('cta.createRoom')}
+          >
+            {cta.createRoom}
+          </button>
+        ) : (
+          <CreateRoomSoon className={buttonClass({ size: 'sm', className: 'hidden lg:inline-flex' })} {...attrs('cta.createRoom')}>{cta.createRoom}</CreateRoomSoon>
+        )}
 
         {/* Mobile menu button */}
         <button

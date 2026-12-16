@@ -1,5 +1,7 @@
 import LocaleLink from './LocaleLink';
 import { buttonClass } from '../stage';
+import { CreateRoomLink } from '../stage/CreateRoomSoon';
+import { isCreateRoomHref } from '../stage/createRoomHref';
 
 interface Props {
   title: string;
@@ -19,9 +21,15 @@ export default function CtaBanner({ title, body, primary, secondary }: Props) {
       <h2 className="t-h2">{title}</h2>
       <p className="t-body max-w-2xl">{body}</p>
       <div className="flex flex-col md:flex-row md:flex-wrap gap-2.5 mt-1">
-        <LocaleLink to={primary.href} className={buttonClass({ className: 'w-full md:w-auto' })}>
-          ✨ {primary.label}
-        </LocaleLink>
+        {isCreateRoomHref(primary.href) ? (
+          <CreateRoomLink to={primary.href} className={buttonClass({ className: 'w-full md:w-auto' })}>
+            ✨ {primary.label}
+          </CreateRoomLink>
+        ) : (
+          <LocaleLink to={primary.href} className={buttonClass({ className: 'w-full md:w-auto' })}>
+            ✨ {primary.label}
+          </LocaleLink>
+        )}
         {secondary && (
           <LocaleLink to={secondary.href} className={buttonClass({ variant: 'ghost', className: 'w-full md:w-auto' })}>
             {secondary.label}

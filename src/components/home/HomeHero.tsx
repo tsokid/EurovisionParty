@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Flag } from '../stage';
-import { useCurrentContest } from '../../lib/currentContest';
+import { useCurrentContest, useRoomCreationOpen } from '../../lib/currentContest';
+import { CreateRoomSoon } from '../stage/CreateRoomSoon';
 import { useLocale } from '../../lib/seo/LocaleContext';
 import { contestTexts } from '../../pages/seo/content/contestText';
 import { formatDay } from '../../pages/contest/content/hubCopy';
@@ -36,6 +37,7 @@ export default function HomeHero({ onCreate, onJoin, headline, onIntent }: Props
   const live = contestTexts(contest)[locale];
   const days = useDaysUntil(contest.finalDate);
   const [code, setCode] = useState('');
+  const creationOpen = useRoomCreationOpen();
   // Players who already have rooms get them in place of the tagline and the
   // big CTAs (option A). Client-only: the prerendered HTML has
   // no rooms, so Google always sees the normal hero.
@@ -86,9 +88,16 @@ export default function HomeHero({ onCreate, onJoin, headline, onIntent }: Props
             <p className="home-lede">{t('home.hero.lede')}</p>
 
             <div className="home-actions" onPointerEnter={onIntent} onFocusCapture={onIntent} onTouchStart={onIntent}>
-              <button type="button" className="btn btn-primary btn-lg home-cta" onClick={onCreate}>
-                {t('home.hero.create')}
-              </button>
+              {creationOpen ? (
+                <button type="button" className="btn btn-primary btn-lg home-cta" onClick={onCreate}>
+                  {t('home.hero.create')}
+                </button>
+              ) : (
+                <div className="home-cta-soon">
+                  <CreateRoomSoon className="btn btn-primary btn-lg home-cta">{t('home.hero.create')}</CreateRoomSoon>
+                  <p className="home-soon-note t-small" aria-hidden>{t('createRooms.notice')}</p>
+                </div>
+              )}
               <div className="home-or" aria-hidden>
                 <span className="t-meta">{t('home.hero.or')}</span>
               </div>

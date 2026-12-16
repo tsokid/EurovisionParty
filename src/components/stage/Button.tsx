@@ -1,6 +1,8 @@
 import clsx from 'clsx';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ComponentProps, ReactNode } from 'react';
 import LocaleLink from '../seo/LocaleLink';
+import { CreateRoomLink } from './CreateRoomSoon';
+import { isCreateRoomHref } from './createRoomHref';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -39,6 +41,8 @@ export function Button(props: ButtonProps) {
   const cls = buttonClass({ variant, size, block, className });
   if (rest.to !== undefined) {
     const link = rest as Omit<AsRouterLink, keyof BaseProps>;
+    // "Create a room" is greyed out with «Σύντομα» while creation is closed (113).
+    if (isCreateRoomHref(link.to)) return <CreateRoomLink {...link} className={cls}>{children}</CreateRoomLink>;
     return <LocaleLink {...link} className={cls}>{children}</LocaleLink>;
   }
   if (rest.href !== undefined) {

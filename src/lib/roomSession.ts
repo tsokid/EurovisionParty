@@ -16,6 +16,8 @@ export const ROOM_ERROR_KEYS: Record<string, string> = {
   'That name is taken in this room. Choose another.': 'errors.nameTaken',
   'Failed to join room': 'errors.failedJoinRoom',
   'Failed to create room': 'errors.failedCreateRoom',
+  // 113: the database refuses rooms while creation is closed.
+  room_creation_closed: 'errors.roomCreationClosed',
 };
 
 // --- localStorage helpers for multi-room rejoin ---

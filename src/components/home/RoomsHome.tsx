@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useUserRooms, getBadge, isOldRoom, type RoomEntry, type RoomBadge } from '../../hooks/useUserRooms';
+import { useRoomCreationOpen } from '../../lib/currentContest';
+import { CreateRoomSoon } from '../stage/CreateRoomSoon';
 
 interface Props {
   rooms: RoomEntry[];
@@ -21,6 +23,7 @@ export default function RoomsHome({ rooms, onCreate, onJoinWithCode }: Props) {
   const navigate = useNavigate();
   const { leave, remove } = useUserRooms();
   const [busy, setBusy] = useState<string | null>(null);
+  const creationOpen = useRoomCreationOpen();
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [showOld, setShowOld] = useState(false);
 
@@ -84,9 +87,13 @@ export default function RoomsHome({ rooms, onCreate, onJoinWithCode }: Props) {
         </div>
       )}
       <div className="rh-new">
-        <button type="button" className="btn btn-secondary btn-sm" onClick={onCreate}>
-          + {t('yourRooms.newRoom')}
-        </button>
+        {creationOpen ? (
+          <button type="button" className="btn btn-secondary btn-sm" onClick={onCreate}>
+            + {t('yourRooms.newRoom')}
+          </button>
+        ) : (
+          <CreateRoomSoon className="btn btn-secondary btn-sm">+ {t('yourRooms.newRoom')}</CreateRoomSoon>
+        )}
         <button type="button" className="btn btn-secondary btn-sm" onClick={onJoinWithCode}>
           {t('yourRooms.joinWithCode')}
         </button>

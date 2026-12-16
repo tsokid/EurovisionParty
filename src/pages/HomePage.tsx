@@ -12,7 +12,7 @@ import { mergeFaqJsonLd } from '../components/cms/extraFaq';
 import { buildOrganization, buildWebSite } from '../lib/seo/schema';
 import type { HomeContent } from '../../supabase/functions/_shared/cms/schemas/home';
 import { interpolate } from '../../supabase/functions/_shared/cms/placeholders';
-import { useCurrentYear } from '../lib/currentContest';
+import { useCurrentYear, useRoomCreationOpen } from '../lib/currentContest';
 import { useAuth } from '../hooks/useAuth';
 import { captureQrPassword, peekQrPassword } from '../lib/qrJoin';
 import { importWithReload } from '../lib/chunkReload';
@@ -35,7 +35,12 @@ const preloadJoinForm = () => {
 export function HomePage() {
   const [searchParams] = useSearchParams();
   const prefillCode = searchParams.get('join') || '';
-  const action = searchParams.get('action');
+  const creationOpen = useRoomCreationOpen();
+  // While room creation is closed (113) ?action=create does not open the
+  // form; ?action=create&admin=1 does (the admin's test link: the database
+  // still turns anyone but a super admin away).
+  const rawAction = searchParams.get('action');
+  const action = rawAction === 'create' && !creationOpen && searchParams.get('admin') !== '1' ? null : rawAction;
   const initialMode: Mode = prefillCode || action === 'join' ? 'join' : action === 'create' ? 'create' : 'welcome';
   const [mode, setMode] = useState<Mode>(initialMode);
   // Code typed in the hero's join form (prefills the join screen).

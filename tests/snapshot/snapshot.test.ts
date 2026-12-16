@@ -120,7 +120,9 @@ describe('buildSnapshotFiles', () => {
     const site = a['content/site.json'];
     expect(site.endsWith('}\n')).toBe(true);
     expect(site.startsWith('{\n  "current": {\n    "announced_count": 2,\n    "city": "Vienna",\n')).toBe(true);
-    expect(site).toContain('\n  "current_year": 2026,\n  "generated_at": "2026-11-01T12:00:00Z",\n  "live_stage": "finalized"\n}\n');
+    // room_creation_open (113): absent from the input means closed.
+    expect(site).toContain('\n  "current_year": 2026,\n  "generated_at": "2026-11-01T12:00:00Z",\n  "live_stage": "finalized",\n  "room_creation_open": false\n}\n');
+    expect(JSON.parse(buildSnapshotFiles({ ...input(), room_creation_open: true })['content/site.json']).room_creation_open).toBe(true);
     const keys = Object.keys(JSON.parse(a['content/contests/2025.json']));
     expect(keys).toEqual([...keys].sort());
   });
@@ -157,6 +159,7 @@ describe('buildSnapshotFiles', () => {
       current_year: 2026,
       live_stage: 'finalized',
       generated_at: GENERATED_AT,
+      room_creation_open: false,
       current: {
         year: 2026,
         city: 'Vienna',

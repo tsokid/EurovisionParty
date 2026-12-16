@@ -694,6 +694,7 @@
     "roomFull": "Room is full. No more players can join.",
     "notAuthenticated": "Not authenticated",
     "failedCreateRoom": "Failed to create room",
+    "roomCreationClosed": "Room creation opens once every country has announced its entry.",
     "failedJoinRoom": "Failed to join room",
     "wrongPassword": "Wrong password. Try again.",
     "roomNotFound": "Room not found. Check the code.",
@@ -765,6 +766,10 @@
     "label": "Beta",
     "body": "Eurovision Games is in active development. Expect rapid changes.",
     "dismiss": "Dismiss beta banner"
+  },
+  "createRooms": {
+    "soon": "Soon",
+    "notice": "Room creation opens once every country has announced its entry."
   },
   "home": {
     "hero": {

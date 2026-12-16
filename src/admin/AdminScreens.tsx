@@ -19,6 +19,7 @@ import Questions from './modules/questions/Questions';
 import Countries from './modules/countries/Countries';
 import SuperAdmins from './modules/SuperAdmins';
 import DbSize from './modules/overview/DbSize';
+import RoomCreation from './modules/overview/RoomCreation';
 import { PublishBar } from './modules/contests/PublishBar';
 import { usePublisher } from './modules/contests/publish';
 import { PUBLISH_PAGES_TEXT, SITE_PAGES } from './modules/pages/sitePages';
@@ -70,6 +71,7 @@ function Overview() {
     <div className="max-w-4xl space-y-5">
       <ScreenTitle title={t.overview.title} />
       <PublishBar publisher={publisher} reviewTo={adminPaths.publish()} />
+      <RoomCreation publisher={publisher} />
       <p className="t-meta max-w-2xl">{PUBLISH_PAGES_TEXT}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
         {START.map((s) => (

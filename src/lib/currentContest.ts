@@ -78,6 +78,15 @@ export function useCurrentYear(): number {
   return useSite().current_year;
 }
 
+/**
+ * Players can create rooms (113): the admin switch, published in site.json.
+ * Absent (snapshots before 113): closed.
+ */
+export function useRoomCreationOpen(): boolean {
+  const site = useContent<SiteSnapshot>(SITE_PATH);
+  return site.status === 'ready' && site.data.room_creation_open === true;
+}
+
 /** The live contest's facts from site.json. */
 export function useCurrentContest(): CurrentContest {
   const site = useSite();

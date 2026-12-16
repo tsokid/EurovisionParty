@@ -149,7 +149,12 @@ Deno.serve(async (req) => {
             p_skip_site_wide: filter?.skipSiteWide ?? false,
           });
           if (error) throw new Error(error.message);
-          return data as SnapshotInput;
+          const input = data as SnapshotInput;
+          // The room-creation switch (113) goes into site.json.
+          const settings = await service.from("site_settings").select("room_creation_open").maybeSingle();
+          if (settings.error) throw new Error(settings.error.message);
+          input.room_creation_open = settings.data?.room_creation_open === true;
+          return input;
         },
         async endPublish({ id, status, sha, files, error: runError, shipped }) {
           const { error } = await service.rpc("end_publish", {

@@ -15,6 +15,12 @@ vi.mock('../../../src/hooks/useUserRooms', async (orig) => {
   return { ...real, useUserRooms: () => ({ rooms: [], loaded: true, leave, remove }) };
 });
 
+let creationOpen = true;
+vi.mock('../../../src/lib/currentContest', async (orig) => {
+  const real = await orig<typeof import('../../../src/lib/currentContest')>();
+  return { ...real, useRoomCreationOpen: () => creationOpen };
+});
+
 const { sortRooms, isOldRoom } = await import('../../../src/hooks/useUserRooms');
 const { default: RoomsHome } = await import('../../../src/components/home/RoomsHome');
 
@@ -97,10 +103,22 @@ describe('<RoomsHome />', () => {
   });
 
   it('keeps «Νέο δωμάτιο» and «Μπες με κωδικό»', () => {
+    creationOpen = true;
     const { onCreate, onJoinWithCode } = setup();
     fireEvent.click(screen.getByRole('button', { name: '+ Νέο δωμάτιο' }));
     fireEvent.click(screen.getByRole('button', { name: 'Μπες με κωδικό' }));
     expect(onCreate).toHaveBeenCalled();
+    expect(onJoinWithCode).toHaveBeenCalled();
+  });
+
+  it('while room creation is closed (113), «Νέο δωμάτιο» is disabled with «Σύντομα»; joining still works', () => {
+    creationOpen = false;
+    const { onCreate, onJoinWithCode } = setup();
+    const create = screen.getByRole('button', { name: /Νέο δωμάτιο.*Σύντομα/ }) as HTMLButtonElement;
+    expect(create.disabled).toBe(true);
+    fireEvent.click(create);
+    expect(onCreate).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Μπες με κωδικό' }));
     expect(onJoinWithCode).toHaveBeenCalled();
   });
 });
