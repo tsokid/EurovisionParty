@@ -12,11 +12,14 @@ import { fieldMeta } from '../../supabase/functions/_shared/cms/fields';
 import { mergeFaqJsonLd } from '../../src/components/cms/extraFaq';
 import { layoutSections, upgradeDocument } from '../../supabase/functions/_shared/cms/layoutUpgrade';
 import { PAGE_REGISTRY } from '../../src/lib/seo/registry';
+import { isEditorialDocId } from '../../supabase/functions/_shared/cms/pagesIndex';
 
 const PAGES = resolve(__dirname, '../../content/pages');
 const STATIC_IDS = readdirSync(PAGES)
   .filter((f) => f.endsWith('.json') && f !== 'index.json' && !f.startsWith('site-'))
   .map((f) => f.slice(0, -'.json'.length))
+  // The published editorial docs (archive-, country-, hub-) are not static pages.
+  .filter((id) => !isEditorialDocId(id))
   .sort();
 
 // Pages can only be given extraBlocks by overriding the eager content snapshot.

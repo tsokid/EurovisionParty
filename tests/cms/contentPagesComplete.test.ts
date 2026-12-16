@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { PAGE_REGISTRY } from '../../src/lib/seo/registry';
 import { CMS_DOC_TYPES, docTypeFor } from '../../supabase/functions/_shared/cms/registry';
 import { validateDocument } from '../../supabase/functions/_shared/cms/validate';
+import { isEditorialDocId } from '../../supabase/functions/_shared/cms/pagesIndex';
 
 const DIR = resolve(__dirname, '../../content/pages');
 // index.json is the editorial index (pagesIndex.ts), not a document.
@@ -35,7 +36,8 @@ describe('content/pages completeness', () => {
   });
 
   it('every static document is a registry page or the 404 (no strays)', () => {
-    expect(docIds.filter((id) => !staticIds.includes(id) && !siteWideIds.includes(id))).toEqual([]);
+    // Editorial docs (archive-, country-, hub-) belong to contest pages: checked by docTypeFor above.
+    expect(docIds.filter((id) => !staticIds.includes(id) && !siteWideIds.includes(id) && !isEditorialDocId(id))).toEqual([]);
   });
 
   it('every registered static doc type has a document', () => {

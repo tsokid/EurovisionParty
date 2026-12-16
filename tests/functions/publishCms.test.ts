@@ -10,6 +10,8 @@ import type { FileTransforms } from '../../supabase/functions/publish-content/gi
 import { buildSnapshotFiles, type CmsDocumentRow, type SnapshotInput } from '../../supabase/functions/publish-content/snapshot';
 import { stableJson as scriptStableJson } from '../../scripts/history/import';
 import { stableJson } from '../../supabase/functions/_shared/stableJson';
+import { docTypeFor } from '../../supabase/functions/_shared/cms/registry';
+import { isEditorialDocId } from '../../supabase/functions/_shared/cms/pagesIndex';
 import type { ContestRow } from '../../src/content/contests/types';
 
 const root = process.cwd();
@@ -19,7 +21,8 @@ const pageText = (docId: string) => read(`content/pages/${docId}.json`);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Doc = { en: any; el: any };
 const pageDoc = (docId: string) => JSON.parse(pageText(docId)) as Doc;
-const row = (doc_id: string, data: unknown = pageDoc(doc_id), doc_type = doc_id): CmsDocumentRow =>
+// Published editorial docs (archive-2005…) have their family's type, like the real cms_documents rows.
+const row = (doc_id: string, data: unknown = pageDoc(doc_id), doc_type = docTypeFor(doc_id)): CmsDocumentRow =>
   ({ doc_id, doc_type, data: data as CmsDocumentRow['data'] });
 
 /** A fresh copy of doc_id's committed document with `edit` applied. */
@@ -257,8 +260,10 @@ describe('cmsFiles: editorial docs and content/pages/index.json (3c)', () => {
     expect(Object.keys(files).sort()).toEqual([
       'content/pages/archive-2005.json', 'content/pages/country-gr.json', 'content/pages/index.json',
     ]);
-    expect(files['content/pages/index.json']).toBe(stableJson({ editorial: ['archive-2005', 'country-gr', 'hub-2026'] }));
-    expect(files['content/pages/index.json']).toBe('{\n  "editorial": [\n    "archive-2005",\n    "country-gr",\n    "hub-2026"\n  ]\n}\n');
+    // The committed editorial ids (the published archive and hub texts) stay in the index.
+    const editorialIds = [...new Set([...Object.keys(committed).filter(isEditorialDocId), 'archive-2005', 'country-gr'])].sort();
+    expect(editorialIds).toContain('hub-2026');
+    expect(files['content/pages/index.json']).toBe(stableJson({ editorial: editorialIds }));
   });
 
   it('site page drafts alone leave the index alone (it only changes when an editorial doc is shipped)', () => {
